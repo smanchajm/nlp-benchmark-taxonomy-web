@@ -1,0 +1,77 @@
+/*
+ * tokens.css — primitive design tokens. Single source of raw values.
+ *
+ * System: "rubricated print".
+ *   - Ground: warm off-white paper, never pure white.
+ *   - Text/UI: an achromatic (warm-gray) ink scale.
+ *   - One accent: vermilion "rubric" (manuscript rubrication). Nothing else
+ *     carries hue except error states.
+ *   - Numeric metadata (counts, years, rates, IDs) is set in monospace with
+ *     tabular figures — see the `numeric` utility in global.css.
+ *   - No elevation. Depth is expressed with hairline rules and paper tints,
+ *     never box-shadows.
+ *
+ * Semantic variables (shadcn: --background, --border, …) live in global.css
+ * and must reference these primitives — never raw oklch values.
+ */
+
+:root {
+  /* ---- Paper (ground scale) ---- */
+  --paper-0: oklch(0.9740 0.0070 85); /* page ground */
+  --paper-1: oklch(0.9530 0.0085 85); /* recessed panels, table stripes */
+  --paper-2: oklch(0.9280 0.0100 85); /* hover fills, pressed surfaces */
+
+  /* ---- Ink (warm achromatic scale) ---- */
+  --ink-950: oklch(0.1850 0.0080 75); /* display headings, primary buttons */
+  --ink-900: oklch(0.2350 0.0090 75); /* body text */
+  --ink-600: oklch(0.4400 0.0100 75); /* secondary text */
+  --ink-450: oklch(0.5500 0.0100 75); /* captions, muted labels */
+  --ink-250: oklch(0.8450 0.0080 85); /* hairline borders */
+  --ink-150: oklch(0.9050 0.0080 85); /* faint rules, grid lines */
+
+  /* ---- Rubric (the single accent) ---- */
+  --rubric-600: oklch(0.5450 0.1850 32); /* links, active nav, selection marks */
+  --rubric-700: oklch(0.4700 0.1700 31); /* hover/pressed rubric */
+  --rubric-100: oklch(0.9300 0.0300 33); /* selection wash, highlighted rows */
+
+  /* ---- Signals (functional only, not part of the palette) ---- */
+  --signal-error: oklch(0.5770 0.2450 27);
+
+  /* ---- Type families ---- */
+  --font-stack-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --font-stack-body: 'Geist Variable', system-ui, sans-serif;
+  --font-stack-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  /* ---- Shape & rules ---- */
+  --radius-base: 0.1875rem; /* 3px — near-sharp, print-like */
+  --hairline: 1px;
+
+  /* ---- Elevation: intentionally none ---- */
+  --elevation: none; /* do not introduce box-shadows; use --hairline rules */
+
+  /* ---- Measure ---- */
+  --measure-prose: 42rem;
+}
+
+/*
+ * Dark ("night ink"): the primitives flip — paper becomes deep warm gray,
+ * ink becomes light. Semantic mappings in global.css need no dark overrides.
+ */
+.dark {
+  --paper-0: oklch(0.2050 0.0060 75);
+  --paper-1: oklch(0.2400 0.0070 75);
+  --paper-2: oklch(0.2800 0.0080 75);
+
+  --ink-950: oklch(0.9550 0.0070 85);
+  --ink-900: oklch(0.9100 0.0080 85);
+  --ink-600: oklch(0.7200 0.0080 85);
+  --ink-450: oklch(0.6200 0.0080 85);
+  --ink-250: oklch(0.3400 0.0080 75);
+  --ink-150: oklch(0.2800 0.0080 75);
+
+  --rubric-600: oklch(0.6600 0.1700 33);
+  --rubric-700: oklch(0.7200 0.1600 33);
+  --rubric-100: oklch(0.3000 0.0500 33);
+
+  --signal-error: oklch(0.7040 0.1910 22);
+}

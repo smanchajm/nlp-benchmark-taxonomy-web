@@ -1,0 +1,99 @@
+---
+import '@/styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Injected by Astro when this layout is used from a `.md` page. */
+  frontmatter?: { title?: string; description?: string };
+}
+
+const SITE_NAME = 'NLP Benchmark Taxonomy';
+
+const { frontmatter } = Astro.props;
+const title = Astro.props.title ?? frontmatter?.title;
+const description =
+  Astro.props.description ??
+  frontmatter?.description ??
+  'An inventory of NLP classification benchmarks, organized by a hand-built task taxonomy.';
+
+// Markdown pages have no container of their own; wrap them in an article.
+const isMarkdown = frontmatter !== undefined;
+
+const navItems = [
+  { href: '/', label: 'Index' },
+  { href: '/explore', label: 'Explore' },
+  { href: '/methodology', label: 'Methodology' },
+  { href: '/findings', label: 'Findings' },
+  { href: '/download', label: 'Download' },
+] as const;
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href: string): boolean =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title ? `${title} · ${SITE_NAME}` : SITE_NAME}</title>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <header class="border-b-[3px] border-border [border-bottom-style:double]">
+      <div class="mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-6 py-4">
+        <a href="/" class="font-serif text-xl font-medium tracking-tight">
+          {SITE_NAME}
+        </a>
+        <nav aria-label="Main">
+          <ul class="numeric flex flex-wrap gap-x-5 gap-y-1 text-xs tracking-widest uppercase">
+            {
+              navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    class:list={[
+                      'underline-offset-4 transition-colors',
+                      isActive(item.href)
+                        ? 'text-rubric underline'
+                        : 'text-muted-foreground hover:text-foreground',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      {
+        isMarkdown ? (
+          <article class="prose-shell mx-auto w-full px-6 py-16">
+            <slot />
+          </article>
+        ) : (
+          <slot />
+        )
+      }
+    </main>
+
+    <footer class="border-t border-border">
+      <div
+        class="numeric mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-2 px-6 py-4 text-xs text-muted-foreground"
+      >
+        <span>{SITE_NAME}</span>
+        <span>Data frozen per release · read-only resource</span>
+      </div>
+    </footer>
+  </body>
+</html>
