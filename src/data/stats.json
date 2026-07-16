@@ -1,0 +1,230 @@
+{
+  "totalBenchmarks": 1312,
+  "familyCount": 26,
+  "leafCount": 43,
+  "byYear": [
+    {
+      "year": 2013,
+      "count": 15,
+      "cumulative": 15
+    },
+    {
+      "year": 2014,
+      "count": 33,
+      "cumulative": 48
+    },
+    {
+      "year": 2015,
+      "count": 26,
+      "cumulative": 74
+    },
+    {
+      "year": 2016,
+      "count": 45,
+      "cumulative": 119
+    },
+    {
+      "year": 2017,
+      "count": 34,
+      "cumulative": 153
+    },
+    {
+      "year": 2018,
+      "count": 74,
+      "cumulative": 227
+    },
+    {
+      "year": 2019,
+      "count": 79,
+      "cumulative": 306
+    },
+    {
+      "year": 2020,
+      "count": 140,
+      "cumulative": 446
+    },
+    {
+      "year": 2021,
+      "count": 112,
+      "cumulative": 558
+    },
+    {
+      "year": 2022,
+      "count": 177,
+      "cumulative": 735
+    },
+    {
+      "year": 2023,
+      "count": 136,
+      "cumulative": 871
+    },
+    {
+      "year": 2024,
+      "count": 223,
+      "cumulative": 1094
+    },
+    {
+      "year": 2025,
+      "count": 218,
+      "cumulative": 1312
+    }
+  ],
+  "byFamily": [
+    {
+      "familyId": "node_0006",
+      "label": "NLI",
+      "count": 115,
+      "discoverabilityRate": 0.7304
+    },
+    {
+      "familyId": "node_0010",
+      "label": "Stance",
+      "count": 102,
+      "discoverabilityRate": 0.7353
+    },
+    {
+      "familyId": "node_0011",
+      "label": "Abusive Language",
+      "count": 99,
+      "discoverabilityRate": 0.7778
+    },
+    {
+      "familyId": "node_0009",
+      "label": "Fact & Claim",
+      "count": 83,
+      "discoverabilityRate": 0.8554
+    },
+    {
+      "familyId": "other",
+      "label": "Other",
+      "count": 74,
+      "discoverabilityRate": 0.7027
+    },
+    {
+      "familyId": "node_0003",
+      "label": "Topic / Subject",
+      "count": 64,
+      "discoverabilityRate": 0.7188
+    },
+    {
+      "familyId": "node_0025",
+      "label": "Rule Compliance",
+      "count": 60,
+      "discoverabilityRate": 0.7333
+    },
+    {
+      "familyId": "node_0001",
+      "label": "Sentiment & Opinion",
+      "count": 60,
+      "discoverabilityRate": 0.6167
+    },
+    {
+      "familyId": "node_0017",
+      "label": "Non-literal",
+      "count": 58,
+      "discoverabilityRate": 0.7069
+    },
+    {
+      "familyId": "node_0024",
+      "label": "Author Profiling",
+      "count": 54,
+      "discoverabilityRate": 0.5185
+    },
+    {
+      "familyId": "node_0012",
+      "label": "Mental Health / Wellbeing",
+      "count": 52,
+      "discoverabilityRate": 0.4423
+    },
+    {
+      "familyId": "node_0034",
+      "label": "Logical Reasoning",
+      "count": 48,
+      "discoverabilityRate": 0.75
+    },
+    {
+      "familyId": "node_0018",
+      "label": "Text Quality",
+      "count": 47,
+      "discoverabilityRate": 0.6809
+    },
+    {
+      "familyId": "node_0005",
+      "label": "Dialogue Act",
+      "count": 46,
+      "discoverabilityRate": 0.5652
+    },
+    {
+      "familyId": "node_0008",
+      "label": "Social Norm",
+      "count": 43,
+      "discoverabilityRate": 0.6977
+    },
+    {
+      "familyId": "node_0030",
+      "label": "Deception",
+      "count": 40,
+      "discoverabilityRate": 0.675
+    },
+    {
+      "familyId": "node_0002",
+      "label": "Emotion",
+      "count": 40,
+      "discoverabilityRate": 0.675
+    },
+    {
+      "familyId": "node_0038",
+      "label": "Commonsense Plausibility",
+      "count": 39,
+      "discoverabilityRate": 0.7949
+    },
+    {
+      "familyId": "node_0031",
+      "label": "Stereotype & Social Bias",
+      "count": 39,
+      "discoverabilityRate": 0.6667
+    },
+    {
+      "familyId": "node_0004",
+      "label": "Intent",
+      "count": 36,
+      "discoverabilityRate": 0.4444
+    },
+    {
+      "familyId": "node_0021",
+      "label": "Word Sense Disambiguation (WSD)",
+      "count": 32,
+      "discoverabilityRate": 0.75
+    },
+    {
+      "familyId": "node_0013",
+      "label": "Machine-Generated Text",
+      "count": 24,
+      "discoverabilityRate": 0.7083
+    },
+    {
+      "familyId": "node_0016",
+      "label": "Event Factuality",
+      "count": 23,
+      "discoverabilityRate": 0.7826
+    },
+    {
+      "familyId": "node_0007",
+      "label": "Paraphrase",
+      "count": 17,
+      "discoverabilityRate": 0.7059
+    },
+    {
+      "familyId": "node_0022",
+      "label": "Language Identification",
+      "count": 10,
+      "discoverabilityRate": 0.3
+    },
+    {
+      "familyId": "node_0054",
+      "label": "Crisis & Urgency",
+      "count": 7,
+      "discoverabilityRate": 0.4286
+    }
+  ]
+}
