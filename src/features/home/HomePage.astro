@@ -3,14 +3,16 @@
  * Home feature composition (Accueil.dc.html). Reads pre-computed figures
  * through the data door and hands plain props to the presentational pieces.
  */
-import { getStats } from '@/lib/data-access';
+import { getStats, getTaxonomy } from '@/lib/data-access';
 
+import { buildFamilyVMs } from './family-vm';
 import HomeFooter from './HomeFooter.astro';
 import HomeHero from './HomeHero.astro';
 import HomeNav from './HomeNav.astro';
 import TreemapSection from './TreemapSection.astro';
 
 const stats = getStats();
+const families = buildFamilyVMs(getTaxonomy(), stats);
 
 const total = stats.totalBenchmarks.toLocaleString('fr-FR');
 const firstYear = stats.byYear.at(0)?.year;
@@ -26,5 +28,5 @@ const yearRange =
   leaves={stats.leafCount}
   yearRange={yearRange}
 />
-<TreemapSection />
+<TreemapSection families={families} />
 <HomeFooter yearRange={yearRange} />
