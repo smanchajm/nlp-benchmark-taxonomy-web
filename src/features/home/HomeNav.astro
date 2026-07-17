@@ -1,0 +1,70 @@
+---
+/**
+ * Fixed home nav from the Claude Design mock (Accueil.dc.html).
+ * The frosted veil fades in on scroll via a CSS scroll-driven animation —
+ * no JS island needed; browsers without support get the veil always on.
+ */
+const links = [
+  { href: '/explore', label: 'Explore', external: false },
+  { href: '/methodology', label: 'About', external: false },
+  { href: 'https://arxiv.org', label: 'Paper ↗', external: true },
+  { href: 'https://huggingface.co/datasets', label: 'Download ↗', external: true },
+] as const;
+---
+
+<nav class="fixed inset-x-0 top-0 z-20" aria-label="Principale">
+  <div class="nav-veil" aria-hidden="true"></div>
+  <div class="relative mx-auto w-full max-w-6xl px-8">
+    <div class="flex h-16 items-center justify-between">
+      <a href="/" class="font-serif text-[17px] font-semibold tracking-tight">Taxonomie NLP</a>
+      <div class="flex items-center gap-6 text-sm font-medium text-muted-foreground">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener' : undefined}
+              class="transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .nav-veil {
+    position: absolute;
+    inset: 0 0 -36px 0;
+    pointer-events: none;
+    background: color-mix(in oklab, var(--paper-0) 55%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    mask-image: linear-gradient(180deg, black 30%, rgba(0, 0, 0, 0.5) 65%, transparent 100%);
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      black 30%,
+      rgba(0, 0, 0, 0.5) 65%,
+      transparent 100%
+    );
+    /* Fallback: veil always on when scroll-driven animations are unsupported. */
+    opacity: 1;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .nav-veil {
+      opacity: 0;
+      animation: veil-in linear both;
+      animation-timeline: scroll();
+      animation-range: 0 80px;
+    }
+    @keyframes veil-in {
+      to {
+        opacity: 1;
+      }
+    }
+  }
+</style>

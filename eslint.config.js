@@ -18,9 +18,8 @@ export default defineConfig(
 
   // React islands: rules of hooks + exhaustive deps.
   {
+    ...reactHooks.configs.flat.recommended,
     files: ['**/*.tsx'],
-    plugins: { 'react-hooks': reactHooks },
-    rules: reactHooks.configs.recommended.rules,
   },
 
   {

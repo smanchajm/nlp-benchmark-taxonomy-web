@@ -4,13 +4,18 @@ import '@/styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /**
+   * Set to false when the page brings its own header/footer
+   * (e.g. the home feature's fixed nav from the Claude Design mock).
+   */
+  chrome?: boolean;
   /** Injected by Astro when this layout is used from a `.md` page. */
   frontmatter?: { title?: string; description?: string };
 }
 
 const SITE_NAME = 'NLP Benchmark Taxonomy';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, chrome = true } = Astro.props;
 const title = Astro.props.title ?? frontmatter?.title;
 const description =
   Astro.props.description ??
@@ -45,35 +50,37 @@ const isActive = (href: string): boolean =>
     <title>{title ? `${title} · ${SITE_NAME}` : SITE_NAME}</title>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <header class="border-b-[3px] border-border [border-bottom-style:double]">
-      <div class="mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-6 py-4">
-        <a href="/" class="font-serif text-xl font-medium tracking-tight">
-          {SITE_NAME}
-        </a>
-        <nav aria-label="Main">
-          <ul class="numeric flex flex-wrap gap-x-5 gap-y-1 text-xs tracking-widest uppercase">
-            {
-              navItems.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                    class:list={[
-                      'underline-offset-4 transition-colors',
-                      isActive(item.href)
-                        ? 'text-rubric underline'
-                        : 'text-muted-foreground hover:text-foreground',
-                    ]}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
-      </div>
-    </header>
+    {
+      chrome && (
+        <header class="border-b-[3px] border-border [border-bottom-style:double]">
+          <div class="mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-x-8 gap-y-2 px-6 py-4">
+            <a href="/" class="font-serif text-xl font-medium tracking-tight">
+              {SITE_NAME}
+            </a>
+            <nav aria-label="Main">
+              <ul class="numeric flex flex-wrap gap-x-5 gap-y-1 text-xs tracking-widest uppercase">
+                {navItems.map((item) => (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isActive(item.href) ? 'page' : undefined}
+                      class:list={[
+                        'underline-offset-4 transition-colors',
+                        isActive(item.href)
+                          ? 'text-rubric underline'
+                          : 'text-muted-foreground hover:text-foreground',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </header>
+      )
+    }
 
     <main class="flex-1">
       {
@@ -87,13 +94,15 @@ const isActive = (href: string): boolean =>
       }
     </main>
 
-    <footer class="border-t border-border">
-      <div
-        class="numeric mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-2 px-6 py-4 text-xs text-muted-foreground"
-      >
-        <span>{SITE_NAME}</span>
-        <span>Data frozen per release · read-only resource</span>
-      </div>
-    </footer>
+    {
+      chrome && (
+        <footer class="border-t border-border">
+          <div class="numeric mx-auto flex w-full max-w-6xl flex-wrap items-baseline justify-between gap-2 px-6 py-4 text-xs text-muted-foreground">
+            <span>{SITE_NAME}</span>
+            <span>Data frozen per release · read-only resource</span>
+          </div>
+        </footer>
+      )
+    }
   </body>
 </html>
