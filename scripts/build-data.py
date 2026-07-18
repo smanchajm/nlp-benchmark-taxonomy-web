@@ -189,12 +189,15 @@ def build_stats(
         by_year.append({"year": year, "count": count, "cumulative": cumulative})
 
     # Per-family discoverability: share of benchmarks with a dataset URL.
+    # discoverableCount is emitted alongside the rate so facet counts in the
+    # explore view never have to be derived in the browser.
     discoverable = Counter(b["familyId"] for b in benchmarks if b["datasetUrl"] is not None)
     by_family = [
         {
             "familyId": f["id"],
             "label": f["label"],
             "count": f["count"],
+            "discoverableCount": discoverable[f["id"]],
             "discoverabilityRate": round(discoverable[f["id"]] / f["count"], 4) if f["count"] else 0.0,
         }
         for f in families
@@ -209,6 +212,7 @@ def build_stats(
     )
     return {
         "totalBenchmarks": len(benchmarks),
+        "totalDiscoverable": sum(discoverable.values()),
         "familyCount": len(families),
         "leafCount": leaf_count,
         "byYear": by_year,

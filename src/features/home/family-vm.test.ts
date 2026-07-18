@@ -18,12 +18,25 @@ const taxonomy: TaxonomyNode = node('root', 30, [
 
 const stats: Stats = {
   totalBenchmarks: 30,
+  totalDiscoverable: 19,
   familyCount: 3,
   leafCount: 3,
   byYear: [{ year: 2020, count: 30, cumulative: 30 }],
   byFamily: [
-    { familyId: 'fam-big', label: 'L-fam-big', count: 20, discoverabilityRate: 0.8 },
-    { familyId: 'fam-small', label: 'L-fam-small', count: 10, discoverabilityRate: 0.25 },
+    {
+      familyId: 'fam-big',
+      label: 'L-fam-big',
+      count: 20,
+      discoverableCount: 16,
+      discoverabilityRate: 0.8,
+    },
+    {
+      familyId: 'fam-small',
+      label: 'L-fam-small',
+      count: 10,
+      discoverableCount: 3,
+      discoverabilityRate: 0.25,
+    },
   ],
 };
 

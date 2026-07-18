@@ -5,17 +5,11 @@
  */
 import { useMemo, useState } from 'react';
 
+import { INK_ON_DARK, INK_ON_LIGHT, isDarkSurface, rateToColor } from '@/lib/discoverability';
+
 import type { FamilyVM } from './home.types';
 import { computeTreemapLayout } from './treemap-layout';
-import {
-  approxBlockAreaPx,
-  BLOCK_INK_DARK,
-  BLOCK_INK_LIGHT,
-  blockTypography,
-  isDarkBlock,
-  rateToColor,
-  visibleLeaves,
-} from './treemap-style';
+import { approxBlockAreaPx, blockTypography, visibleLeaves } from './treemap-style';
 import { useElementSize } from './use-element-size';
 
 interface FamilyTreemapProps {
@@ -67,7 +61,7 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
             block.rect.width,
             block.rect.height * areaHeight,
           );
-          const dark = isDarkBlock(block.discoverabilityRate);
+          const dark = isDarkSurface(block.discoverabilityRate);
           return (
             <a
               key={block.id}
@@ -89,7 +83,7 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
                 className="h-full w-full overflow-hidden rounded-sm border border-border transition-colors hover:border-rubric"
                 style={{
                   background: rateToColor(block.discoverabilityRate),
-                  color: dark ? BLOCK_INK_LIGHT : BLOCK_INK_DARK,
+                  color: dark ? INK_ON_DARK : INK_ON_LIGHT,
                   padding: typography.padding,
                   fontSize: typography.fontSize,
                 }}

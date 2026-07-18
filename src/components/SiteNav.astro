@@ -1,14 +1,21 @@
 ---
 /**
- * Fixed home nav from the Claude Design mock (Accueil.dc.html).
+ * Fixed site nav from the Claude Design mocks (Accueil/Explore.dc.html).
  * The frosted veil fades in on scroll via a CSS scroll-driven animation —
  * no JS island needed; browsers without support get the veil always on.
  */
+interface Props {
+  /** Which internal link is the current page, if any. */
+  active?: 'explore' | 'about';
+}
+
+const { active } = Astro.props;
+
 const links = [
-  { href: '/explore', label: 'Explore', external: false },
-  { href: '/methodology', label: 'About', external: false },
-  { href: 'https://arxiv.org', label: 'Paper ↗', external: true },
-  { href: 'https://huggingface.co/datasets', label: 'Download ↗', external: true },
+  { id: 'explore', href: '/explore', label: 'Explore', external: false },
+  { id: 'about', href: '/methodology', label: 'About', external: false },
+  { id: 'paper', href: 'https://arxiv.org', label: 'Paper ↗', external: true },
+  { id: 'download', href: 'https://huggingface.co/datasets', label: 'Download ↗', external: true },
 ] as const;
 ---
 
@@ -24,7 +31,11 @@ const links = [
               href={link.href}
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener' : undefined}
-              class="transition-colors hover:text-foreground"
+              aria-current={link.id === active ? 'page' : undefined}
+              class:list={[
+                'transition-colors hover:text-foreground',
+                link.id === active && 'text-foreground',
+              ]}
             >
               {link.label}
             </a>

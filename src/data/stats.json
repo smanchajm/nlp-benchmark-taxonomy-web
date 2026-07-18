@@ -1,5 +1,6 @@
 {
   "totalBenchmarks": 1312,
+  "totalDiscoverable": 906,
   "familyCount": 26,
   "leafCount": 43,
   "byYear": [
@@ -74,156 +75,182 @@
       "familyId": "node_0006",
       "label": "NLI",
       "count": 115,
+      "discoverableCount": 84,
       "discoverabilityRate": 0.7304
     },
     {
       "familyId": "node_0010",
       "label": "Stance",
       "count": 102,
+      "discoverableCount": 75,
       "discoverabilityRate": 0.7353
     },
     {
       "familyId": "node_0011",
       "label": "Abusive Language",
       "count": 99,
+      "discoverableCount": 77,
       "discoverabilityRate": 0.7778
     },
     {
       "familyId": "node_0009",
       "label": "Fact & Claim",
       "count": 83,
+      "discoverableCount": 71,
       "discoverabilityRate": 0.8554
     },
     {
       "familyId": "other",
       "label": "Other",
       "count": 74,
+      "discoverableCount": 52,
       "discoverabilityRate": 0.7027
     },
     {
       "familyId": "node_0003",
       "label": "Topic / Subject",
       "count": 64,
+      "discoverableCount": 46,
       "discoverabilityRate": 0.7188
     },
     {
       "familyId": "node_0025",
       "label": "Rule Compliance",
       "count": 60,
+      "discoverableCount": 44,
       "discoverabilityRate": 0.7333
     },
     {
       "familyId": "node_0001",
       "label": "Sentiment & Opinion",
       "count": 60,
+      "discoverableCount": 37,
       "discoverabilityRate": 0.6167
     },
     {
       "familyId": "node_0017",
       "label": "Non-literal",
       "count": 58,
+      "discoverableCount": 41,
       "discoverabilityRate": 0.7069
     },
     {
       "familyId": "node_0024",
       "label": "Author Profiling",
       "count": 54,
+      "discoverableCount": 28,
       "discoverabilityRate": 0.5185
     },
     {
       "familyId": "node_0012",
       "label": "Mental Health / Wellbeing",
       "count": 52,
+      "discoverableCount": 23,
       "discoverabilityRate": 0.4423
     },
     {
       "familyId": "node_0034",
       "label": "Logical Reasoning",
       "count": 48,
+      "discoverableCount": 36,
       "discoverabilityRate": 0.75
     },
     {
       "familyId": "node_0018",
       "label": "Text Quality",
       "count": 47,
+      "discoverableCount": 32,
       "discoverabilityRate": 0.6809
     },
     {
       "familyId": "node_0005",
       "label": "Dialogue Act",
       "count": 46,
+      "discoverableCount": 26,
       "discoverabilityRate": 0.5652
     },
     {
       "familyId": "node_0008",
       "label": "Social Norm",
       "count": 43,
+      "discoverableCount": 30,
       "discoverabilityRate": 0.6977
     },
     {
       "familyId": "node_0030",
       "label": "Deception",
       "count": 40,
+      "discoverableCount": 27,
       "discoverabilityRate": 0.675
     },
     {
       "familyId": "node_0002",
       "label": "Emotion",
       "count": 40,
+      "discoverableCount": 27,
       "discoverabilityRate": 0.675
     },
     {
       "familyId": "node_0038",
       "label": "Commonsense Plausibility",
       "count": 39,
+      "discoverableCount": 31,
       "discoverabilityRate": 0.7949
     },
     {
       "familyId": "node_0031",
       "label": "Stereotype & Social Bias",
       "count": 39,
+      "discoverableCount": 26,
       "discoverabilityRate": 0.6667
     },
     {
       "familyId": "node_0004",
       "label": "Intent",
       "count": 36,
+      "discoverableCount": 16,
       "discoverabilityRate": 0.4444
     },
     {
       "familyId": "node_0021",
       "label": "Word Sense Disambiguation (WSD)",
       "count": 32,
+      "discoverableCount": 24,
       "discoverabilityRate": 0.75
     },
     {
       "familyId": "node_0013",
       "label": "Machine-Generated Text",
       "count": 24,
+      "discoverableCount": 17,
       "discoverabilityRate": 0.7083
     },
     {
       "familyId": "node_0016",
       "label": "Event Factuality",
       "count": 23,
+      "discoverableCount": 18,
       "discoverabilityRate": 0.7826
     },
     {
       "familyId": "node_0007",
       "label": "Paraphrase",
       "count": 17,
+      "discoverableCount": 12,
       "discoverabilityRate": 0.7059
     },
     {
       "familyId": "node_0022",
       "label": "Language Identification",
       "count": 10,
+      "discoverableCount": 3,
       "discoverabilityRate": 0.3
     },
     {
       "familyId": "node_0054",
       "label": "Crisis & Urgency",
       "count": 7,
+      "discoverableCount": 3,
       "discoverabilityRate": 0.4286
     }
   ]

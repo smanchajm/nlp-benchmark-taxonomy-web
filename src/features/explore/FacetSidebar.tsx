@@ -1,0 +1,123 @@
+/** Display-only facet sidebar; selection logic stays in the parent. */
+import type { DiscFilter, Facet } from './explore.types';
+import type { DiscFacet } from './explore-facets';
+
+interface FacetButtonProps {
+  label: string;
+  count: number;
+  active: boolean;
+  onClick: () => void;
+}
+
+function FacetButton({ label, count, active, onClick }: FacetButtonProps) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`flex w-full items-center justify-between gap-2.5 border-b border-border/60 px-3.5 py-2 text-left text-[13.5px] transition-colors last:border-b-0 ${
+        active
+          ? 'bg-rubric-wash font-semibold text-rubric-strong'
+          : 'text-foreground hover:bg-secondary'
+      }`}
+    >
+      <span className="truncate">{label}</span>
+      <span className="numeric shrink-0 opacity-60">{count}</span>
+    </button>
+  );
+}
+
+interface FacetGroupProps {
+  title: string;
+  scroll?: boolean;
+  children: React.ReactNode;
+}
+
+function FacetGroup({ title, scroll = false, children }: FacetGroupProps) {
+  return (
+    <div>
+      <div className="mb-2 text-[12.5px] font-semibold text-muted-foreground">{title}</div>
+      <div
+        className={`overflow-hidden rounded-md border border-border bg-card ${
+          scroll ? 'max-h-[420px] overflow-y-auto' : ''
+        }`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export interface FacetSidebarProps {
+  familyFacets: Facet[];
+  leafFacets: Facet[];
+  discFacets: DiscFacet[];
+  totalCount: number;
+  familyId: string | null;
+  leafId: string | null;
+  disc: DiscFilter;
+  onSelectFamily: (id: string | null) => void;
+  onSelectLeaf: (id: string | null) => void;
+  onSelectDisc: (disc: DiscFilter) => void;
+}
+
+export default function FacetSidebar({
+  familyFacets,
+  leafFacets,
+  discFacets,
+  totalCount,
+  familyId,
+  leafId,
+  disc,
+  onSelectFamily,
+  onSelectLeaf,
+  onSelectDisc,
+}: FacetSidebarProps) {
+  return (
+    <aside className="flex flex-col gap-5 lg:sticky lg:top-[88px]">
+      <FacetGroup title="famille" scroll>
+        <FacetButton
+          label="toutes les familles"
+          count={totalCount}
+          active={familyId === null}
+          onClick={() => onSelectFamily(null)}
+        />
+        {familyFacets.map((facet) => (
+          <FacetButton
+            key={facet.id}
+            label={facet.label}
+            count={facet.count}
+            active={facet.id === familyId}
+            onClick={() => onSelectFamily(facet.id === familyId ? null : facet.id)}
+          />
+        ))}
+      </FacetGroup>
+
+      {leafFacets.length > 0 && (
+        <FacetGroup title="feuille">
+          {leafFacets.map((facet) => (
+            <FacetButton
+              key={facet.id}
+              label={facet.label}
+              count={facet.count}
+              active={facet.id === leafId}
+              onClick={() => onSelectLeaf(facet.id === leafId ? null : facet.id)}
+            />
+          ))}
+        </FacetGroup>
+      )}
+
+      <FacetGroup title="découvrabilité">
+        {discFacets.map((facet) => (
+          <FacetButton
+            key={facet.id}
+            label={facet.label}
+            count={facet.count}
+            active={facet.id === disc}
+            onClick={() => onSelectDisc(facet.id)}
+          />
+        ))}
+      </FacetGroup>
+    </aside>
+  );
+}

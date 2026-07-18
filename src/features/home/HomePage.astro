@@ -3,12 +3,12 @@
  * Home feature composition (Accueil.dc.html). Reads pre-computed figures
  * through the data door and hands plain props to the presentational pieces.
  */
+import SiteNav from '@/components/SiteNav.astro';
 import { getStats, getTaxonomy } from '@/lib/data-access';
 
 import { buildFamilyVMs } from './family-vm';
 import HomeFooter from './HomeFooter.astro';
 import HomeHero from './HomeHero.astro';
-import HomeNav from './HomeNav.astro';
 import TreemapSection from './TreemapSection.astro';
 
 const stats = getStats();
@@ -21,7 +21,7 @@ const yearRange =
   firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
 ---
 
-<HomeNav />
+<SiteNav />
 <HomeHero
   total={total}
   families={stats.familyCount}

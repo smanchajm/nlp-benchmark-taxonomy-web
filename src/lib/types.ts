@@ -68,6 +68,8 @@ export const FamilyStatsSchema = z.object({
   familyId: z.string().min(1),
   label: z.string().min(1),
   count: z.number().int().nonnegative(),
+  /** Number of the family's benchmarks with a dataset URL. */
+  discoverableCount: z.number().int().nonnegative(),
   /** Share of the family's benchmarks with a dataset URL, in [0, 1]. */
   discoverabilityRate: z.number().min(0).max(1),
 });
@@ -76,6 +78,8 @@ export type FamilyStats = z.infer<typeof FamilyStatsSchema>;
 /** Shape of `src/data/stats.json` — all aggregates are pre-computed in Python. */
 export const StatsSchema = z.object({
   totalBenchmarks: z.number().int().positive(),
+  /** Benchmarks with a dataset URL, across all families. */
+  totalDiscoverable: z.number().int().nonnegative(),
   familyCount: z.number().int().positive(),
   leafCount: z.number().int().positive(),
   /** Contiguous year range; years without benchmarks appear with count 0. */

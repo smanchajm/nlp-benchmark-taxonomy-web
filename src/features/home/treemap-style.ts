@@ -1,33 +1,9 @@
 /**
  * Pure presentation math for the treemap blocks, transposed from
- * Accueil.dc.html onto the rubric hue (the design used blue; tokens allow
- * one accent hue only). Colors are absolute oklch values computed from the
- * data — they encode discoverability and must not flip with the UI theme,
- * which is why they do not reference token variables.
+ * Accueil.dc.html. The discoverability color encoding itself is shared
+ * with other features and lives in @/lib/discoverability.
  */
 import type { LeafVM } from './home.types';
-
-const RUBRIC_HUE = 32;
-
-/** Ink colors for text sitting ON data-colored blocks (theme-independent). */
-export const BLOCK_INK_LIGHT = 'oklch(0.97 0.008 32)';
-export const BLOCK_INK_DARK = 'oklch(0.185 0.015 75)';
-
-/**
- * Discoverability → block color: light = discoverable, dark = not.
- * Sequential single-hue ramp (lightness-monotone, hence CVD-safe).
- * The legend gradient in TreemapSection.astro mirrors these endpoints.
- */
-export function rateToColor(discoverabilityRate: number): string {
-  const undiscoverable = 1 - discoverabilityRate;
-  const lightness = 0.94 - undiscoverable * 0.61;
-  return `oklch(${lightness.toFixed(3)} 0.06 ${RUBRIC_HUE})`;
-}
-
-/** Below this discoverability the block is dark enough to need light ink. */
-export function isDarkBlock(discoverabilityRate: number): boolean {
-  return 1 - discoverabilityRate > 0.62;
-}
 
 /**
  * Which leaves fit inside a block (from the design mock):

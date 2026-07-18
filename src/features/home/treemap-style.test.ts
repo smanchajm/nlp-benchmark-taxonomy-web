@@ -1,33 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { LeafVM } from './home.types';
-import {
-  approxBlockAreaPx,
-  blockTypography,
-  isDarkBlock,
-  rateToColor,
-  visibleLeaves,
-} from './treemap-style';
-
-describe('rateToColor', () => {
-  it('is light when fully discoverable, dark when not', () => {
-    expect(rateToColor(1)).toBe('oklch(0.940 0.06 32)');
-    expect(rateToColor(0)).toBe('oklch(0.330 0.06 32)');
-  });
-
-  it('is monotone in the rate', () => {
-    const lightness = (rate: number): number => Number(rateToColor(rate).slice(6, 11));
-    expect(lightness(0.2)).toBeLessThan(lightness(0.8));
-  });
-});
-
-describe('isDarkBlock', () => {
-  it('needs light ink only below ~38% discoverability', () => {
-    expect(isDarkBlock(0.3)).toBe(true);
-    expect(isDarkBlock(0.38)).toBe(false);
-    expect(isDarkBlock(0.9)).toBe(false);
-  });
-});
+import { approxBlockAreaPx, blockTypography, visibleLeaves } from './treemap-style';
 
 describe('visibleLeaves', () => {
   const leaves: LeafVM[] = [
