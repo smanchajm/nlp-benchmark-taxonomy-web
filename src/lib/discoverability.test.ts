@@ -4,8 +4,8 @@ import { isDarkSurface, rateToColor } from '@/lib/discoverability';
 
 describe('rateToColor', () => {
   it('is light when fully discoverable, dark when not', () => {
-    expect(rateToColor(1)).toBe('oklch(0.940 0.06 32)');
-    expect(rateToColor(0)).toBe('oklch(0.330 0.06 32)');
+    expect(rateToColor(1)).toBe('oklch(0.940 0.06 255)');
+    expect(rateToColor(0)).toBe('oklch(0.330 0.06 255)');
   });
 
   it('is monotone in the rate', () => {

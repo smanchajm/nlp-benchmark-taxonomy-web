@@ -80,7 +80,7 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
               }}
             >
               <div
-                className="h-full w-full overflow-hidden rounded-sm border border-border transition-colors hover:border-rubric"
+                className="h-full w-full overflow-hidden rounded-lg border border-border transition-[border-color,box-shadow] duration-200 hover:border-brand-focus/55 hover:shadow-brand-hover"
                 style={{
                   background: rateToColor(block.discoverabilityRate),
                   color: dark ? INK_ON_DARK : INK_ON_LIGHT,

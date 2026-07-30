@@ -34,8 +34,8 @@ function PagerButton({
       type="button"
       disabled={!enabled}
       onClick={onClick}
-      className={`rounded-md border border-border bg-card px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
-        enabled ? 'text-foreground hover:bg-secondary' : 'cursor-default text-muted-foreground/50'
+      className={`rounded-lg border border-border bg-card px-3.5 py-1.5 text-[13px] font-medium shadow-xs transition-colors ${
+        enabled ? 'text-foreground hover:bg-accent' : 'cursor-default text-muted-foreground/50'
       }`}
     >
       {label}
@@ -61,7 +61,7 @@ export default function ResultsTable({
   onNextPage,
 }: ResultsTableProps) {
   return (
-    <main className="overflow-hidden rounded-md border border-border bg-card">
+    <main className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
       <div
         className={`${GRID} border-b border-border bg-muted py-3 text-[12.5px] font-semibold text-muted-foreground`}
       >

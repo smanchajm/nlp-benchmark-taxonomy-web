@@ -17,8 +17,8 @@ function FacetButton({ label, count, active, onClick }: FacetButtonProps) {
       onClick={onClick}
       className={`flex w-full items-center justify-between gap-2.5 border-b border-border/60 px-3.5 py-2 text-left text-[13.5px] transition-colors last:border-b-0 ${
         active
-          ? 'bg-rubric-wash font-semibold text-rubric-strong'
-          : 'text-foreground hover:bg-secondary'
+          ? 'bg-brand-wash font-semibold text-brand-strong'
+          : 'text-foreground hover:bg-accent'
       }`}
     >
       <span className="truncate">{label}</span>
@@ -38,7 +38,7 @@ function FacetGroup({ title, scroll = false, children }: FacetGroupProps) {
     <div>
       <div className="mb-2 text-[12.5px] font-semibold text-muted-foreground">{title}</div>
       <div
-        className={`overflow-hidden rounded-md border border-border bg-card ${
+        className={`overflow-hidden rounded-xl border border-border bg-card shadow-soft ${
           scroll ? 'max-h-[420px] overflow-y-auto' : ''
         }`}
       >
