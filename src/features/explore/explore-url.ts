@@ -8,6 +8,8 @@ import type { DiscFilter, ExploreFilters } from './explore.types';
 export const DEFAULT_FILTERS: ExploreFilters = {
   familyId: null,
   leafId: null,
+  domainId: null,
+  langId: null,
   disc: 'all',
   query: '',
   page: 0,
@@ -23,6 +25,8 @@ export function parseExploreParams(search: string): ExploreFilters {
   return {
     familyId: params.get('family'),
     leafId: params.get('leaf'),
+    domainId: params.get('domain'),
+    langId: params.get('lang'),
     disc: parseDisc(params.get('disc')),
     query: params.get('q') ?? '',
     page: Number.isFinite(pageRaw) && pageRaw >= 1 ? pageRaw - 1 : 0,
@@ -34,6 +38,8 @@ export function serializeExploreParams(filters: ExploreFilters): string {
   const params = new URLSearchParams();
   if (filters.familyId !== null) params.set('family', filters.familyId);
   if (filters.leafId !== null) params.set('leaf', filters.leafId);
+  if (filters.domainId !== null) params.set('domain', filters.domainId);
+  if (filters.langId !== null) params.set('lang', filters.langId);
   if (filters.disc !== 'all') params.set('disc', filters.disc);
   if (filters.query !== '') params.set('q', filters.query);
   if (filters.page > 0) params.set('page', String(filters.page + 1));

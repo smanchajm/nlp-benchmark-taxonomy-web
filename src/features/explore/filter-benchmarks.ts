@@ -13,13 +13,15 @@ import type { ExploreFilters } from './explore.types';
  */
 export function filterBenchmarks(
   benchmarks: readonly Benchmark[],
-  filters: Pick<ExploreFilters, 'familyId' | 'leafId' | 'disc'>,
+  filters: Pick<ExploreFilters, 'familyId' | 'leafId' | 'domainId' | 'langId' | 'disc'>,
   queryMatches: ReadonlySet<string> | null,
 ): Benchmark[] {
   return benchmarks.filter(
     (b) =>
       (filters.familyId === null || b.familyId === filters.familyId) &&
       (filters.leafId === null || b.leafId === filters.leafId) &&
+      (filters.domainId === null || b.thematicDomain === filters.domainId) &&
+      (filters.langId === null || b.languages.includes(filters.langId)) &&
       (filters.disc === 'all' || (filters.disc === 'yes') === (b.datasetUrl !== null)) &&
       (queryMatches === null || queryMatches.has(b.id)),
   );

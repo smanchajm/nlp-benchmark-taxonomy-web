@@ -10,6 +10,10 @@ export type DiscFilter = 'all' | 'yes' | 'no';
 export interface ExploreFilters {
   familyId: string | null;
   leafId: string | null;
+  /** Curated application domain (thematicDomain code). */
+  domainId: string | null;
+  /** ISO 639-3 code; matches benchmarks listing that language. */
+  langId: string | null;
   disc: DiscFilter;
   query: string;
   page: number;

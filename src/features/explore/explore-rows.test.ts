@@ -27,6 +27,7 @@ const bench = (id: string, over: Partial<Benchmark> = {}): Benchmark => ({
   leafId: 'leaf-a1',
   taskDescription: null,
   domainDescription: null,
+  thematicDomain: 'general',
   domain: null,
   citedBy: null,
   url: null,

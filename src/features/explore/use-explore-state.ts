@@ -25,7 +25,14 @@ const getSearch = (): string => window.location.search;
 const getServerSearch = (): string => '';
 
 /** Filter keys whose change sends the user back to the first page. */
-const PAGE_RESETTING_KEYS = ['familyId', 'leafId', 'disc', 'query'] as const;
+const PAGE_RESETTING_KEYS = [
+  'familyId',
+  'leafId',
+  'domainId',
+  'langId',
+  'disc',
+  'query',
+] as const;
 
 export function useExploreState(): [ExploreFilters, (patch: Partial<ExploreFilters>) => void] {
   const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);

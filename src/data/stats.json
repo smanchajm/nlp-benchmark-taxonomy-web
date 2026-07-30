@@ -76,182 +76,1922 @@
       "label": "NLI",
       "count": 115,
       "discoverableCount": 84,
-      "discoverabilityRate": 0.7304
+      "discoverabilityRate": 0.7304,
+      "byThematicDomain": {
+        "general": 86,
+        "news": 7,
+        "biomedical": 6,
+        "scientific": 5,
+        "literary": 3,
+        "politics": 2,
+        "legal": 2,
+        "education": 2,
+        "finance": 1,
+        "e_commerce": 1
+      },
+      "byLanguage": {
+        "und": 51,
+        "eng": 30,
+        "mul": 6,
+        "cmn": 6,
+        "tel": 3,
+        "spa": 3,
+        "ita": 3,
+        "hin": 2,
+        "ben": 2,
+        "guj": 2,
+        "kan": 2,
+        "mal": 2,
+        "mar": 2,
+        "ori": 2,
+        "pan": 2,
+        "tam": 2,
+        "urd": 2,
+        "arb": 2,
+        "fra": 2,
+        "eus": 2,
+        "jpn": 2,
+        "deu": 2,
+        "rus": 1,
+        "jam": 1,
+        "por": 1,
+        "tur": 1,
+        "aii": 1,
+        "aym": 1,
+        "bzd": 1,
+        "cni": 1,
+        "gn": 1,
+        "hch": 1,
+        "nah": 1,
+        "oto": 1,
+        "quy": 1,
+        "tar": 1,
+        "vie": 1,
+        "slv": 1,
+        "ind": 1,
+        "heb": 1,
+        "ron": 1,
+        "ces": 1,
+        "ukr": 1,
+        "nld": 1
+      }
     },
     {
       "familyId": "node_0010",
       "label": "Stance",
       "count": 102,
       "discoverableCount": 75,
-      "discoverabilityRate": 0.7353
+      "discoverabilityRate": 0.7353,
+      "byThematicDomain": {
+        "general": 48,
+        "politics": 25,
+        "news": 15,
+        "e_commerce": 4,
+        "finance": 4,
+        "other": 2,
+        "mental_health": 2,
+        "biomedical": 1,
+        "education": 1
+      },
+      "byLanguage": {
+        "und": 42,
+        "eng": 28,
+        "deu": 10,
+        "arb": 6,
+        "ben": 4,
+        "mul": 4,
+        "fra": 4,
+        "hin": 3,
+        "zho": 3,
+        "por": 2,
+        "ary": 2,
+        "cat": 2,
+        "tur": 2,
+        "tel": 2,
+        "dan": 2,
+        "ars": 1,
+        "ell": 1,
+        "ita": 1,
+        "hun": 1,
+        "srp": 1,
+        "wol": 1,
+        "nld": 1,
+        "ron": 1,
+        "mkd": 1,
+        "asm": 1,
+        "bod": 1,
+        "doi": 1,
+        "guj": 1,
+        "kan": 1,
+        "kas": 1,
+        "kok": 1,
+        "mai": 1,
+        "mal": 1,
+        "mar": 1,
+        "mni": 1,
+        "nep": 1,
+        "ori": 1,
+        "pan": 1,
+        "san": 1,
+        "sat": 1,
+        "snd": 1,
+        "tam": 1,
+        "urd": 1,
+        "amh": 1,
+        "arq": 1,
+        "hau": 1,
+        "ibo": 1,
+        "kin": 1,
+        "pcm": 1,
+        "orm": 1,
+        "swh": 1,
+        "tir": 1,
+        "twi": 1,
+        "tso": 1,
+        "yor": 1,
+        "msa": 1,
+        "rus": 1,
+        "fas": 1,
+        "spa": 1
+      }
     },
     {
       "familyId": "node_0011",
       "label": "Abusive Language",
       "count": 99,
       "discoverableCount": 77,
-      "discoverabilityRate": 0.7778
+      "discoverabilityRate": 0.7778,
+      "byThematicDomain": {
+        "general": 89,
+        "other": 4,
+        "news": 3,
+        "legal": 1,
+        "mental_health": 1,
+        "literary": 1
+      },
+      "byLanguage": {
+        "und": 36,
+        "eng": 20,
+        "cmn": 8,
+        "deu": 7,
+        "fra": 5,
+        "ben": 5,
+        "kor": 5,
+        "spa": 4,
+        "por": 4,
+        "arb": 3,
+        "hin": 3,
+        "ind": 2,
+        "ita": 2,
+        "pol": 2,
+        "ell": 2,
+        "jav": 1,
+        "sun": 1,
+        "min": 1,
+        "bul": 1,
+        "mar": 1,
+        "mul": 1,
+        "kaz": 1,
+        "rus": 1,
+        "msa": 1,
+        "ron": 1,
+        "tur": 1,
+        "fin": 1,
+        "jpn": 1,
+        "tha": 1,
+        "zho": 1,
+        "tel": 1,
+        "kan": 1,
+        "guj": 1,
+        "heb": 1,
+        "urd": 1,
+        "hrv": 1
+      }
     },
     {
       "familyId": "node_0009",
       "label": "Fact & Claim",
       "count": 83,
       "discoverableCount": 71,
-      "discoverabilityRate": 0.8554
+      "discoverabilityRate": 0.8554,
+      "byThematicDomain": {
+        "general": 34,
+        "news": 18,
+        "biomedical": 13,
+        "politics": 8,
+        "scientific": 4,
+        "mental_health": 1,
+        "legal": 1,
+        "finance": 1,
+        "education": 1,
+        "literary": 1,
+        "e_commerce": 1
+      },
+      "byLanguage": {
+        "und": 42,
+        "eng": 22,
+        "tur": 5,
+        "cmn": 5,
+        "mul": 4,
+        "fra": 3,
+        "ron": 2,
+        "deu": 2,
+        "kor": 2,
+        "ben": 2,
+        "jpn": 2,
+        "eus": 1,
+        "cat": 1,
+        "glg": 1,
+        "spa": 1,
+        "heb": 1,
+        "ara": 1,
+        "ind": 1,
+        "swh": 1,
+        "tam": 1,
+        "dan": 1,
+        "hin": 1,
+        "ces": 1,
+        "pol": 1,
+        "slk": 1,
+        "ita": 1,
+        "zho": 1,
+        "ell": 1,
+        "sqi": 1,
+        "hrv": 1,
+        "srp": 1,
+        "mkd": 1,
+        "bul": 1,
+        "arb": 1,
+        "fas": 1
+      }
     },
     {
       "familyId": "other",
       "label": "Other",
       "count": 74,
       "discoverableCount": 52,
-      "discoverabilityRate": 0.7027
+      "discoverabilityRate": 0.7027,
+      "byThematicDomain": {
+        "general": 36,
+        "literary": 8,
+        "legal": 7,
+        "mental_health": 4,
+        "education": 4,
+        "politics": 3,
+        "news": 3,
+        "biomedical": 3,
+        "other": 2,
+        "scientific": 2,
+        "finance": 1,
+        "e_commerce": 1
+      },
+      "byLanguage": {
+        "und": 41,
+        "eng": 17,
+        "deu": 5,
+        "cmn": 3,
+        "fra": 3,
+        "mul": 2,
+        "arb": 1,
+        "ita": 1,
+        "rus": 1,
+        "dan": 1,
+        "hin": 1,
+        "bar": 1,
+        "hau": 1,
+        "ibo": 1,
+        "pcm": 1,
+        "yor": 1,
+        "nld": 1
+      }
     },
     {
       "familyId": "node_0003",
       "label": "Topic / Subject",
       "count": 64,
       "discoverableCount": 46,
-      "discoverabilityRate": 0.7188
+      "discoverabilityRate": 0.7188,
+      "byThematicDomain": {
+        "general": 20,
+        "news": 8,
+        "legal": 7,
+        "biomedical": 6,
+        "politics": 5,
+        "other": 5,
+        "scientific": 3,
+        "literary": 3,
+        "e_commerce": 2,
+        "finance": 2,
+        "mental_health": 2,
+        "education": 1
+      },
+      "byLanguage": {
+        "und": 28,
+        "eng": 20,
+        "fra": 7,
+        "mul": 6,
+        "deu": 6,
+        "spa": 3,
+        "jpn": 3,
+        "arb": 2,
+        "ell": 2,
+        "ces": 2,
+        "dan": 2,
+        "nld": 2,
+        "ita": 2,
+        "bul": 1,
+        "hrv": 1,
+        "est": 1,
+        "fin": 1,
+        "hun": 1,
+        "gle": 1,
+        "lav": 1,
+        "lit": 1,
+        "mlt": 1,
+        "pol": 1,
+        "por": 1,
+        "ron": 1,
+        "slk": 1,
+        "slv": 1,
+        "swe": 1,
+        "ana": 1,
+        "efi": 1,
+        "ibb": 1,
+        "oro": 1,
+        "lao": 1,
+        "rus": 1,
+        "zho": 1,
+        "fas": 1
+      }
     },
     {
       "familyId": "node_0025",
       "label": "Rule Compliance",
       "count": 60,
       "discoverableCount": 44,
-      "discoverabilityRate": 0.7333
+      "discoverabilityRate": 0.7333,
+      "byThematicDomain": {
+        "legal": 25,
+        "general": 17,
+        "biomedical": 4,
+        "other": 3,
+        "scientific": 3,
+        "education": 2,
+        "literary": 2,
+        "news": 2,
+        "finance": 1,
+        "e_commerce": 1
+      },
+      "byLanguage": {
+        "und": 29,
+        "eng": 12,
+        "fra": 3,
+        "arb": 3,
+        "deu": 3,
+        "bul": 2,
+        "cmn": 2,
+        "ron": 1,
+        "hin": 1,
+        "pol": 1,
+        "kor": 1,
+        "ita": 1,
+        "rus": 1,
+        "mul": 1,
+        "ltz": 1,
+        "urd": 1,
+        "jpn": 1
+      }
     },
     {
       "familyId": "node_0001",
       "label": "Sentiment & Opinion",
       "count": 60,
       "discoverableCount": 37,
-      "discoverabilityRate": 0.6167
+      "discoverabilityRate": 0.6167,
+      "byThematicDomain": {
+        "general": 27,
+        "e_commerce": 22,
+        "news": 4,
+        "literary": 3,
+        "mental_health": 1,
+        "politics": 1,
+        "finance": 1,
+        "biomedical": 1
+      },
+      "byLanguage": {
+        "und": 17,
+        "eng": 11,
+        "fra": 4,
+        "arb": 4,
+        "deu": 4,
+        "hin": 2,
+        "kor": 2,
+        "fas": 2,
+        "tel": 2,
+        "ben": 2,
+        "ita": 2,
+        "spa": 2,
+        "jpn": 2,
+        "nno": 2,
+        "ces": 2,
+        "pol": 2,
+        "ron": 2,
+        "cmn": 2,
+        "arq": 1,
+        "ars": 1,
+        "ary": 1,
+        "dan": 1,
+        "nor": 1,
+        "heb": 1,
+        "ind": 1,
+        "mul": 1,
+        "gsw": 1,
+        "zho": 1,
+        "yue": 1,
+        "bul": 1,
+        "lit": 1,
+        "por": 1,
+        "swe": 1,
+        "ori": 1,
+        "mag": 1,
+        "hau": 1,
+        "ibo": 1,
+        "pcm": 1,
+        "yor": 1,
+        "nob": 1,
+        "amh": 1
+      }
     },
     {
       "familyId": "node_0017",
       "label": "Non-literal",
       "count": 58,
       "discoverableCount": 41,
-      "discoverabilityRate": 0.7069
+      "discoverabilityRate": 0.7069,
+      "byThematicDomain": {
+        "general": 45,
+        "literary": 5,
+        "news": 4,
+        "politics": 2,
+        "biomedical": 1,
+        "scientific": 1
+      },
+      "byLanguage": {
+        "und": 18,
+        "eng": 18,
+        "cmn": 5,
+        "hin": 3,
+        "arb": 2,
+        "rus": 2,
+        "mul": 2,
+        "fas": 2,
+        "por": 2,
+        "kor": 2,
+        "spa": 2,
+        "est": 1,
+        "dan": 1,
+        "nor": 1,
+        "ita": 1,
+        "ben": 1,
+        "ind": 1,
+        "jav": 1,
+        "kan": 1,
+        "sun": 1,
+        "swh": 1,
+        "yor": 1,
+        "deu": 1,
+        "ces": 1,
+        "ron": 1,
+        "en-au": 1,
+        "en-in": 1,
+        "heb": 1,
+        "nld": 1
+      }
     },
     {
       "familyId": "node_0024",
       "label": "Author Profiling",
       "count": 54,
       "discoverableCount": 28,
-      "discoverabilityRate": 0.5185
+      "discoverabilityRate": 0.5185,
+      "byThematicDomain": {
+        "general": 40,
+        "e_commerce": 4,
+        "literary": 3,
+        "mental_health": 2,
+        "politics": 2,
+        "news": 1,
+        "education": 1,
+        "other": 1
+      },
+      "byLanguage": {
+        "eng": 14,
+        "und": 11,
+        "arb": 7,
+        "apc": 5,
+        "afb": 5,
+        "acm": 4,
+        "arz": 3,
+        "ary": 3,
+        "aeb": 3,
+        "fin": 3,
+        "cmn": 3,
+        "nob": 2,
+        "nno": 2,
+        "spa": 2,
+        "rus": 2,
+        "nor": 1,
+        "amh": 1,
+        "byn": 1,
+        "gez": 1,
+        "tig": 1,
+        "tir": 1,
+        "tam": 1,
+        "fra": 1,
+        "heb": 1,
+        "ars": 1,
+        "ajp": 1,
+        "acq": 1,
+        "gan": 1,
+        "aht": 1,
+        "ale": 1,
+        "esu": 1,
+        "gwi": 1,
+        "haa": 1,
+        "hnh": 1,
+        "hoi": 1,
+        "ing": 1,
+        "kkz": 1,
+        "koy": 1,
+        "tgx": 1,
+        "tcb": 1,
+        "tfn": 1,
+        "tlj": 1,
+        "tpa": 1,
+        "tuu": 1,
+        "ypk": 1,
+        "ess": 1,
+        "nai": 1,
+        "nui": 1,
+        "por": 1
+      }
     },
     {
       "familyId": "node_0012",
       "label": "Mental Health / Wellbeing",
       "count": 52,
       "discoverableCount": 23,
-      "discoverabilityRate": 0.4423
+      "discoverabilityRate": 0.4423,
+      "byThematicDomain": {
+        "mental_health": 29,
+        "biomedical": 13,
+        "general": 7,
+        "news": 1,
+        "literary": 1,
+        "other": 1
+      },
+      "byLanguage": {
+        "und": 34,
+        "eng": 6,
+        "kor": 4,
+        "spa": 3,
+        "por": 3,
+        "fra": 2,
+        "deu": 2,
+        "nld": 2,
+        "cmn": 1,
+        "ita": 1,
+        "zho": 1,
+        "hin": 1,
+        "arb": 1,
+        "pol": 1
+      }
     },
     {
       "familyId": "node_0034",
       "label": "Logical Reasoning",
       "count": 48,
       "discoverableCount": 36,
-      "discoverabilityRate": 0.75
+      "discoverabilityRate": 0.75,
+      "byThematicDomain": {
+        "general": 29,
+        "scientific": 5,
+        "education": 3,
+        "legal": 3,
+        "biomedical": 2,
+        "mental_health": 2,
+        "news": 2,
+        "finance": 1,
+        "politics": 1
+      },
+      "byLanguage": {
+        "und": 37,
+        "eng": 7,
+        "deu": 2,
+        "ron": 1,
+        "bul": 1,
+        "fra": 1,
+        "zho": 1,
+        "dan": 1,
+        "spa": 1,
+        "tur": 1,
+        "urd": 1,
+        "mul": 1,
+        "jpn": 1,
+        "cmn": 1,
+        "nld": 1
+      }
     },
     {
       "familyId": "node_0018",
       "label": "Text Quality",
       "count": 47,
       "discoverableCount": 32,
-      "discoverabilityRate": 0.6809
+      "discoverabilityRate": 0.6809,
+      "byThematicDomain": {
+        "general": 21,
+        "education": 18,
+        "other": 2,
+        "literary": 2,
+        "scientific": 2,
+        "e_commerce": 1,
+        "mental_health": 1
+      },
+      "byLanguage": {
+        "und": 12,
+        "eng": 9,
+        "deu": 5,
+        "fra": 4,
+        "ita": 3,
+        "jpn": 3,
+        "kor": 2,
+        "mul": 2,
+        "cmn": 2,
+        "spa": 1,
+        "ces": 1,
+        "dan": 1,
+        "por": 1,
+        "arb": 1,
+        "ell": 1,
+        "ind": 1,
+        "rus": 1,
+        "tam": 1
+      }
     },
     {
       "familyId": "node_0005",
       "label": "Dialogue Act",
       "count": 46,
       "discoverableCount": 26,
-      "discoverabilityRate": 0.5652
+      "discoverabilityRate": 0.5652,
+      "byThematicDomain": {
+        "general": 29,
+        "politics": 5,
+        "scientific": 4,
+        "education": 2,
+        "e_commerce": 2,
+        "news": 2,
+        "literary": 1,
+        "mental_health": 1
+      },
+      "byLanguage": {
+        "und": 17,
+        "eng": 16,
+        "fra": 4,
+        "spa": 2,
+        "deu": 2,
+        "mul": 1,
+        "hin": 1,
+        "arb": 1,
+        "por": 1,
+        "slv": 1,
+        "fin": 1,
+        "ita": 1,
+        "uig": 1
+      }
     },
     {
       "familyId": "node_0008",
       "label": "Social Norm",
       "count": 43,
       "discoverableCount": 30,
-      "discoverabilityRate": 0.6977
+      "discoverabilityRate": 0.6977,
+      "byThematicDomain": {
+        "general": 36,
+        "literary": 3,
+        "news": 2,
+        "politics": 1,
+        "education": 1
+      },
+      "byLanguage": {
+        "und": 20,
+        "eng": 8,
+        "cmn": 4,
+        "fas": 3,
+        "arb": 2,
+        "ben": 2,
+        "fra": 2,
+        "mul": 2,
+        "ind": 1,
+        "hin": 1,
+        "kor": 1,
+        "aae": 1,
+        "ron": 1,
+        "spa": 1
+      }
     },
     {
       "familyId": "node_0030",
       "label": "Deception",
       "count": 40,
       "discoverableCount": 27,
-      "discoverabilityRate": 0.675
+      "discoverabilityRate": 0.675,
+      "byThematicDomain": {
+        "general": 14,
+        "news": 10,
+        "other": 5,
+        "e_commerce": 4,
+        "finance": 3,
+        "politics": 2,
+        "biomedical": 1,
+        "mental_health": 1
+      },
+      "byLanguage": {
+        "und": 21,
+        "eng": 9,
+        "ben": 2,
+        "fra": 2,
+        "spa": 2,
+        "ron": 1,
+        "ita": 1,
+        "kor": 1,
+        "fil": 1,
+        "rus": 1,
+        "bul": 1,
+        "cmn": 1,
+        "arb": 1
+      }
     },
     {
       "familyId": "node_0002",
       "label": "Emotion",
       "count": 40,
       "discoverableCount": 27,
-      "discoverabilityRate": 0.675
+      "discoverabilityRate": 0.675,
+      "byThematicDomain": {
+        "general": 28,
+        "literary": 5,
+        "mental_health": 2,
+        "news": 2,
+        "politics": 1,
+        "biomedical": 1,
+        "other": 1
+      },
+      "byLanguage": {
+        "eng": 14,
+        "und": 13,
+        "deu": 2,
+        "hin": 2,
+        "ron": 2,
+        "kor": 2,
+        "grc": 2,
+        "kan": 1,
+        "amh": 1,
+        "arb": 1,
+        "spa": 1,
+        "nld": 1,
+        "ukr": 1,
+        "fra": 1,
+        "ben": 1,
+        "lav": 1,
+        "swh": 1,
+        "rus": 1,
+        "fas": 1,
+        "aka": 1
+      }
     },
     {
       "familyId": "node_0038",
       "label": "Commonsense Plausibility",
       "count": 39,
       "discoverableCount": 31,
-      "discoverabilityRate": 0.7949
+      "discoverabilityRate": 0.7949,
+      "byThematicDomain": {
+        "general": 34,
+        "literary": 2,
+        "news": 1,
+        "biomedical": 1,
+        "other": 1
+      },
+      "byLanguage": {
+        "und": 18,
+        "eng": 12,
+        "mul": 3,
+        "ind": 3,
+        "fas": 1,
+        "ron": 1,
+        "rus": 1,
+        "jpn": 1,
+        "est": 1,
+        "hat": 1,
+        "ita": 1,
+        "qub": 1,
+        "swc": 1,
+        "tam": 1,
+        "tha": 1,
+        "tur": 1,
+        "vie": 1,
+        "zho": 1,
+        "deu": 1,
+        "cmn": 1
+      }
     },
     {
       "familyId": "node_0031",
       "label": "Stereotype & Social Bias",
       "count": 39,
       "discoverableCount": 26,
-      "discoverabilityRate": 0.6667
+      "discoverabilityRate": 0.6667,
+      "byThematicDomain": {
+        "general": 30,
+        "news": 3,
+        "mental_health": 2,
+        "education": 1,
+        "politics": 1,
+        "biomedical": 1,
+        "other": 1
+      },
+      "byLanguage": {
+        "und": 13,
+        "eng": 9,
+        "spa": 4,
+        "mul": 3,
+        "cmn": 3,
+        "arb": 2,
+        "ita": 2,
+        "ces": 1,
+        "fra": 1,
+        "slv": 1,
+        "deu": 1,
+        "rus": 1,
+        "ben": 1,
+        "swe": 1,
+        "kor": 1,
+        "tam": 1,
+        "mal": 1,
+        "hin": 1
+      }
     },
     {
       "familyId": "node_0004",
       "label": "Intent",
       "count": 36,
       "discoverableCount": 16,
-      "discoverabilityRate": 0.4444
+      "discoverabilityRate": 0.4444,
+      "byThematicDomain": {
+        "general": 19,
+        "e_commerce": 5,
+        "biomedical": 3,
+        "finance": 2,
+        "mental_health": 2,
+        "other": 2,
+        "education": 1,
+        "politics": 1,
+        "scientific": 1
+      },
+      "byLanguage": {
+        "und": 21,
+        "eng": 7,
+        "fra": 6,
+        "arb": 2,
+        "ara": 1,
+        "cmn": 1,
+        "ajp": 1,
+        "deu": 1,
+        "spa": 1,
+        "grc": 1,
+        "yue": 1,
+        "hin": 1,
+        "mul": 1,
+        "swe": 1,
+        "fin": 1
+      }
     },
     {
       "familyId": "node_0021",
       "label": "Word Sense Disambiguation (WSD)",
       "count": 32,
       "discoverableCount": 24,
-      "discoverabilityRate": 0.75
+      "discoverabilityRate": 0.75,
+      "byThematicDomain": {
+        "general": 26,
+        "scientific": 3,
+        "literary": 1,
+        "news": 1,
+        "e_commerce": 1
+      },
+      "byLanguage": {
+        "und": 11,
+        "deu": 8,
+        "eng": 8,
+        "fra": 4,
+        "spa": 3,
+        "ita": 3,
+        "por": 2,
+        "zho": 2,
+        "jpn": 2,
+        "kor": 2,
+        "hrv": 2,
+        "swe": 1,
+        "arb": 1,
+        "lat": 1,
+        "ron": 1,
+        "bam": 1,
+        "lit": 1,
+        "sqi": 1,
+        "rus": 1,
+        "tur": 1,
+        "hin": 1,
+        "bul": 1,
+        "dan": 1,
+        "est": 1,
+        "fas": 1,
+        "srp": 1,
+        "cmn": 1
+      }
     },
     {
       "familyId": "node_0013",
       "label": "Machine-Generated Text",
       "count": 24,
       "discoverableCount": 17,
-      "discoverabilityRate": 0.7083
+      "discoverabilityRate": 0.7083,
+      "byThematicDomain": {
+        "general": 17,
+        "news": 2,
+        "scientific": 2,
+        "e_commerce": 1,
+        "education": 1,
+        "literary": 1
+      },
+      "byLanguage": {
+        "und": 14,
+        "eng": 4,
+        "fra": 2,
+        "mul": 2,
+        "kor": 1,
+        "bul": 1,
+        "cmn": 1,
+        "zho": 1
+      }
     },
     {
       "familyId": "node_0016",
       "label": "Event Factuality",
       "count": 23,
       "discoverableCount": 18,
-      "discoverabilityRate": 0.7826
+      "discoverabilityRate": 0.7826,
+      "byThematicDomain": {
+        "general": 17,
+        "news": 3,
+        "politics": 2,
+        "e_commerce": 1
+      },
+      "byLanguage": {
+        "eng": 9,
+        "und": 7,
+        "spa": 3,
+        "arb": 2,
+        "zho": 2,
+        "arz": 1,
+        "heb": 1,
+        "ars": 1,
+        "cmn": 1,
+        "deu": 1,
+        "jpn": 1
+      }
     },
     {
       "familyId": "node_0007",
       "label": "Paraphrase",
       "count": 17,
       "discoverableCount": 12,
-      "discoverabilityRate": 0.7059
+      "discoverabilityRate": 0.7059,
+      "byThematicDomain": {
+        "general": 8,
+        "news": 5,
+        "biomedical": 1,
+        "finance": 1,
+        "scientific": 1,
+        "politics": 1
+      },
+      "byLanguage": {
+        "und": 5,
+        "eng": 3,
+        "pbt": 1,
+        "nld": 1,
+        "cmn": 1,
+        "rus": 1,
+        "fas": 1,
+        "mul": 1,
+        "ltz": 1,
+        "urd": 1,
+        "fra": 1,
+        "spa": 1,
+        "deu": 1,
+        "zho": 1,
+        "jpn": 1,
+        "kor": 1
+      }
     },
     {
       "familyId": "node_0022",
       "label": "Language Identification",
       "count": 10,
       "discoverableCount": 3,
-      "discoverabilityRate": 0.3
+      "discoverabilityRate": 0.3,
+      "byThematicDomain": {
+        "general": 10
+      },
+      "byLanguage": {
+        "mul": 6,
+        "und": 2,
+        "hin": 1,
+        "eng": 1,
+        "ltz": 1,
+        "deu": 1,
+        "fra": 1
+      }
     },
     {
       "familyId": "node_0054",
       "label": "Crisis & Urgency",
       "count": 7,
       "discoverableCount": 3,
-      "discoverabilityRate": 0.4286
+      "discoverabilityRate": 0.4286,
+      "byThematicDomain": {
+        "general": 4,
+        "other": 2,
+        "biomedical": 1
+      },
+      "byLanguage": {
+        "und": 3,
+        "eng": 2,
+        "fra": 1,
+        "mul": 1,
+        "sin": 1,
+        "ori": 1,
+        "ukr": 1
+      }
+    }
+  ],
+  "byThematicDomain": [
+    {
+      "id": "general",
+      "label": "généraliste",
+      "count": 771
+    },
+    {
+      "id": "news",
+      "label": "presse",
+      "count": 99
+    },
+    {
+      "id": "politics",
+      "label": "politique",
+      "count": 63
+    },
+    {
+      "id": "biomedical",
+      "label": "biomédical",
+      "count": 59
+    },
+    {
+      "id": "mental_health",
+      "label": "santé mentale",
+      "count": 53
+    },
+    {
+      "id": "e_commerce",
+      "label": "e-commerce",
+      "count": 51
+    },
+    {
+      "id": "legal",
+      "label": "juridique",
+      "count": 46
+    },
+    {
+      "id": "literary",
+      "label": "littéraire",
+      "count": 45
+    },
+    {
+      "id": "education",
+      "label": "éducation",
+      "count": 39
+    },
+    {
+      "id": "scientific",
+      "label": "scientifique",
+      "count": 36
+    },
+    {
+      "id": "other",
+      "label": "autre",
+      "count": 32
+    },
+    {
+      "id": "finance",
+      "label": "finance",
+      "count": 18
+    }
+  ],
+  "byLanguage": [
+    {
+      "id": "und",
+      "label": "non précisée",
+      "count": 563
+    },
+    {
+      "id": "eng",
+      "label": "anglais",
+      "count": 316
+    },
+    {
+      "id": "deu",
+      "label": "allemand",
+      "count": 67
+    },
+    {
+      "id": "fra",
+      "label": "français",
+      "count": 64
+    },
+    {
+      "id": "cmn",
+      "label": "mandarin",
+      "count": 52
+    },
+    {
+      "id": "mul",
+      "label": "multilingue",
+      "count": 50
+    },
+    {
+      "id": "arb",
+      "label": "arabe standard",
+      "count": 45
+    },
+    {
+      "id": "spa",
+      "label": "espagnol",
+      "count": 41
+    },
+    {
+      "id": "kor",
+      "label": "coréen",
+      "count": 27
+    },
+    {
+      "id": "ita",
+      "label": "italien",
+      "count": 26
+    },
+    {
+      "id": "hin",
+      "label": "hindi",
+      "count": 25
+    },
+    {
+      "id": "ben",
+      "label": "bengali",
+      "count": 22
+    },
+    {
+      "id": "jpn",
+      "label": "japonais",
+      "count": 20
+    },
+    {
+      "id": "por",
+      "label": "portugais",
+      "count": 19
+    },
+    {
+      "id": "ron",
+      "label": "roumain",
+      "count": 17
+    },
+    {
+      "id": "rus",
+      "label": "russe",
+      "count": 17
+    },
+    {
+      "id": "zho",
+      "label": "chinois",
+      "count": 16
+    },
+    {
+      "id": "fas",
+      "label": "persan",
+      "count": 14
+    },
+    {
+      "id": "tur",
+      "label": "turc",
+      "count": 12
+    },
+    {
+      "id": "dan",
+      "label": "danois",
+      "count": 11
+    },
+    {
+      "id": "ind",
+      "label": "indonésien",
+      "count": 11
+    },
+    {
+      "id": "nld",
+      "label": "néerlandais",
+      "count": 11
+    },
+    {
+      "id": "bul",
+      "label": "bulgare",
+      "count": 10
+    },
+    {
+      "id": "ces",
+      "label": "tchèque",
+      "count": 9
+    },
+    {
+      "id": "pol",
+      "label": "polonais",
+      "count": 8
+    },
+    {
+      "id": "tam",
+      "label": "tamoul",
+      "count": 8
+    },
+    {
+      "id": "tel",
+      "label": "télougou",
+      "count": 8
+    },
+    {
+      "id": "ell",
+      "label": "grec moderne",
+      "count": 7
+    },
+    {
+      "id": "fin",
+      "label": "finnois",
+      "count": 7
+    },
+    {
+      "id": "heb",
+      "label": "hébreu",
+      "count": 7
+    },
+    {
+      "id": "urd",
+      "label": "ourdou",
+      "count": 7
+    },
+    {
+      "id": "ary",
+      "label": "arabe marocain",
+      "count": 6
+    },
+    {
+      "id": "kan",
+      "label": "kannada",
+      "count": 6
+    },
+    {
+      "id": "afb",
+      "label": "arabe du Golfe",
+      "count": 5
+    },
+    {
+      "id": "apc",
+      "label": "arabe levantin",
+      "count": 5
+    },
+    {
+      "id": "hrv",
+      "label": "croate",
+      "count": 5
+    },
+    {
+      "id": "ori",
+      "label": "odia",
+      "count": 5
+    },
+    {
+      "id": "swe",
+      "label": "suédois",
+      "count": 5
+    },
+    {
+      "id": "acm",
+      "label": "arabe mésopotamien",
+      "count": 4
+    },
+    {
+      "id": "amh",
+      "label": "amharique",
+      "count": 4
+    },
+    {
+      "id": "ars",
+      "label": "arabe najdi",
+      "count": 4
+    },
+    {
+      "id": "arz",
+      "label": "arabe égyptien",
+      "count": 4
+    },
+    {
+      "id": "est",
+      "label": "estonien",
+      "count": 4
+    },
+    {
+      "id": "guj",
+      "label": "goudjrati",
+      "count": 4
+    },
+    {
+      "id": "mal",
+      "label": "malayalam",
+      "count": 4
+    },
+    {
+      "id": "mar",
+      "label": "marathe",
+      "count": 4
+    },
+    {
+      "id": "nno",
+      "label": "norvégien (nynorsk)",
+      "count": 4
+    },
+    {
+      "id": "slv",
+      "label": "slovène",
+      "count": 4
+    },
+    {
+      "id": "swh",
+      "label": "swahili",
+      "count": 4
+    },
+    {
+      "id": "yor",
+      "label": "yoruba",
+      "count": 4
+    },
+    {
+      "id": "aeb",
+      "label": "arabe tunisien",
+      "count": 3
+    },
+    {
+      "id": "cat",
+      "label": "catalan",
+      "count": 3
+    },
+    {
+      "id": "eus",
+      "label": "basque",
+      "count": 3
+    },
+    {
+      "id": "grc",
+      "label": "grec ancien",
+      "count": 3
+    },
+    {
+      "id": "hau",
+      "label": "haoussa",
+      "count": 3
+    },
+    {
+      "id": "ibo",
+      "label": "igbo",
+      "count": 3
+    },
+    {
+      "id": "lit",
+      "label": "lituanien",
+      "count": 3
+    },
+    {
+      "id": "ltz",
+      "label": "luxembourgeois",
+      "count": 3
+    },
+    {
+      "id": "nob",
+      "label": "norvégien (bokmål)",
+      "count": 3
+    },
+    {
+      "id": "nor",
+      "label": "norvégien",
+      "count": 3
+    },
+    {
+      "id": "pan",
+      "label": "pendjabi",
+      "count": 3
+    },
+    {
+      "id": "pcm",
+      "label": "pidgin nigérian",
+      "count": 3
+    },
+    {
+      "id": "srp",
+      "label": "serbe",
+      "count": 3
+    },
+    {
+      "id": "ukr",
+      "label": "ukrainien",
+      "count": 3
+    },
+    {
+      "id": "ajp",
+      "label": "AJP",
+      "count": 2
+    },
+    {
+      "id": "ara",
+      "label": "ARA",
+      "count": 2
+    },
+    {
+      "id": "arq",
+      "label": "ARQ",
+      "count": 2
+    },
+    {
+      "id": "hun",
+      "label": "HUN",
+      "count": 2
+    },
+    {
+      "id": "jav",
+      "label": "JAV",
+      "count": 2
+    },
+    {
+      "id": "lav",
+      "label": "LAV",
+      "count": 2
+    },
+    {
+      "id": "mkd",
+      "label": "MKD",
+      "count": 2
+    },
+    {
+      "id": "msa",
+      "label": "MSA",
+      "count": 2
+    },
+    {
+      "id": "slk",
+      "label": "SLK",
+      "count": 2
+    },
+    {
+      "id": "sqi",
+      "label": "SQI",
+      "count": 2
+    },
+    {
+      "id": "sun",
+      "label": "SUN",
+      "count": 2
+    },
+    {
+      "id": "tha",
+      "label": "THA",
+      "count": 2
+    },
+    {
+      "id": "tir",
+      "label": "TIR",
+      "count": 2
+    },
+    {
+      "id": "vie",
+      "label": "VIE",
+      "count": 2
+    },
+    {
+      "id": "yue",
+      "label": "YUE",
+      "count": 2
+    },
+    {
+      "id": "aae",
+      "label": "AAE",
+      "count": 1
+    },
+    {
+      "id": "acq",
+      "label": "ACQ",
+      "count": 1
+    },
+    {
+      "id": "aht",
+      "label": "AHT",
+      "count": 1
+    },
+    {
+      "id": "aii",
+      "label": "AII",
+      "count": 1
+    },
+    {
+      "id": "aka",
+      "label": "AKA",
+      "count": 1
+    },
+    {
+      "id": "ale",
+      "label": "ALE",
+      "count": 1
+    },
+    {
+      "id": "ana",
+      "label": "ANA",
+      "count": 1
+    },
+    {
+      "id": "asm",
+      "label": "ASM",
+      "count": 1
+    },
+    {
+      "id": "aym",
+      "label": "AYM",
+      "count": 1
+    },
+    {
+      "id": "bam",
+      "label": "BAM",
+      "count": 1
+    },
+    {
+      "id": "bar",
+      "label": "BAR",
+      "count": 1
+    },
+    {
+      "id": "bod",
+      "label": "BOD",
+      "count": 1
+    },
+    {
+      "id": "byn",
+      "label": "BYN",
+      "count": 1
+    },
+    {
+      "id": "bzd",
+      "label": "BZD",
+      "count": 1
+    },
+    {
+      "id": "cni",
+      "label": "CNI",
+      "count": 1
+    },
+    {
+      "id": "doi",
+      "label": "DOI",
+      "count": 1
+    },
+    {
+      "id": "efi",
+      "label": "EFI",
+      "count": 1
+    },
+    {
+      "id": "en-au",
+      "label": "EN-AU",
+      "count": 1
+    },
+    {
+      "id": "en-in",
+      "label": "EN-IN",
+      "count": 1
+    },
+    {
+      "id": "ess",
+      "label": "ESS",
+      "count": 1
+    },
+    {
+      "id": "esu",
+      "label": "ESU",
+      "count": 1
+    },
+    {
+      "id": "fil",
+      "label": "FIL",
+      "count": 1
+    },
+    {
+      "id": "gan",
+      "label": "GAN",
+      "count": 1
+    },
+    {
+      "id": "gez",
+      "label": "GEZ",
+      "count": 1
+    },
+    {
+      "id": "gle",
+      "label": "GLE",
+      "count": 1
+    },
+    {
+      "id": "glg",
+      "label": "GLG",
+      "count": 1
+    },
+    {
+      "id": "gn",
+      "label": "GN",
+      "count": 1
+    },
+    {
+      "id": "gsw",
+      "label": "GSW",
+      "count": 1
+    },
+    {
+      "id": "gwi",
+      "label": "GWI",
+      "count": 1
+    },
+    {
+      "id": "haa",
+      "label": "HAA",
+      "count": 1
+    },
+    {
+      "id": "hat",
+      "label": "HAT",
+      "count": 1
+    },
+    {
+      "id": "hch",
+      "label": "HCH",
+      "count": 1
+    },
+    {
+      "id": "hnh",
+      "label": "HNH",
+      "count": 1
+    },
+    {
+      "id": "hoi",
+      "label": "HOI",
+      "count": 1
+    },
+    {
+      "id": "ibb",
+      "label": "IBB",
+      "count": 1
+    },
+    {
+      "id": "ing",
+      "label": "ING",
+      "count": 1
+    },
+    {
+      "id": "jam",
+      "label": "JAM",
+      "count": 1
+    },
+    {
+      "id": "kas",
+      "label": "KAS",
+      "count": 1
+    },
+    {
+      "id": "kaz",
+      "label": "KAZ",
+      "count": 1
+    },
+    {
+      "id": "kin",
+      "label": "KIN",
+      "count": 1
+    },
+    {
+      "id": "kkz",
+      "label": "KKZ",
+      "count": 1
+    },
+    {
+      "id": "kok",
+      "label": "KOK",
+      "count": 1
+    },
+    {
+      "id": "koy",
+      "label": "KOY",
+      "count": 1
+    },
+    {
+      "id": "lao",
+      "label": "LAO",
+      "count": 1
+    },
+    {
+      "id": "lat",
+      "label": "LAT",
+      "count": 1
+    },
+    {
+      "id": "mag",
+      "label": "MAG",
+      "count": 1
+    },
+    {
+      "id": "mai",
+      "label": "MAI",
+      "count": 1
+    },
+    {
+      "id": "min",
+      "label": "MIN",
+      "count": 1
+    },
+    {
+      "id": "mlt",
+      "label": "MLT",
+      "count": 1
+    },
+    {
+      "id": "mni",
+      "label": "MNI",
+      "count": 1
+    },
+    {
+      "id": "nah",
+      "label": "NAH",
+      "count": 1
+    },
+    {
+      "id": "nai",
+      "label": "NAI",
+      "count": 1
+    },
+    {
+      "id": "nep",
+      "label": "NEP",
+      "count": 1
+    },
+    {
+      "id": "nui",
+      "label": "NUI",
+      "count": 1
+    },
+    {
+      "id": "orm",
+      "label": "ORM",
+      "count": 1
+    },
+    {
+      "id": "oro",
+      "label": "ORO",
+      "count": 1
+    },
+    {
+      "id": "oto",
+      "label": "OTO",
+      "count": 1
+    },
+    {
+      "id": "pbt",
+      "label": "PBT",
+      "count": 1
+    },
+    {
+      "id": "qub",
+      "label": "QUB",
+      "count": 1
+    },
+    {
+      "id": "quy",
+      "label": "QUY",
+      "count": 1
+    },
+    {
+      "id": "san",
+      "label": "SAN",
+      "count": 1
+    },
+    {
+      "id": "sat",
+      "label": "SAT",
+      "count": 1
+    },
+    {
+      "id": "sin",
+      "label": "SIN",
+      "count": 1
+    },
+    {
+      "id": "snd",
+      "label": "SND",
+      "count": 1
+    },
+    {
+      "id": "swc",
+      "label": "SWC",
+      "count": 1
+    },
+    {
+      "id": "tar",
+      "label": "TAR",
+      "count": 1
+    },
+    {
+      "id": "tcb",
+      "label": "TCB",
+      "count": 1
+    },
+    {
+      "id": "tfn",
+      "label": "TFN",
+      "count": 1
+    },
+    {
+      "id": "tgx",
+      "label": "TGX",
+      "count": 1
+    },
+    {
+      "id": "tig",
+      "label": "TIG",
+      "count": 1
+    },
+    {
+      "id": "tlj",
+      "label": "TLJ",
+      "count": 1
+    },
+    {
+      "id": "tpa",
+      "label": "TPA",
+      "count": 1
+    },
+    {
+      "id": "tso",
+      "label": "TSO",
+      "count": 1
+    },
+    {
+      "id": "tuu",
+      "label": "TUU",
+      "count": 1
+    },
+    {
+      "id": "twi",
+      "label": "TWI",
+      "count": 1
+    },
+    {
+      "id": "uig",
+      "label": "UIG",
+      "count": 1
+    },
+    {
+      "id": "wol",
+      "label": "WOL",
+      "count": 1
+    },
+    {
+      "id": "ypk",
+      "label": "YPK",
+      "count": 1
     }
   ]
 }

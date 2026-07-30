@@ -8,11 +8,18 @@ import { useMemo } from 'react';
 
 import { getBenchmarks, getStats, getTaxonomy } from '@/lib/data-access';
 
-import { buildDiscFacets, buildFamilyFacets, buildLeafFacets } from './explore-facets';
+import {
+  buildDiscFacets,
+  buildDomainFacets,
+  buildFamilyFacets,
+  buildLanguageFacets,
+  buildLeafFacets,
+} from './explore-facets';
 import { buildLabelIndex, buildRows } from './explore-rows';
 import FacetSidebar from './FacetSidebar';
 import { filterBenchmarks, paginate } from './filter-benchmarks';
 import ResultsTable from './ResultsTable';
+import { buildSearchDocs } from './search-docs';
 import { useExploreState } from './use-explore-state';
 import { useSearchMatches } from './use-search-matches';
 
@@ -31,18 +38,36 @@ export default function ExploreView() {
 
   const familyFacets = useMemo(() => buildFamilyFacets(taxonomy), [taxonomy]);
   const leafFacets = useMemo(() => buildLeafFacets(taxonomy, familyId), [taxonomy, familyId]);
+  const domainFacets = useMemo(
+    () => buildDomainFacets(stats, familyId, filters.domainId),
+    [stats, familyId, filters.domainId],
+  );
+  const languageFacets = useMemo(
+    () => buildLanguageFacets(stats, familyId, filters.langId),
+    [stats, familyId, filters.langId],
+  );
   const discFacets = useMemo(() => buildDiscFacets(stats, familyId), [stats, familyId]);
   const labels = useMemo(() => buildLabelIndex(taxonomy), [taxonomy]);
 
-  const matches = useSearchMatches(benchmarks, filters.query);
+  const searchDocs = useMemo(
+    () => buildSearchDocs(benchmarks, taxonomy, stats.byThematicDomain, stats.byLanguage),
+    [benchmarks, taxonomy, stats.byThematicDomain, stats.byLanguage],
+  );
+  const matches = useSearchMatches(searchDocs, filters.query);
   const filtered = useMemo(
     () =>
       filterBenchmarks(
         benchmarks,
-        { familyId, leafId: filters.leafId, disc: filters.disc },
+        {
+          familyId,
+          leafId: filters.leafId,
+          domainId: filters.domainId,
+          langId: filters.langId,
+          disc: filters.disc,
+        },
         matches,
       ),
-    [benchmarks, familyId, filters.leafId, filters.disc, matches],
+    [benchmarks, familyId, filters.leafId, filters.domainId, filters.langId, filters.disc, matches],
   );
   const page = useMemo(() => paginate(filtered, filters.page, PAGE_SIZE), [filtered, filters.page]);
   const rows = useMemo(
@@ -53,6 +78,14 @@ export default function ExploreView() {
   const summaryParts = [`${filtered.length.toLocaleString('fr-FR')} benchmarks`];
   if (filters.leafId !== null) {
     summaryParts.push(`feuille : ${labels.get(filters.leafId) ?? filters.leafId}`);
+  }
+  if (filters.domainId !== null) {
+    const domain = domainFacets.find((facet) => facet.id === filters.domainId);
+    summaryParts.push(`domaine : ${domain?.label ?? filters.domainId}`);
+  }
+  if (filters.langId !== null) {
+    const language = languageFacets.find((facet) => facet.id === filters.langId);
+    summaryParts.push(`langue : ${language?.label ?? filters.langId}`);
   }
   if (filters.disc !== 'all') {
     summaryParts.push(filters.disc === 'yes' ? 'découvrables' : 'introuvables');
@@ -74,8 +107,8 @@ export default function ExploreView() {
             type="search"
             value={filters.query}
             onChange={(event) => update({ query: event.target.value })}
-            placeholder="Rechercher un benchmark…"
-            aria-label="Rechercher un benchmark"
+            placeholder="Rechercher : titre, tâche, domaine…"
+            aria-label="Rechercher un benchmark par titre, tâche ou domaine"
             className="w-[300px] max-w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus:border-brand-focus focus:ring-[3px] focus:ring-brand-focus/15"
           />
         </div>
@@ -85,13 +118,19 @@ export default function ExploreView() {
         <FacetSidebar
           familyFacets={familyFacets}
           leafFacets={leafFacets}
+          domainFacets={domainFacets}
+          languageFacets={languageFacets}
           discFacets={discFacets}
           totalCount={stats.totalBenchmarks}
           familyId={familyId}
           leafId={filters.leafId}
+          domainId={filters.domainId}
+          langId={filters.langId}
           disc={filters.disc}
           onSelectFamily={(id) => update({ familyId: id, leafId: null })}
           onSelectLeaf={(id) => update({ leafId: id })}
+          onSelectDomain={(id) => update({ domainId: id })}
+          onSelectLanguage={(id) => update({ langId: id })}
           onSelectDisc={(disc) => update({ disc })}
         />
         <ResultsTable

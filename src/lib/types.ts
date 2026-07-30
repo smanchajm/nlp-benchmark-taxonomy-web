@@ -27,6 +27,9 @@ export const BenchmarkSchema = z.object({
   taskDescription: z.string().nullable(),
   /** Paraphrase of the text domain the benchmark draws from. */
   domainDescription: z.string().nullable(),
+  /** Curated application-domain grouping; the facet dimension. */
+  thematicDomain: z.string().min(1),
+  /** Fine-grained domain label (long tail); free text, for search only. */
   domain: z.string().nullable(),
   citedBy: z.number().int().nonnegative().nullable(),
   url: z.string().nullable(),
@@ -64,6 +67,10 @@ export const YearCountSchema = z.object({
 });
 export type YearCount = z.infer<typeof YearCountSchema>;
 
+/** Pre-computed counts keyed by facet id (domain code, language code). */
+export const CountsByIdSchema = z.record(z.string(), z.number().int().nonnegative());
+export type CountsById = z.infer<typeof CountsByIdSchema>;
+
 export const FamilyStatsSchema = z.object({
   familyId: z.string().min(1),
   label: z.string().min(1),
@@ -72,8 +79,20 @@ export const FamilyStatsSchema = z.object({
   discoverableCount: z.number().int().nonnegative(),
   /** Share of the family's benchmarks with a dataset URL, in [0, 1]. */
   discoverabilityRate: z.number().min(0).max(1),
+  /** Family-scoped facet counts, so the browser never derives them. */
+  byThematicDomain: CountsByIdSchema,
+  /** A benchmark may list several languages, so these sum above `count`. */
+  byLanguage: CountsByIdSchema,
 });
 export type FamilyStats = z.infer<typeof FamilyStatsSchema>;
+
+/** A globally available facet value with its display label and total. */
+export const FacetStatsSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  count: z.number().int().nonnegative(),
+});
+export type FacetStats = z.infer<typeof FacetStatsSchema>;
 
 /** Shape of `src/data/stats.json` — all aggregates are pre-computed in Python. */
 export const StatsSchema = z.object({
@@ -86,5 +105,9 @@ export const StatsSchema = z.object({
   byYear: z.array(YearCountSchema),
   /** Ordered by count, descending. */
   byFamily: z.array(FamilyStatsSchema),
+  /** Application domains (curated grouping), ordered by count descending. */
+  byThematicDomain: z.array(FacetStatsSchema),
+  /** ISO 639-3 languages with French labels, ordered by count descending. */
+  byLanguage: z.array(FacetStatsSchema),
 });
 export type Stats = z.infer<typeof StatsSchema>;

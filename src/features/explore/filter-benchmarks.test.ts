@@ -16,6 +16,7 @@ const bench = (id: string, over: Partial<Benchmark> = {}): Benchmark => ({
   leafId: 'leaf-a',
   taskDescription: null,
   domainDescription: null,
+  thematicDomain: 'general',
   domain: null,
   citedBy: null,
   url: null,
@@ -26,13 +27,19 @@ const bench = (id: string, over: Partial<Benchmark> = {}): Benchmark => ({
 });
 
 const data = [
-  bench('b1', { datasetUrl: 'https://x' }),
+  bench('b1', { datasetUrl: 'https://x', thematicDomain: 'news', languages: ['eng', 'fra'] }),
   bench('b2'),
-  bench('b3', { familyId: 'fam-b', leafId: 'fam-b', datasetUrl: 'https://y' }),
-  bench('b4', { leafId: 'leaf-b' }),
+  bench('b3', { familyId: 'fam-b', leafId: 'fam-b', datasetUrl: 'https://y', languages: ['fra'] }),
+  bench('b4', { leafId: 'leaf-b', thematicDomain: 'news' }),
 ];
 
-const noFilter = { familyId: null, leafId: null, disc: 'all' } as const;
+const noFilter = {
+  familyId: null,
+  leafId: null,
+  domainId: null,
+  langId: null,
+  disc: 'all',
+} as const;
 
 describe('filterBenchmarks', () => {
   it('passes everything through without filters', () => {
@@ -54,6 +61,32 @@ describe('filterBenchmarks', () => {
       'b2',
       'b4',
     ]);
+  });
+
+  it('filters by application domain', () => {
+    expect(
+      filterBenchmarks(data, { ...noFilter, domainId: 'news' }, null).map((b) => b.id),
+    ).toEqual(['b1', 'b4']);
+  });
+
+  it('matches a benchmark listing the language among several', () => {
+    expect(filterBenchmarks(data, { ...noFilter, langId: 'fra' }, null).map((b) => b.id)).toEqual([
+      'b1',
+      'b3',
+    ]);
+    expect(filterBenchmarks(data, { ...noFilter, langId: 'eng' }, null).map((b) => b.id)).toEqual([
+      'b1',
+      'b2',
+      'b4',
+    ]);
+  });
+
+  it('combines domain and language as an intersection', () => {
+    expect(
+      filterBenchmarks(data, { ...noFilter, domainId: 'news', langId: 'fra' }, null).map(
+        (b) => b.id,
+      ),
+    ).toEqual(['b1']);
   });
 
   it('intersects with the search match set', () => {

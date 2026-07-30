@@ -50,6 +50,93 @@ OTHER_FAMILY = {
 
 VALID_VENUE_TYPES = {"acl_venue", "acl_journal", "non_acl_venue"}
 
+# Application-domain facet. `thematic_domain` is the curated 12-value
+# grouping (no nulls); the fine-grained `domain` column has a 100-value
+# long tail and is kept as free text for search only.
+THEMATIC_DOMAIN_LABELS = {
+    "general": "généraliste",
+    "news": "presse",
+    "politics": "politique",
+    "biomedical": "biomédical",
+    "mental_health": "santé mentale",
+    "e_commerce": "e-commerce",
+    "legal": "juridique",
+    "literary": "littéraire",
+    "education": "éducation",
+    "scientific": "scientifique",
+    "finance": "finance",
+    "other": "autre",
+}
+
+# ISO 639-3 → French label for the codes that actually occur; anything
+# missing falls back to the upper-cased code.
+LANGUAGE_LABELS = {
+    "und": "non précisée",
+    "mul": "multilingue",
+    "acm": "arabe mésopotamien",
+    "aeb": "arabe tunisien",
+    "afb": "arabe du Golfe",
+    "amh": "amharique",
+    "apc": "arabe levantin",
+    "arb": "arabe standard",
+    "ars": "arabe najdi",
+    "ary": "arabe marocain",
+    "arz": "arabe égyptien",
+    "ben": "bengali",
+    "bul": "bulgare",
+    "cat": "catalan",
+    "ces": "tchèque",
+    "cmn": "mandarin",
+    "dan": "danois",
+    "deu": "allemand",
+    "ell": "grec moderne",
+    "eng": "anglais",
+    "est": "estonien",
+    "eus": "basque",
+    "fas": "persan",
+    "fin": "finnois",
+    "fra": "français",
+    "grc": "grec ancien",
+    "guj": "goudjrati",
+    "hau": "haoussa",
+    "heb": "hébreu",
+    "hin": "hindi",
+    "hrv": "croate",
+    "ibo": "igbo",
+    "ind": "indonésien",
+    "ita": "italien",
+    "jpn": "japonais",
+    "kan": "kannada",
+    "kor": "coréen",
+    "lit": "lituanien",
+    "ltz": "luxembourgeois",
+    "mal": "malayalam",
+    "mar": "marathe",
+    "nld": "néerlandais",
+    "nno": "norvégien (nynorsk)",
+    "nob": "norvégien (bokmål)",
+    "nor": "norvégien",
+    "ori": "odia",
+    "pan": "pendjabi",
+    "pcm": "pidgin nigérian",
+    "pol": "polonais",
+    "por": "portugais",
+    "ron": "roumain",
+    "rus": "russe",
+    "slv": "slovène",
+    "spa": "espagnol",
+    "srp": "serbe",
+    "swe": "suédois",
+    "swh": "swahili",
+    "tam": "tamoul",
+    "tel": "télougou",
+    "tur": "turc",
+    "ukr": "ukrainien",
+    "urd": "ourdou",
+    "yor": "yoruba",
+    "zho": "chinois",
+}
+
 
 def none_if_na(value: Any) -> Any:
     """Normalize pandas missing values (NaN/NA/None) to None."""
@@ -105,6 +192,8 @@ def build_benchmarks(
         venue_type = row.venue_type
         assert venue_type in VALID_VENUE_TYPES, f"{row.bibkey}: bad venue_type {venue_type!r}"
         cited = none_if_na(row.numcitedby)
+        thematic = none_if_na(row.thematic_domain)
+        assert thematic in THEMATIC_DOMAIN_LABELS, f"{row.bibkey}: unknown domain {thematic!r}"
         benchmarks.append(
             {
                 "id": row.bibkey,
@@ -118,6 +207,7 @@ def build_benchmarks(
                 "leafId": leaf_id,
                 "taskDescription": none_if_na(row.paraphrase_task),
                 "domainDescription": none_if_na(row.paraphrase_domain),
+                "thematicDomain": thematic,
                 "domain": none_if_na(row.domain),
                 "citedBy": None if cited is None else int(cited),
                 "url": none_if_na(row.url),
@@ -192,6 +282,16 @@ def build_stats(
     # discoverableCount is emitted alongside the rate so facet counts in the
     # explore view never have to be derived in the browser.
     discoverable = Counter(b["familyId"] for b in benchmarks if b["datasetUrl"] is not None)
+
+    # Explore facet counts are scoped to the selected family, so every
+    # breakdown is emitted per family as well as globally. A benchmark can
+    # carry several languages, hence language counts sum above the total.
+    domain_by_family: dict[str, Counter[str]] = {}
+    language_by_family: dict[str, Counter[str]] = {}
+    for b in benchmarks:
+        domain_by_family.setdefault(b["familyId"], Counter())[b["thematicDomain"]] += 1
+        language_by_family.setdefault(b["familyId"], Counter()).update(b["languages"])
+
     by_family = [
         {
             "familyId": f["id"],
@@ -199,10 +299,25 @@ def build_stats(
             "count": f["count"],
             "discoverableCount": discoverable[f["id"]],
             "discoverabilityRate": round(discoverable[f["id"]] / f["count"], 4) if f["count"] else 0.0,
+            "byThematicDomain": dict(domain_by_family.get(f["id"], Counter()).most_common()),
+            "byLanguage": dict(language_by_family.get(f["id"], Counter()).most_common()),
         }
         for f in families
     ]
     by_family.sort(key=lambda f: (-f["count"], f["label"]))
+
+    def labelled(counter: Counter[str], labels: dict[str, str]) -> list[dict[str, Any]]:
+        return [
+            {"id": key, "label": labels.get(key, key.upper()), "count": count}
+            for key, count in sorted(counter.most_common(), key=lambda kv: (-kv[1], kv[0]))
+        ]
+
+    by_thematic_domain = labelled(
+        Counter(b["thematicDomain"] for b in benchmarks), THEMATIC_DOMAIN_LABELS
+    )
+    by_language = labelled(
+        Counter(lang for b in benchmarks for lang in b["languages"]), LANGUAGE_LABELS
+    )
 
     # A leaf here = an attachment point: named leaves + leafless families.
     # The synthetic 'other' family is not part of the taxonomy proper, so it
@@ -217,6 +332,8 @@ def build_stats(
         "leafCount": leaf_count,
         "byYear": by_year,
         "byFamily": by_family,
+        "byThematicDomain": by_thematic_domain,
+        "byLanguage": by_language,
     }
 
 
@@ -253,6 +370,8 @@ def main() -> None:
     print(f"families   : {stats['familyCount']} (incl. '{OTHER_FAMILY['id']}')")
     print(f"leaves     : {stats['leafCount']} (named leaves + leafless families)")
     print(f"years      : {stats['byYear'][0]['year']}–{stats['byYear'][-1]['year']}")
+    print(f"domains    : {len(stats['byThematicDomain'])}")
+    print(f"languages  : {len(stats['byLanguage'])}")
     print(f"discoverability (overall): {overall:.1%}")
     print(f"wrote → {OUT_DIR}")
 

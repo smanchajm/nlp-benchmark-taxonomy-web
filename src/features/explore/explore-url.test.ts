@@ -9,9 +9,15 @@ describe('parseExploreParams', () => {
   });
 
   it('reads every parameter', () => {
-    expect(parseExploreParams('?family=node_0001&leaf=node_0026&disc=no&q=tweet&page=3')).toEqual({
+    expect(
+      parseExploreParams(
+        '?family=node_0001&leaf=node_0026&domain=news&lang=fra&disc=no&q=tweet&page=3',
+      ),
+    ).toEqual({
       familyId: 'node_0001',
       leafId: 'node_0026',
+      domainId: 'news',
+      langId: 'fra',
       disc: 'no',
       query: 'tweet',
       page: 2,
@@ -34,6 +40,8 @@ describe('serializeExploreParams', () => {
     const filters: ExploreFilters = {
       familyId: 'other',
       leafId: null,
+      domainId: 'biomedical',
+      langId: 'eng',
       disc: 'yes',
       query: 'hate speech',
       page: 4,

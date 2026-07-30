@@ -2,7 +2,13 @@ import { describe, expect, it } from 'vitest';
 
 import type { Stats, TaxonomyNode } from '@/lib/types';
 
-import { buildDiscFacets, buildFamilyFacets, buildLeafFacets } from './explore-facets';
+import {
+  buildDiscFacets,
+  buildDomainFacets,
+  buildFamilyFacets,
+  buildLanguageFacets,
+  buildLeafFacets,
+} from './explore-facets';
 
 const node = (id: string, count: number, children: TaxonomyNode[] = []): TaxonomyNode => ({
   id,
@@ -25,8 +31,33 @@ const stats: Stats = {
   leafCount: 3,
   byYear: [{ year: 2020, count: 30, cumulative: 30 }],
   byFamily: [
-    { familyId: 'fam-a', label: 'L-fam-a', count: 10, discoverableCount: 4, discoverabilityRate: 0.4 },
-    { familyId: 'fam-b', label: 'L-fam-b', count: 20, discoverableCount: 17, discoverabilityRate: 0.85 },
+    {
+      familyId: 'fam-a',
+      label: 'L-fam-a',
+      count: 10,
+      discoverableCount: 4,
+      discoverabilityRate: 0.4,
+      byThematicDomain: { news: 6, legal: 4 },
+      byLanguage: { eng: 8, fra: 3 },
+    },
+    {
+      familyId: 'fam-b',
+      label: 'L-fam-b',
+      count: 20,
+      discoverableCount: 17,
+      discoverabilityRate: 0.85,
+      byThematicDomain: { general: 20 },
+      byLanguage: { eng: 20 },
+    },
+  ],
+  byThematicDomain: [
+    { id: 'general', label: 'généraliste', count: 20 },
+    { id: 'news', label: 'presse', count: 6 },
+    { id: 'legal', label: 'juridique', count: 4 },
+  ],
+  byLanguage: [
+    { id: 'eng', label: 'anglais', count: 28 },
+    { id: 'fra', label: 'français', count: 3 },
   ],
 };
 
@@ -45,6 +76,40 @@ describe('buildLeafFacets', () => {
     expect(buildLeafFacets(taxonomy, 'fam-b')).toEqual([]);
     expect(buildLeafFacets(taxonomy, 'nope')).toEqual([]);
     expect(buildLeafFacets(taxonomy, null)).toEqual([]);
+  });
+});
+
+describe('buildDomainFacets', () => {
+  it('uses global counts without a family', () => {
+    expect(buildDomainFacets(stats, null, null)).toEqual(stats.byThematicDomain);
+  });
+
+  it('scopes to the family and drops absent domains', () => {
+    expect(buildDomainFacets(stats, 'fam-a', null)).toEqual([
+      { id: 'news', label: 'presse', count: 6 },
+      { id: 'legal', label: 'juridique', count: 4 },
+    ]);
+  });
+
+  it('keeps the selected value visible even at zero', () => {
+    const facets = buildDomainFacets(stats, 'fam-b', 'news');
+    expect(facets.map((f) => [f.id, f.count])).toEqual([
+      ['general', 20],
+      ['news', 0],
+    ]);
+  });
+});
+
+describe('buildLanguageFacets', () => {
+  it('scopes counts to the selected family', () => {
+    expect(buildLanguageFacets(stats, 'fam-a', null)).toEqual([
+      { id: 'eng', label: 'anglais', count: 8 },
+      { id: 'fra', label: 'français', count: 3 },
+    ]);
+  });
+
+  it('falls back to global counts for an unknown family', () => {
+    expect(buildLanguageFacets(stats, 'nope', null)).toEqual(stats.byLanguage);
   });
 });
 

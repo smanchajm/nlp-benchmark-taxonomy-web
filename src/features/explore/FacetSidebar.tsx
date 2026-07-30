@@ -51,26 +51,38 @@ function FacetGroup({ title, scroll = false, children }: FacetGroupProps) {
 export interface FacetSidebarProps {
   familyFacets: Facet[];
   leafFacets: Facet[];
+  domainFacets: Facet[];
+  languageFacets: Facet[];
   discFacets: DiscFacet[];
   totalCount: number;
   familyId: string | null;
   leafId: string | null;
+  domainId: string | null;
+  langId: string | null;
   disc: DiscFilter;
   onSelectFamily: (id: string | null) => void;
   onSelectLeaf: (id: string | null) => void;
+  onSelectDomain: (id: string | null) => void;
+  onSelectLanguage: (id: string | null) => void;
   onSelectDisc: (disc: DiscFilter) => void;
 }
 
 export default function FacetSidebar({
   familyFacets,
   leafFacets,
+  domainFacets,
+  languageFacets,
   discFacets,
   totalCount,
   familyId,
   leafId,
+  domainId,
+  langId,
   disc,
   onSelectFamily,
   onSelectLeaf,
+  onSelectDomain,
+  onSelectLanguage,
   onSelectDisc,
 }: FacetSidebarProps) {
   return (
@@ -106,6 +118,30 @@ export default function FacetSidebar({
           ))}
         </FacetGroup>
       )}
+
+      <FacetGroup title="domaine d'application" scroll>
+        {domainFacets.map((facet) => (
+          <FacetButton
+            key={facet.id}
+            label={facet.label}
+            count={facet.count}
+            active={facet.id === domainId}
+            onClick={() => onSelectDomain(facet.id === domainId ? null : facet.id)}
+          />
+        ))}
+      </FacetGroup>
+
+      <FacetGroup title="langue" scroll>
+        {languageFacets.map((facet) => (
+          <FacetButton
+            key={facet.id}
+            label={facet.label}
+            count={facet.count}
+            active={facet.id === langId}
+            onClick={() => onSelectLanguage(facet.id === langId ? null : facet.id)}
+          />
+        ))}
+      </FacetGroup>
 
       <FacetGroup title="découvrabilité">
         {discFacets.map((facet) => (

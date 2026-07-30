@@ -29,6 +29,8 @@ const stats: Stats = {
       count: 20,
       discoverableCount: 16,
       discoverabilityRate: 0.8,
+      byThematicDomain: { general: 20 },
+      byLanguage: { eng: 20 },
     },
     {
       familyId: 'fam-small',
@@ -36,8 +38,12 @@ const stats: Stats = {
       count: 10,
       discoverableCount: 3,
       discoverabilityRate: 0.25,
+      byThematicDomain: { general: 10 },
+      byLanguage: { eng: 10 },
     },
   ],
+  byThematicDomain: [{ id: 'general', label: 'généraliste', count: 30 }],
+  byLanguage: [{ id: 'eng', label: 'anglais', count: 30 }],
 };
 
 describe('buildFamilyVMs', () => {
