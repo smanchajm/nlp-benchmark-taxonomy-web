@@ -1,20 +1,20 @@
 ---
 /**
- * Home feature composition (Accueil.dc.html). Reads pre-computed figures
- * through the data door and hands plain props to the presentational pieces.
+ * Home feature composition. Reads pre-computed figures through the data
+ * door and hands plain props to the presentational pieces.
  */
+import SiteFooter from '@/components/SiteFooter.astro';
 import SiteNav from '@/components/SiteNav.astro';
 import { getStats, getTaxonomy } from '@/lib/data-access';
 
 import { buildFamilyVMs } from './family-vm';
-import HomeFooter from './HomeFooter.astro';
 import HomeHero from './HomeHero.astro';
 import TreemapSection from './TreemapSection.astro';
 
 const stats = getStats();
 const families = buildFamilyVMs(getTaxonomy(), stats);
 
-const total = stats.totalBenchmarks.toLocaleString('fr-FR');
+const total = stats.totalBenchmarks.toLocaleString('en-US');
 const firstYear = stats.byYear.at(0)?.year;
 const lastYear = stats.byYear.at(-1)?.year;
 const yearRange =
@@ -29,4 +29,4 @@ const yearRange =
   yearRange={yearRange}
 />
 <TreemapSection families={families} />
-<HomeFooter yearRange={yearRange} />
+<SiteFooter />

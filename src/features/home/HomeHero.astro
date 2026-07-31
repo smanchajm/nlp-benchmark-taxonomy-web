@@ -1,9 +1,11 @@
 ---
 /**
- * Hero from Accueil.dc.html: title, standfirst, KPI row, CTA, scroll cue.
- * All figures arrive as props from HomePage.astro (read via data-access) —
- * nothing is computed here.
+ * Hero: title, standfirst, KPI row, CTA, scroll cue. All figures arrive as
+ * props from HomePage.astro (read via data-access) — nothing is computed
+ * here.
  */
+import { SITE_DESCRIPTION, SITE_TAGLINE } from '@/lib/site';
+
 interface Props {
   total: string;
   families: number;
@@ -15,8 +17,8 @@ const { total, families, leaves, yearRange } = Astro.props;
 
 const kpis = [
   { value: total, label: 'benchmarks', wide: false },
-  { value: String(families), label: 'familles', wide: false },
-  { value: String(leaves), label: 'feuilles', wide: false },
+  { value: String(families), label: 'families', wide: false },
+  { value: String(leaves), label: 'leaves', wide: false },
   { value: yearRange, label: 'ACL Anthology', wide: true },
 ] as const;
 ---
@@ -24,19 +26,18 @@ const kpis = [
 <header class="relative overflow-hidden">
   <div class="noise" aria-hidden="true"></div>
   <div class="blob" aria-hidden="true"></div>
-  <div class="relative mx-auto w-full max-w-6xl px-8 pt-40 pb-14">
+  <div class="relative mx-auto w-full max-w-6xl px-8 pt-40 pb-14 text-center">
     <h1
-      class="max-w-[840px] font-serif text-[2.6rem] leading-[1.1] font-medium tracking-tight sm:text-[3.625rem]"
+      class="mx-auto max-w-[900px] font-serif text-[2.6rem] leading-[1.1] font-medium tracking-tight text-balance sm:text-[3.625rem]"
     >
-      La carte des benchmarks de classification en TAL
+      {SITE_TAGLINE}
     </h1>
-    <p class="mt-5 max-w-[620px] text-lg leading-[1.55] text-muted-foreground">
-      Un inventaire organisé par une taxonomie de tâches en familles et sous-familles. Chaque bloc
-      de la mosaïque est une famille&nbsp;; sa taille est son effectif réel dans la littérature.
+    <p class="mx-auto mt-5 max-w-[660px] text-lg leading-[1.55] text-pretty text-muted-foreground">
+      {SITE_DESCRIPTION}
     </p>
 
     <dl
-      class="mt-10 flex max-w-[720px] flex-wrap divide-x divide-border overflow-hidden rounded-2xl border border-white/80 bg-white/75 shadow-soft backdrop-blur-[10px]"
+      class="mx-auto mt-10 flex max-w-[720px] flex-wrap divide-x divide-border overflow-hidden rounded-2xl border border-white/80 bg-white/75 shadow-soft backdrop-blur-[10px]"
     >
       {
         kpis.map((kpi) => (
@@ -52,7 +53,7 @@ const kpis = [
       href="/explore"
       class="mt-11 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-strong"
     >
-      Explorer <span aria-hidden="true">→</span>
+      Explore the registry <span aria-hidden="true">→</span>
     </a>
 
     <div class="mt-11 flex justify-center">

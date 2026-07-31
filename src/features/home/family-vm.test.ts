@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 
 import type { Stats, TaxonomyNode } from '@/lib/types';
 
@@ -42,8 +42,8 @@ const stats: Stats = {
       byLanguage: { eng: 10 },
     },
   ],
-  byThematicDomain: [{ id: 'general', label: 'généraliste', count: 30 }],
-  byLanguage: [{ id: 'eng', label: 'anglais', count: 30 }],
+  byThematicDomain: [{ id: 'general', label: 'gÃ©nÃ©raliste', count: 30 }],
+  byLanguage: [{ id: 'eng', label: 'English', count: 30 }],
 };
 
 describe('buildFamilyVMs', () => {
@@ -70,3 +70,4 @@ describe('buildFamilyVMs', () => {
     expect(vms.every((v) => v.discoverabilityRate === 0)).toBe(true);
   });
 });
+

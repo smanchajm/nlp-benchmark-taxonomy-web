@@ -1,7 +1,7 @@
 /**
- * Interactive family mosaic from Accueil.dc.html: info strip on top,
- * treemap blocks below. Layout comes from computeTreemapLayout (pure D3
- * math); this component only renders and holds the hover selection.
+ * Interactive family mosaic: info strip on top, treemap blocks below.
+ * Layout comes from computeTreemapLayout (pure D3 math); this component
+ * only renders and holds the hover selection.
  */
 import { useMemo, useState } from 'react';
 
@@ -34,7 +34,7 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
       <div className="flex h-28 flex-col justify-center border-b border-border px-6 py-3.5">
         {hovered === null ? (
           <p className="text-sm text-muted-foreground">
-            Survolez un bloc pour voir la description qui distingue cette famille des autres.
+            Hover a block to read what sets this family apart from its neighbours.
           </p>
         ) : (
           <>
