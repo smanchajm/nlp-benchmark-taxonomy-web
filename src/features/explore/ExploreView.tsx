@@ -75,20 +75,20 @@ export default function ExploreView() {
     [page.items, familyId, labels],
   );
 
-  const summaryParts = [`${filtered.length.toLocaleString('fr-FR')} benchmarks`];
+  const summaryParts = [`${filtered.length.toLocaleString('en-US')} benchmarks`];
   if (filters.leafId !== null) {
-    summaryParts.push(`feuille : ${labels.get(filters.leafId) ?? filters.leafId}`);
+    summaryParts.push(`leaf: ${labels.get(filters.leafId) ?? filters.leafId}`);
   }
   if (filters.domainId !== null) {
     const domain = domainFacets.find((facet) => facet.id === filters.domainId);
-    summaryParts.push(`domaine : ${domain?.label ?? filters.domainId}`);
+    summaryParts.push(`domain: ${domain?.label ?? filters.domainId}`);
   }
   if (filters.langId !== null) {
     const language = languageFacets.find((facet) => facet.id === filters.langId);
-    summaryParts.push(`langue : ${language?.label ?? filters.langId}`);
+    summaryParts.push(`language: ${language?.label ?? filters.langId}`);
   }
   if (filters.disc !== 'all') {
-    summaryParts.push(filters.disc === 'yes' ? 'découvrables' : 'introuvables');
+    summaryParts.push(filters.disc === 'yes' ? 'findable' : 'not findable');
   }
 
   return (
@@ -97,7 +97,7 @@ export default function ExploreView() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h1 className="font-serif text-[2.375rem] leading-tight font-medium tracking-tight">
-              {family?.label ?? 'Tous les benchmarks'}
+              {family?.label ?? 'All benchmarks'}
             </h1>
             <div className="numeric mt-2 text-sm text-muted-foreground">
               {summaryParts.join(' · ')}
@@ -107,8 +107,8 @@ export default function ExploreView() {
             type="search"
             value={filters.query}
             onChange={(event) => update({ query: event.target.value })}
-            placeholder="Rechercher : titre, tâche, domaine…"
-            aria-label="Rechercher un benchmark par titre, tâche ou domaine"
+            placeholder="Search title, task, domain…"
+            aria-label="Search benchmarks by title, task or domain"
             className="w-[300px] max-w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus:border-brand-focus focus:ring-[3px] focus:ring-brand-focus/15"
           />
         </div>
@@ -135,7 +135,7 @@ export default function ExploreView() {
         />
         <ResultsTable
           rows={rows}
-          colTwoLabel={familyId === null ? 'famille' : 'feuille'}
+          colTwoLabel={familyId === null ? 'family' : 'leaf'}
           page={page}
           totalResults={filtered.length}
           onPrevPage={() => update({ page: page.pageIndex - 1 })}

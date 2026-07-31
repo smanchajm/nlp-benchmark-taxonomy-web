@@ -33,5 +33,6 @@ export interface BenchmarkRow {
   colTwo: string;
   year: number;
   venue: string;
-  discoverable: boolean;
+  /** Reachable dataset link, or null when the paper points nowhere. */
+  datasetUrl: string | null;
 }

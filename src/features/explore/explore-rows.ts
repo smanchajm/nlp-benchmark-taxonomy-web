@@ -30,6 +30,6 @@ export function buildRows(
         : labels.get(b.familyId)) ?? '—',
     year: b.year,
     venue: (b.venues[0] ?? '—').toUpperCase(),
-    discoverable: b.datasetUrl !== null,
+    datasetUrl: b.datasetUrl,
   }));
 }

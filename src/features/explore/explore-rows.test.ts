@@ -47,7 +47,11 @@ describe('buildLabelIndex', () => {
 describe('buildRows', () => {
   it('shows the family label when no family is selected', () => {
     const rows = buildRows([bench('b1')], false, labels);
-    expect(rows[0]).toMatchObject({ colTwo: 'L-fam-a', venue: 'LREC', discoverable: true });
+    expect(rows[0]).toMatchObject({
+      colTwo: 'L-fam-a',
+      venue: 'LREC',
+      datasetUrl: 'https://x',
+    });
   });
 
   it('shows the leaf label when a family is selected', () => {
@@ -61,6 +65,12 @@ describe('buildRows', () => {
 
   it('handles missing venues and dataset URLs', () => {
     const row = buildRows([bench('b3', { venues: [], datasetUrl: null })], false, labels)[0];
-    expect(row).toMatchObject({ venue: '—', discoverable: false });
+    expect(row).toMatchObject({ venue: '—', datasetUrl: null });
+  });
+
+  it('carries the dataset URL through untouched, so the table can link to it', () => {
+    const url = 'https://huggingface.co/datasets/example';
+    const row = buildRows([bench('b4', { datasetUrl: url })], false, labels)[0];
+    expect(row?.datasetUrl).toBe(url);
   });
 });

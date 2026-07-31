@@ -6,17 +6,35 @@ import type { PageSlice } from './filter-benchmarks';
 
 const GRID = 'grid grid-cols-[2.2fr_1.8fr_0.8fr_1fr_1.2fr] gap-4 px-5';
 
-function StatusPill({ discoverable }: { discoverable: boolean }) {
+const PILL = 'numeric justify-self-start rounded-full px-3 py-0.5 text-[12px] font-medium';
+
+/**
+ * A findable benchmark links straight to its dataset; an unfindable one is
+ * inert text, never a link that goes nowhere. Colours come from the shared
+ * discoverability ramp, so the pill matches the home mosaic and legend.
+ */
+function DatasetCell({ datasetUrl, title }: { datasetUrl: string | null; title: string }) {
+  if (datasetUrl === null) {
+    return (
+      <span
+        className={`${PILL} inline-block`}
+        style={{ background: rateToColor(0), color: INK_ON_DARK }}
+      >
+        not findable
+      </span>
+    );
+  }
   return (
-    <span
-      className="numeric inline-block justify-self-start rounded-full px-3 py-0.5 text-[12px] font-medium"
-      style={{
-        background: rateToColor(discoverable ? 1 : 0),
-        color: discoverable ? INK_ON_LIGHT : INK_ON_DARK,
-      }}
+    <a
+      href={datasetUrl}
+      target="_blank"
+      rel="noopener"
+      aria-label={`Open the dataset for ${title}`}
+      className={`${PILL} inline-flex items-center gap-1 transition-opacity hover:opacity-80`}
+      style={{ background: rateToColor(1), color: INK_ON_LIGHT }}
     >
-      {discoverable ? 'découvrable' : 'introuvable'}
-    </span>
+      dataset <span aria-hidden="true">↗</span>
+    </a>
   );
 }
 
@@ -67,9 +85,9 @@ export default function ResultsTable({
       >
         <span>benchmark</span>
         <span>{colTwoLabel}</span>
-        <span>année</span>
+        <span>year</span>
         <span>venue</span>
-        <span>statut</span>
+        <span>dataset</span>
       </div>
 
       {rows.map((row) => (
@@ -81,26 +99,26 @@ export default function ResultsTable({
           <span className="truncate text-muted-foreground">{row.colTwo}</span>
           <span className="numeric text-muted-foreground">{row.year}</span>
           <span className="text-muted-foreground">{row.venue}</span>
-          <StatusPill discoverable={row.discoverable} />
+          <DatasetCell datasetUrl={row.datasetUrl} title={row.title} />
         </div>
       ))}
 
       {rows.length === 0 && (
         <div className="px-5 py-12 text-center text-sm text-muted-foreground">
-          Aucun benchmark ne correspond à ces filtres.
+          No benchmark matches these filters.
         </div>
       )}
 
       <div className="flex items-center justify-between border-t border-border bg-muted px-5 py-3">
         <span className="numeric text-[13px] text-muted-foreground">
           {totalResults === 0
-            ? '0 résultat'
-            : `${page.from}–${page.to} sur ${totalResults.toLocaleString('fr-FR')}`}
+            ? 'no results'
+            : `${page.from}–${page.to} of ${totalResults.toLocaleString('en-US')}`}
         </span>
         <div className="flex gap-2">
-          <PagerButton label="← précédent" enabled={page.pageIndex > 0} onClick={onPrevPage} />
+          <PagerButton label="← previous" enabled={page.pageIndex > 0} onClick={onPrevPage} />
           <PagerButton
-            label="suivant →"
+            label="next →"
             enabled={page.pageIndex < page.pageCount - 1}
             onClick={onNextPage}
           />
