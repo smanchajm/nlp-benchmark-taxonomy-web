@@ -1,7 +1,7 @@
 /** Display-only results table with pagination controls. */
 import { INK_ON_DARK, INK_ON_LIGHT, rateToColor } from '@/lib/discoverability';
 
-import type { BenchmarkRow } from './explore.types';
+import type { BenchmarkRow, SortOrder } from './explore.types';
 import type { PageSlice } from './filter-benchmarks';
 
 const GRID = 'grid grid-cols-[2.2fr_1.8fr_0.8fr_1fr_1.2fr] gap-4 px-5';
@@ -66,6 +66,8 @@ export interface ResultsTableProps {
   colTwoLabel: string;
   page: PageSlice<unknown>;
   totalResults: number;
+  sort: SortOrder;
+  onToggleSort: () => void;
   onPrevPage: () => void;
   onNextPage: () => void;
 }
@@ -75,9 +77,12 @@ export default function ResultsTable({
   colTwoLabel,
   page,
   totalResults,
+  sort,
+  onToggleSort,
   onPrevPage,
   onNextPage,
 }: ResultsTableProps) {
+  const newestFirst = sort === 'year-desc';
   return (
     <main className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
       <div
@@ -85,7 +90,14 @@ export default function ResultsTable({
       >
         <span>benchmark</span>
         <span>{colTwoLabel}</span>
-        <span>year</span>
+        <button
+          type="button"
+          onClick={onToggleSort}
+          aria-label={`Sort by year, ${newestFirst ? 'oldest' : 'newest'} first`}
+          className="flex items-center gap-1 justify-self-start font-semibold text-foreground transition-colors hover:text-brand"
+        >
+          year <span aria-hidden="true">{newestFirst ? '↓' : '↑'}</span>
+        </button>
         <span>venue</span>
         <span>dataset</span>
       </div>

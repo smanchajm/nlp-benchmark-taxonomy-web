@@ -20,8 +20,14 @@ describe('parseExploreParams', () => {
       langId: 'fra',
       disc: 'no',
       query: 'tweet',
+      sort: 'year-desc',
       page: 2,
     });
+  });
+
+  it('reads a non-default sort and rejects an unknown one', () => {
+    expect(parseExploreParams('?sort=year-asc').sort).toBe('year-asc');
+    expect(parseExploreParams('?sort=banana').sort).toBe('year-desc');
   });
 
   it('falls back on invalid disc and page values', () => {
@@ -44,9 +50,15 @@ describe('serializeExploreParams', () => {
       langId: 'eng',
       disc: 'yes',
       query: 'hate speech',
+      sort: 'year-asc',
       page: 4,
     };
     expect(parseExploreParams(`?${serializeExploreParams(filters)}`)).toEqual(filters);
+  });
+
+  it('keeps the default sort out of the URL', () => {
+    expect(serializeExploreParams({ ...DEFAULT_FILTERS, sort: 'year-desc' })).toBe('');
+    expect(serializeExploreParams({ ...DEFAULT_FILTERS, sort: 'year-asc' })).toBe('sort=year-asc');
   });
 
   it('uses 1-based page numbers in the URL', () => {

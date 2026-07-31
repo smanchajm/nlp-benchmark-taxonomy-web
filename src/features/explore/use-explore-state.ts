@@ -32,6 +32,7 @@ const PAGE_RESETTING_KEYS = [
   'langId',
   'disc',
   'query',
+  'sort',
 ] as const;
 
 export function useExploreState(): [ExploreFilters, (patch: Partial<ExploreFilters>) => void] {

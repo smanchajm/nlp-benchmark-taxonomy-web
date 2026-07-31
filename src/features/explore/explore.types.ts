@@ -2,6 +2,9 @@
 
 export type DiscFilter = 'all' | 'yes' | 'no';
 
+/** Result ordering. Newest first is the default an inventory reads best in. */
+export type SortOrder = 'year-desc' | 'year-asc';
+
 /**
  * The whole explore state. The URL query string is its single source of
  * truth (AGENTS rule 4); React derives this shape from it and never keeps
@@ -16,6 +19,7 @@ export interface ExploreFilters {
   langId: string | null;
   disc: DiscFilter;
   query: string;
+  sort: SortOrder;
   page: number;
 }
 

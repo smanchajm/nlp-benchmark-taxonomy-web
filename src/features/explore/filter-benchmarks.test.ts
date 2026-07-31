@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Benchmark } from '@/lib/types';
 
-import { filterBenchmarks, paginate } from './filter-benchmarks';
+import { filterBenchmarks, paginate, sortBenchmarks } from './filter-benchmarks';
 
 const bench = (id: string, over: Partial<Benchmark> = {}): Benchmark => ({
   id,
@@ -94,6 +94,50 @@ describe('filterBenchmarks', () => {
     expect(
       filterBenchmarks(data, { ...noFilter, familyId: 'fam-a' }, matches).map((b) => b.id),
     ).toEqual(['b2']);
+  });
+});
+
+describe('sortBenchmarks', () => {
+  const byYear = [
+    bench('old', { year: 2013, title: 'B' }),
+    bench('new', { year: 2025, title: 'A' }),
+    bench('mid1', { year: 2020, title: 'Zeta' }),
+    bench('mid2', { year: 2020, title: 'Alpha' }),
+  ];
+
+  it('puts the newest first by default', () => {
+    expect(sortBenchmarks(byYear, 'year-desc').map((b) => b.year)).toEqual([
+      2025, 2020, 2020, 2013,
+    ]);
+  });
+
+  it('reverses to oldest first', () => {
+    expect(sortBenchmarks(byYear, 'year-asc').map((b) => b.year)).toEqual([
+      2013, 2020, 2020, 2025,
+    ]);
+  });
+
+  it('breaks ties on title, in both directions', () => {
+    expect(
+      sortBenchmarks(byYear, 'year-desc')
+        .filter((b) => b.year === 2020)
+        .map((b) => b.title),
+    ).toEqual(['Alpha', 'Zeta']);
+    expect(
+      sortBenchmarks(byYear, 'year-asc')
+        .filter((b) => b.year === 2020)
+        .map((b) => b.title),
+    ).toEqual(['Alpha', 'Zeta']);
+  });
+
+  it('does not mutate the input', () => {
+    const input = [...byYear];
+    sortBenchmarks(input, 'year-asc');
+    expect(input.map((b) => b.id)).toEqual(byYear.map((b) => b.id));
+  });
+
+  it('handles an empty list', () => {
+    expect(sortBenchmarks([], 'year-desc')).toEqual([]);
   });
 });
 

@@ -17,7 +17,7 @@ import {
 } from './explore-facets';
 import { buildLabelIndex, buildRows } from './explore-rows';
 import FacetSidebar from './FacetSidebar';
-import { filterBenchmarks, paginate } from './filter-benchmarks';
+import { filterBenchmarks, paginate, sortBenchmarks } from './filter-benchmarks';
 import ResultsTable from './ResultsTable';
 import { buildSearchDocs } from './search-docs';
 import { useExploreState } from './use-explore-state';
@@ -69,7 +69,8 @@ export default function ExploreView() {
       ),
     [benchmarks, familyId, filters.leafId, filters.domainId, filters.langId, filters.disc, matches],
   );
-  const page = useMemo(() => paginate(filtered, filters.page, PAGE_SIZE), [filtered, filters.page]);
+  const sorted = useMemo(() => sortBenchmarks(filtered, filters.sort), [filtered, filters.sort]);
+  const page = useMemo(() => paginate(sorted, filters.page, PAGE_SIZE), [sorted, filters.page]);
   const rows = useMemo(
     () => buildRows(page.items, familyId !== null, labels),
     [page.items, familyId, labels],
@@ -138,6 +139,10 @@ export default function ExploreView() {
           colTwoLabel={familyId === null ? 'family' : 'leaf'}
           page={page}
           totalResults={filtered.length}
+          sort={filters.sort}
+          onToggleSort={() =>
+            update({ sort: filters.sort === 'year-desc' ? 'year-asc' : 'year-desc' })
+          }
           onPrevPage={() => update({ page: page.pageIndex - 1 })}
           onNextPage={() => update({ page: page.pageIndex + 1 })}
         />

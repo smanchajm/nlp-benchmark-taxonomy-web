@@ -5,7 +5,7 @@
  */
 import type { Benchmark } from '@/lib/types';
 
-import type { ExploreFilters } from './explore.types';
+import type { ExploreFilters, SortOrder } from './explore.types';
 
 /**
  * Apply the active filters. `queryMatches` is the id set produced by the
@@ -24,6 +24,18 @@ export function filterBenchmarks(
       (filters.langId === null || b.languages.includes(filters.langId)) &&
       (filters.disc === 'all' || (filters.disc === 'yes') === (b.datasetUrl !== null)) &&
       (queryMatches === null || queryMatches.has(b.id)),
+  );
+}
+
+/**
+ * Order by publication year. Benchmarks sharing a year are ordered by
+ * title so the listing is stable and reproducible across renders, and
+ * never depends on the order the source file happened to be written in.
+ */
+export function sortBenchmarks(benchmarks: readonly Benchmark[], order: SortOrder): Benchmark[] {
+  const direction = order === 'year-asc' ? 1 : -1;
+  return [...benchmarks].sort(
+    (a, b) => direction * (a.year - b.year) || a.title.localeCompare(b.title, 'en'),
   );
 }
 

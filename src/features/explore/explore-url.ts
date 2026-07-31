@@ -3,7 +3,9 @@
  * The URL is the single source of truth; these two functions are the only
  * place where its shape is known.
  */
-import type { DiscFilter, ExploreFilters } from './explore.types';
+import type { DiscFilter, ExploreFilters, SortOrder } from './explore.types';
+
+export const DEFAULT_SORT: SortOrder = 'year-desc';
 
 export const DEFAULT_FILTERS: ExploreFilters = {
   familyId: null,
@@ -12,11 +14,16 @@ export const DEFAULT_FILTERS: ExploreFilters = {
   langId: null,
   disc: 'all',
   query: '',
+  sort: DEFAULT_SORT,
   page: 0,
 };
 
 function parseDisc(raw: string | null): DiscFilter {
   return raw === 'yes' || raw === 'no' ? raw : 'all';
+}
+
+function parseSort(raw: string | null): SortOrder {
+  return raw === 'year-asc' ? raw : DEFAULT_SORT;
 }
 
 export function parseExploreParams(search: string): ExploreFilters {
@@ -29,6 +36,7 @@ export function parseExploreParams(search: string): ExploreFilters {
     langId: params.get('lang'),
     disc: parseDisc(params.get('disc')),
     query: params.get('q') ?? '',
+    sort: parseSort(params.get('sort')),
     page: Number.isFinite(pageRaw) && pageRaw >= 1 ? pageRaw - 1 : 0,
   };
 }
@@ -42,6 +50,7 @@ export function serializeExploreParams(filters: ExploreFilters): string {
   if (filters.langId !== null) params.set('lang', filters.langId);
   if (filters.disc !== 'all') params.set('disc', filters.disc);
   if (filters.query !== '') params.set('q', filters.query);
+  if (filters.sort !== DEFAULT_SORT) params.set('sort', filters.sort);
   if (filters.page > 0) params.set('page', String(filters.page + 1));
   return params.toString();
 }
