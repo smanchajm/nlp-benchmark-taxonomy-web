@@ -1,0 +1,22 @@
+services:
+  classdex:
+    build:
+      context: .
+      args:
+        SITE_URL: https://classdex.samuelmanchajm.fr
+    image: classdex:latest
+    container_name: classdex
+    restart: unless-stopped
+    networks:
+      - traefik
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik"
+      - "traefik.http.routers.classdex.rule=Host(`classdex.samuelmanchajm.fr`)"
+      - "traefik.http.routers.classdex.entrypoints=websecure"
+      - "traefik.http.routers.classdex.tls.certresolver=letsencrypt"
+      - "traefik.http.services.classdex.loadbalancer.server.port=80"
+
+networks:
+  traefik:
+    external: true

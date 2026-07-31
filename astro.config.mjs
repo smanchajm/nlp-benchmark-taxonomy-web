@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
+  site: process.env.SITE_URL ?? 'https://classdex.samuelmanchajm.fr',
   output: 'static',
   integrations: [react()],
 

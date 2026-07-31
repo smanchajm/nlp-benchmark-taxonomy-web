@@ -1,0 +1,33 @@
+# Traefik terminates TLS and reverse-proxies here over the internal network.
+{
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:80 {
+	root * /srv
+	encode zstd gzip
+
+	# Hashed build assets are immutable.
+	@astro path /_astro/*
+	header @astro Cache-Control "public, max-age=31536000, immutable"
+
+	# Data JSON is frozen between releases but not hashed: revalidate.
+	@json path *.json
+	header @json Cache-Control "public, max-age=3600"
+
+	respond /healthz 200 {
+		body "ok"
+	}
+
+	# Astro emits /about/index.html, /explore/index.html, ...
+	try_files {path} {path}/ {path}.html
+	file_server
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}

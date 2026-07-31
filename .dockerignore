@@ -1,0 +1,22 @@
+.git
+.github
+node_modules
+dist
+.astro
+.venv
+__pycache__
+.vscode
+.idea
+.env
+.env.*
+*.log
+
+# The Parquet source is consumed outside the image by scripts/build-data.py.
+data/*.parquet
+
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
+CLAUDE.md
+AGENTS.md
