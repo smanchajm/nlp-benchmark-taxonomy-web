@@ -42,7 +42,7 @@ function scopeFacets(
   return global
     .map((facet) => ({ id: facet.id, label: facet.label, count: scoped[facet.id] ?? 0 }))
     .filter((facet) => facet.count > 0 || facet.id === selectedId)
-    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'fr'));
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, 'en'));
 }
 
 /** Application domains, scoped to the selected family when there is one. */
@@ -78,8 +78,8 @@ export function buildDiscFacets(stats: Stats, familyId: string | null): DiscFace
   const total = family?.count ?? stats.totalBenchmarks;
   const discoverable = family?.discoverableCount ?? stats.totalDiscoverable;
   return [
-    { id: 'all', label: 'toutes', count: total },
-    { id: 'yes', label: 'découvrable', count: discoverable },
-    { id: 'no', label: 'introuvable', count: total - discoverable },
+    { id: 'all', label: 'all', count: total },
+    { id: 'yes', label: 'findable', count: discoverable },
+    { id: 'no', label: 'not findable', count: total - discoverable },
   ];
 }

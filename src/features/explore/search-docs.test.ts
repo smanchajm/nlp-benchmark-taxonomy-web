@@ -1,16 +1,16 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 
 import type { Benchmark, FacetStats, TaxonomyNode } from '@/lib/types';
 
 import { buildSearchDocs } from './search-docs';
 
 const domainFacets: FacetStats[] = [
-  { id: 'general', label: 'généraliste', count: 1 },
-  { id: 'legal', label: 'juridique', count: 1 },
+  { id: 'general', label: 'gÃ©nÃ©raliste', count: 1 },
+  { id: 'legal', label: 'legal', count: 1 },
 ];
 const languageFacets: FacetStats[] = [
-  { id: 'eng', label: 'anglais', count: 1 },
-  { id: 'fra', label: 'français', count: 1 },
+  { id: 'eng', label: 'English', count: 1 },
+  { id: 'fra', label: 'franÃ§ais', count: 1 },
 ];
 
 const node = (id: string, children: TaxonomyNode[] = []): TaxonomyNode => ({
@@ -54,7 +54,7 @@ describe('buildSearchDocs', () => {
       task: 'Determine the polarity of a short text.',
     });
     expect(doc?.domain).toBe(
-      'Short informal social media posts. social_media généraliste anglais',
+      'Short informal social media posts. social_media gÃ©nÃ©raliste English',
     );
   });
 
@@ -65,9 +65,9 @@ describe('buildSearchDocs', () => {
       domainFacets,
       languageFacets,
     );
-    expect(doc?.domain).toContain('juridique');
-    expect(doc?.domain).toContain('anglais');
-    expect(doc?.domain).toContain('français');
+    expect(doc?.domain).toContain('legal');
+    expect(doc?.domain).toContain('English');
+    expect(doc?.domain).toContain('franÃ§ais');
   });
 
   it('skips labels for codes missing from the facet lists', () => {
@@ -125,3 +125,4 @@ describe('buildSearchDocs', () => {
     expect(doc?.taxonomy).toBe('');
   });
 });
+

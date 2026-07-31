@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 
 import type { Stats, TaxonomyNode } from '@/lib/types';
 
@@ -51,13 +51,13 @@ const stats: Stats = {
     },
   ],
   byThematicDomain: [
-    { id: 'general', label: 'généraliste', count: 20 },
-    { id: 'news', label: 'presse', count: 6 },
-    { id: 'legal', label: 'juridique', count: 4 },
+    { id: 'general', label: 'gÃ©nÃ©raliste', count: 20 },
+    { id: 'news', label: 'news', count: 6 },
+    { id: 'legal', label: 'legal', count: 4 },
   ],
   byLanguage: [
-    { id: 'eng', label: 'anglais', count: 28 },
-    { id: 'fra', label: 'français', count: 3 },
+    { id: 'eng', label: 'English', count: 28 },
+    { id: 'fra', label: 'franÃ§ais', count: 3 },
   ],
 };
 
@@ -86,8 +86,8 @@ describe('buildDomainFacets', () => {
 
   it('scopes to the family and drops absent domains', () => {
     expect(buildDomainFacets(stats, 'fam-a', null)).toEqual([
-      { id: 'news', label: 'presse', count: 6 },
-      { id: 'legal', label: 'juridique', count: 4 },
+      { id: 'news', label: 'news', count: 6 },
+      { id: 'legal', label: 'legal', count: 4 },
     ]);
   });
 
@@ -103,8 +103,8 @@ describe('buildDomainFacets', () => {
 describe('buildLanguageFacets', () => {
   it('scopes counts to the selected family', () => {
     expect(buildLanguageFacets(stats, 'fam-a', null)).toEqual([
-      { id: 'eng', label: 'anglais', count: 8 },
-      { id: 'fra', label: 'français', count: 3 },
+      { id: 'eng', label: 'English', count: 8 },
+      { id: 'fra', label: 'franÃ§ais', count: 3 },
     ]);
   });
 
@@ -126,3 +126,4 @@ describe('buildDiscFacets', () => {
     expect(buildDiscFacets(stats, 'nope').map((f) => f.count)).toEqual([30, 21, 9]);
   });
 });
+

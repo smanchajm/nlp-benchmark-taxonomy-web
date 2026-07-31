@@ -87,9 +87,9 @@ export default function FacetSidebar({
 }: FacetSidebarProps) {
   return (
     <aside className="flex flex-col gap-5 lg:sticky lg:top-[88px]">
-      <FacetGroup title="famille" scroll>
+      <FacetGroup title="family" scroll>
         <FacetButton
-          label="toutes les familles"
+          label="all families"
           count={totalCount}
           active={familyId === null}
           onClick={() => onSelectFamily(null)}
@@ -106,7 +106,7 @@ export default function FacetSidebar({
       </FacetGroup>
 
       {leafFacets.length > 0 && (
-        <FacetGroup title="feuille">
+        <FacetGroup title="leaf">
           {leafFacets.map((facet) => (
             <FacetButton
               key={facet.id}
@@ -119,7 +119,7 @@ export default function FacetSidebar({
         </FacetGroup>
       )}
 
-      <FacetGroup title="domaine d'application" scroll>
+      <FacetGroup title="application domain" scroll>
         {domainFacets.map((facet) => (
           <FacetButton
             key={facet.id}
@@ -131,7 +131,7 @@ export default function FacetSidebar({
         ))}
       </FacetGroup>
 
-      <FacetGroup title="langue" scroll>
+      <FacetGroup title="language" scroll>
         {languageFacets.map((facet) => (
           <FacetButton
             key={facet.id}
@@ -143,7 +143,7 @@ export default function FacetSidebar({
         ))}
       </FacetGroup>
 
-      <FacetGroup title="découvrabilité">
+      <FacetGroup title="dataset availability">
         {discFacets.map((facet) => (
           <FacetButton
             key={facet.id}

@@ -1,9 +1,8 @@
 ---
 /**
- * Explore feature composition (Explore.dc.html): shared fixed nav + the
- * client-only island. The island reads the URL, which a static build
- * cannot know, so it renders nothing at build time — the fallback shows
- * until hydration.
+ * Explore feature composition: shared fixed nav + the client-only island.
+ * The island reads the URL, which a static build cannot know, so it
+ * renders nothing at build time — the fallback shows until hydration.
  */
 import SiteNav from '@/components/SiteNav.astro';
 
@@ -16,6 +15,6 @@ import ExploreView from './ExploreView';
     slot="fallback"
     class="mx-auto w-full max-w-6xl px-8 pt-[120px] pb-20 text-sm text-muted-foreground"
   >
-    chargement…
+    loading…
   </div>
 </ExploreView>

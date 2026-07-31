@@ -1,7 +1,7 @@
 /**
  * MiniSearch over the text a reader would search by: the paper title, the
- * English paraphrases of the task and domain, and the French taxonomy
- * labels and descriptions (see search-docs.ts). The index is rebuilt only
+ * paraphrases of the task and domain, and the taxonomy labels and
+ * descriptions (see search-docs.ts). The index is rebuilt only
  * when the documents change; the hook returns the set of matching ids for
  * the current query, or null when there is no query (no text constraint).
  */

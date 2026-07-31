@@ -1,11 +1,10 @@
 /**
  * Pure builder for the search documents.
  *
- * The corpus text (title, paraphrased task and domain) is English, while
- * the taxonomy and facet labels are French. Both are indexed so a reader
- * can search in either language: "sarcasm" and "non-literal" reach the
- * same benchmarks as "non-littéral", and the facet wording ("juridique",
- * "anglais") works as a query too.
+ * Indexed text: the paper title, the English paraphrases of the task and
+ * the domain, the taxonomy labels and their discriminant descriptions
+ * (still authored in French in the source tree), and the facet wording
+ * ("legal", "English") so a reader can query the way the sidebar reads.
  */
 import type { Benchmark, FacetStats, TaxonomyNode } from '@/lib/types';
 
@@ -18,10 +17,10 @@ export interface SearchDoc {
   task: string;
   /**
    * English paraphrase of the text domain, its fine-grained label, and
-   * the French label of the application domain and of each language.
+   * the facet labels of the application domain and of each language.
    */
   domain: string;
-  /** French taxonomy labels and descriptions of the family and leaf. */
+  /** Taxonomy labels and descriptions of the family and leaf. */
   taxonomy: string;
 }
 
