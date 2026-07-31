@@ -395,7 +395,7 @@
     },
     {
       "id": "other",
-      "label": "Other",
+      "label": "Unassigned",
       "description": "Benchmarks that could not be assigned to a taxonomy family (mother task marked 'other' or missing in the source data).",
       "count": 74,
       "children": []

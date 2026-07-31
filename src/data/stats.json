@@ -327,7 +327,7 @@
     },
     {
       "familyId": "other",
-      "label": "Other",
+      "label": "Unassigned",
       "count": 74,
       "discoverableCount": 52,
       "discoverabilityRate": 0.7027,
@@ -1148,27 +1148,27 @@
   "byThematicDomain": [
     {
       "id": "general",
-      "label": "généraliste",
+      "label": "general",
       "count": 771
     },
     {
       "id": "news",
-      "label": "presse",
+      "label": "news",
       "count": 99
     },
     {
       "id": "politics",
-      "label": "politique",
+      "label": "politics",
       "count": 63
     },
     {
       "id": "biomedical",
-      "label": "biomédical",
+      "label": "biomedical",
       "count": 59
     },
     {
       "id": "mental_health",
-      "label": "santé mentale",
+      "label": "mental health",
       "count": 53
     },
     {
@@ -1178,27 +1178,27 @@
     },
     {
       "id": "legal",
-      "label": "juridique",
+      "label": "legal",
       "count": 46
     },
     {
       "id": "literary",
-      "label": "littéraire",
+      "label": "literary",
       "count": 45
     },
     {
       "id": "education",
-      "label": "éducation",
+      "label": "education",
       "count": 39
     },
     {
       "id": "scientific",
-      "label": "scientifique",
+      "label": "scientific",
       "count": 36
     },
     {
       "id": "other",
-      "label": "autre",
+      "label": "other",
       "count": 32
     },
     {
@@ -1210,322 +1210,322 @@
   "byLanguage": [
     {
       "id": "und",
-      "label": "non précisée",
+      "label": "unspecified",
       "count": 563
     },
     {
       "id": "eng",
-      "label": "anglais",
+      "label": "English",
       "count": 316
     },
     {
       "id": "deu",
-      "label": "allemand",
+      "label": "German",
       "count": 67
     },
     {
       "id": "fra",
-      "label": "français",
+      "label": "French",
       "count": 64
     },
     {
       "id": "cmn",
-      "label": "mandarin",
+      "label": "Mandarin",
       "count": 52
     },
     {
       "id": "mul",
-      "label": "multilingue",
+      "label": "multilingual",
       "count": 50
     },
     {
       "id": "arb",
-      "label": "arabe standard",
+      "label": "Standard Arabic",
       "count": 45
     },
     {
       "id": "spa",
-      "label": "espagnol",
+      "label": "Spanish",
       "count": 41
     },
     {
       "id": "kor",
-      "label": "coréen",
+      "label": "Korean",
       "count": 27
     },
     {
       "id": "ita",
-      "label": "italien",
+      "label": "Italian",
       "count": 26
     },
     {
       "id": "hin",
-      "label": "hindi",
+      "label": "Hindi",
       "count": 25
     },
     {
       "id": "ben",
-      "label": "bengali",
+      "label": "Bengali",
       "count": 22
     },
     {
       "id": "jpn",
-      "label": "japonais",
+      "label": "Japanese",
       "count": 20
     },
     {
       "id": "por",
-      "label": "portugais",
+      "label": "Portuguese",
       "count": 19
     },
     {
       "id": "ron",
-      "label": "roumain",
+      "label": "Romanian",
       "count": 17
     },
     {
       "id": "rus",
-      "label": "russe",
+      "label": "Russian",
       "count": 17
     },
     {
       "id": "zho",
-      "label": "chinois",
+      "label": "Chinese",
       "count": 16
     },
     {
       "id": "fas",
-      "label": "persan",
+      "label": "Persian",
       "count": 14
     },
     {
       "id": "tur",
-      "label": "turc",
+      "label": "Turkish",
       "count": 12
     },
     {
       "id": "dan",
-      "label": "danois",
+      "label": "Danish",
       "count": 11
     },
     {
       "id": "ind",
-      "label": "indonésien",
+      "label": "Indonesian",
       "count": 11
     },
     {
       "id": "nld",
-      "label": "néerlandais",
+      "label": "Dutch",
       "count": 11
     },
     {
       "id": "bul",
-      "label": "bulgare",
+      "label": "Bulgarian",
       "count": 10
     },
     {
       "id": "ces",
-      "label": "tchèque",
+      "label": "Czech",
       "count": 9
     },
     {
       "id": "pol",
-      "label": "polonais",
+      "label": "Polish",
       "count": 8
     },
     {
       "id": "tam",
-      "label": "tamoul",
+      "label": "Tamil",
       "count": 8
     },
     {
       "id": "tel",
-      "label": "télougou",
+      "label": "Telugu",
       "count": 8
     },
     {
       "id": "ell",
-      "label": "grec moderne",
+      "label": "Greek",
       "count": 7
     },
     {
       "id": "fin",
-      "label": "finnois",
+      "label": "Finnish",
       "count": 7
     },
     {
       "id": "heb",
-      "label": "hébreu",
+      "label": "Hebrew",
       "count": 7
     },
     {
       "id": "urd",
-      "label": "ourdou",
+      "label": "Urdu",
       "count": 7
     },
     {
       "id": "ary",
-      "label": "arabe marocain",
+      "label": "Moroccan Arabic",
       "count": 6
     },
     {
       "id": "kan",
-      "label": "kannada",
+      "label": "Kannada",
       "count": 6
     },
     {
       "id": "afb",
-      "label": "arabe du Golfe",
+      "label": "Gulf Arabic",
       "count": 5
     },
     {
       "id": "apc",
-      "label": "arabe levantin",
+      "label": "Levantine Arabic",
       "count": 5
     },
     {
       "id": "hrv",
-      "label": "croate",
+      "label": "Croatian",
       "count": 5
     },
     {
       "id": "ori",
-      "label": "odia",
+      "label": "Odia",
       "count": 5
     },
     {
       "id": "swe",
-      "label": "suédois",
+      "label": "Swedish",
       "count": 5
     },
     {
       "id": "acm",
-      "label": "arabe mésopotamien",
+      "label": "Mesopotamian Arabic",
       "count": 4
     },
     {
       "id": "amh",
-      "label": "amharique",
+      "label": "Amharic",
       "count": 4
     },
     {
       "id": "ars",
-      "label": "arabe najdi",
+      "label": "Najdi Arabic",
       "count": 4
     },
     {
       "id": "arz",
-      "label": "arabe égyptien",
+      "label": "Egyptian Arabic",
       "count": 4
     },
     {
       "id": "est",
-      "label": "estonien",
+      "label": "Estonian",
       "count": 4
     },
     {
       "id": "guj",
-      "label": "goudjrati",
+      "label": "Gujarati",
       "count": 4
     },
     {
       "id": "mal",
-      "label": "malayalam",
+      "label": "Malayalam",
       "count": 4
     },
     {
       "id": "mar",
-      "label": "marathe",
+      "label": "Marathi",
       "count": 4
     },
     {
       "id": "nno",
-      "label": "norvégien (nynorsk)",
+      "label": "Norwegian Nynorsk",
       "count": 4
     },
     {
       "id": "slv",
-      "label": "slovène",
+      "label": "Slovene",
       "count": 4
     },
     {
       "id": "swh",
-      "label": "swahili",
+      "label": "Swahili",
       "count": 4
     },
     {
       "id": "yor",
-      "label": "yoruba",
+      "label": "Yoruba",
       "count": 4
     },
     {
       "id": "aeb",
-      "label": "arabe tunisien",
+      "label": "Tunisian Arabic",
       "count": 3
     },
     {
       "id": "cat",
-      "label": "catalan",
+      "label": "Catalan",
       "count": 3
     },
     {
       "id": "eus",
-      "label": "basque",
+      "label": "Basque",
       "count": 3
     },
     {
       "id": "grc",
-      "label": "grec ancien",
+      "label": "Ancient Greek",
       "count": 3
     },
     {
       "id": "hau",
-      "label": "haoussa",
+      "label": "Hausa",
       "count": 3
     },
     {
       "id": "ibo",
-      "label": "igbo",
+      "label": "Igbo",
       "count": 3
     },
     {
       "id": "lit",
-      "label": "lituanien",
+      "label": "Lithuanian",
       "count": 3
     },
     {
       "id": "ltz",
-      "label": "luxembourgeois",
+      "label": "Luxembourgish",
       "count": 3
     },
     {
       "id": "nob",
-      "label": "norvégien (bokmål)",
+      "label": "Norwegian Bokmål",
       "count": 3
     },
     {
       "id": "nor",
-      "label": "norvégien",
+      "label": "Norwegian",
       "count": 3
     },
     {
       "id": "pan",
-      "label": "pendjabi",
+      "label": "Punjabi",
       "count": 3
     },
     {
       "id": "pcm",
-      "label": "pidgin nigérian",
+      "label": "Nigerian Pidgin",
       "count": 3
     },
     {
       "id": "srp",
-      "label": "serbe",
+      "label": "Serbian",
       "count": 3
     },
     {
       "id": "ukr",
-      "label": "ukrainien",
+      "label": "Ukrainian",
       "count": 3
     },
     {
