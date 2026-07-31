@@ -1,0 +1,57 @@
+---
+/**
+ * Footer band: italic tagline + outbound links. Unreleased destinations
+ * render as inert "soon" items (see SITE_LINKS in @/lib/site).
+ */
+import Affiliation from '@/components/Affiliation.astro';
+import { getStats } from '@/lib/data-access';
+import { SITE_LINKS } from '@/lib/site';
+
+interface Props {
+  /** Narrow measure to match prose pages. */
+  narrow?: boolean;
+}
+
+const { narrow = false } = Astro.props;
+
+const stats = getStats();
+const firstYear = stats.byYear.at(0)?.year;
+const lastYear = stats.byYear.at(-1)?.year;
+const yearRange =
+  firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
+---
+
+<footer class:list={['mx-auto w-full px-8 pt-16 pb-18', narrow ? 'max-w-[760px]' : 'max-w-6xl']}>
+  <div class="flex flex-wrap items-center justify-between gap-8">
+    <p class="font-serif text-[15px] text-muted-foreground italic">
+      An inventory of text classification benchmarks, ACL Anthology {yearRange}.
+    </p>
+    <div class="flex flex-wrap items-center gap-7 text-sm font-medium text-muted-foreground">
+      {
+        SITE_LINKS.map((link) =>
+          link.href === null ? (
+            <span class="flex items-center gap-1.5 text-muted-foreground/70">
+              {link.label}
+              <span class="rounded-full bg-secondary px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase">
+                soon
+              </span>
+            </span>
+          ) : (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener"
+              class="transition-colors hover:text-foreground"
+            >
+              {link.label} ↗
+            </a>
+          ),
+        )
+      }
+    </div>
+  </div>
+
+  <div class="mt-8 border-t border-border pt-6">
+    <Affiliation />
+  </div>
+</footer>

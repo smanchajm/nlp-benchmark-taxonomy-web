@@ -1,0 +1,78 @@
+---
+/**
+ * About feature composition. Every figure quoted in the prose is read from
+ * the pre-computed stats rather than typed by hand, so the page can never
+ * drift from the data.
+ */
+import SiteFooter from '@/components/SiteFooter.astro';
+import SiteNav from '@/components/SiteNav.astro';
+import { getStats } from '@/lib/data-access';
+import { RALI, SITE_NAME, UDEM } from '@/lib/site';
+
+import AboutStatus from './AboutStatus.astro';
+
+const stats = getStats();
+
+const total = stats.totalBenchmarks.toLocaleString('en-US');
+const firstYear = stats.byYear.at(0)?.year;
+const lastYear = stats.byYear.at(-1)?.year;
+const yearRange =
+  firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
+
+// Named families only: the synthetic "Unassigned" bucket is not a task family.
+const namedFamilies = stats.familyCount - 1;
+const notFindable = stats.totalBenchmarks - stats.totalDiscoverable;
+const notFindablePct = Math.round((notFindable / stats.totalBenchmarks) * 100);
+---
+
+<SiteNav active="about" />
+
+<article class="mx-auto w-full max-w-[760px] px-8 pt-36 pb-10">
+  <h1 class="font-serif text-[2.75rem] leading-tight font-medium tracking-tight">About</h1>
+
+  <p class="mt-5 text-[17px] leading-[1.65] text-muted-foreground">
+    {SITE_NAME} inventories {total} text classification benchmarks published in the ACL
+    Anthology between {yearRange}, and organises them under a hand-built task taxonomy
+    of {namedFamilies} families and {stats.leafCount} leaves.
+  </p>
+
+  <AboutStatus />
+
+  <h2 class="mt-10 font-serif text-2xl font-medium">The taxonomy</h2>
+  <p class="mt-3 text-[15.5px] leading-[1.65] text-muted-foreground">
+    Each family is defined by a discriminant description: what separates it from its neighbours
+    (&laquo;&nbsp;vs Sentiment&nbsp;&raquo;, &laquo;&nbsp;vs Deception&nbsp;&raquo;) rather than a
+    definition in isolation. Leaves name sub-tasks wherever the literature draws a clear line. The
+    taxonomy was built by manually annotating papers, then consolidated through disambiguation
+    passes over neighbouring families.
+  </p>
+
+  <h2 class="mt-8 font-serif text-2xl font-medium">Dataset availability</h2>
+  <p class="mt-3 text-[15.5px] leading-[1.65] text-muted-foreground">
+    A benchmark counts as findable when the paper points to a dataset that can actually be
+    retrieved. On this inventory, {notFindablePct}% of benchmarks ({notFindable.toLocaleString(
+      'en-US',
+    )} of {total}) carry no reachable dataset link: they exist in the papers, but not where people
+    look for them. The mosaic on the home page shades every family by that share.
+  </p>
+
+  <h2 class="mt-8 font-serif text-2xl font-medium">Scope</h2>
+  <p class="mt-3 text-[15.5px] leading-[1.65] text-muted-foreground">
+    The inventory covers single-task classification benchmarks only. Papers whose task could not be
+    assigned to a family are kept under <em>Unassigned</em> rather than dropped, so the totals
+    always add up.
+  </p>
+
+  <h2 class="mt-8 font-serif text-2xl font-medium">Affiliation</h2>
+  <p class="mt-3 text-[15.5px] leading-[1.65] text-muted-foreground">
+    {SITE_NAME} is developed at 
+    <a href={RALI.href} target="_blank" rel="noopener" class="text-brand hover:underline"
+      >{RALI.name}</a
+    >, at 
+    <a href={UDEM.href} target="_blank" rel="noopener" class="text-brand hover:underline"
+      >{UDEM.name}</a
+    >.
+  </p>
+</article>
+
+<SiteFooter narrow />

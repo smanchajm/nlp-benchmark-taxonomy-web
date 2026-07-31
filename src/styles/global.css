@@ -128,27 +128,3 @@
     }
 }
 
-/* Minimal article styling for markdown-driven pages (e.g. /methodology). */
-@layer components {
-  .prose-shell {
-    max-width: var(--measure-prose);
-    }
-  .prose-shell h1 {
-    font-size: 2.25rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    }
-  .prose-shell h2 {
-    margin-top: 2.5rem;
-    font-size: 1.5rem;
-    }
-  .prose-shell p {
-    margin-top: 1rem;
-    line-height: 1.65;
-    }
-  .prose-shell a {
-    color: var(--brand-600);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    }
-}
