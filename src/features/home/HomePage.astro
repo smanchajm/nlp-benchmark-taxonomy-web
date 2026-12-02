@@ -4,6 +4,7 @@
  * door and hands plain props to the presentational pieces.
  */
 import { getStats, getTaxonomy } from '@/lib/data-access';
+import { formatYearRange } from '@/lib/format';
 
 import { buildFamilyVMs } from './family-vm';
 import HomeHero from './HomeHero.astro';
@@ -13,11 +14,8 @@ const stats = getStats();
 const families = buildFamilyVMs(getTaxonomy(), stats);
 
 const total = stats.totalBenchmarks.toLocaleString('en-US');
-const firstYear = stats.byYear.at(0)?.year;
-const lastYear = stats.byYear.at(-1)?.year;
-const yearRange =
-  firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
+const yearRange = formatYearRange(stats.byYear);
 ---
 
 <HomeHero total={total} families={stats.namedFamilyCount} leaves={stats.leafCount} yearRange={yearRange} />
-<TreemapSection families={families} />
+<TreemapSection families={families} unassignedCount={stats.unassignedCount} />

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { makeStats } from '@/lib/test-fixtures';
 import type { Stats, TaxonomyNode } from '@/lib/types';
 
-import { buildFamilyVMs } from './family-vm';
+import { buildFamilyVMs, familyExploreHref } from './family-vm';
 
 const node = (
   id: string,
@@ -15,6 +15,7 @@ const taxonomy: TaxonomyNode = node('root', 30, [
   node('fam-small', 10, [node('leaf-a', 3), node('leaf-b', 7)]),
   node('fam-big', 20),
   node('fam-empty', 0),
+  node('other', 40),
 ]);
 
 const stats: Stats = makeStats({
@@ -44,6 +45,11 @@ describe('buildFamilyVMs', () => {
     expect(vms[1]?.discoverabilityRate).toBe(0.25);
   });
 
+  it('leaves out the Unassigned bucket, however large', () => {
+    const vms = buildFamilyVMs(taxonomy, stats);
+    expect(vms.find((v) => v.id === 'other')).toBeUndefined();
+  });
+
   it('drops empty families', () => {
     const vms = buildFamilyVMs(taxonomy, stats);
     expect(vms.find((v) => v.id === 'fam-empty')).toBeUndefined();
@@ -61,3 +67,12 @@ describe('buildFamilyVMs', () => {
   });
 });
 
+
+describe('familyExploreHref', () => {
+  it('links a family, or a sub-task within it', () => {
+    expect(familyExploreHref('node_0006')).toBe('/explore?family=node_0006');
+    expect(familyExploreHref('node_0006', 'node_0040')).toBe(
+      '/explore?family=node_0006&leaf=node_0040',
+    );
+  });
+});

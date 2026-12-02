@@ -1,9 +1,16 @@
 ---
 /**
- * Project status callout. The paper and the downloadable resource are not
- * out yet; saying so plainly here is what makes the inert "soon" items in
- * the nav and footer legible.
+ * Project status callout: what is published and what is not out yet, and
+ * which data release the site shows.
  */
+interface Props {
+  /** Short commit of the resource repository the data was built from. */
+  commit: string;
+  /** Formatted date of that commit. */
+  updatedOn: string;
+}
+
+const { commit, updatedOn } = Astro.props;
 ---
 
 <aside class="mt-10 bg-cd-surface px-6 py-5">
@@ -18,6 +25,7 @@
   <p class="mt-2.5 text-base leading-relaxed text-cd-text-2">
     This project is still under way. The site is published early so the taxonomy and the inventory
     can be browsed and discussed, but the figures may still move as annotation is consolidated.
+    The data shown here was built from release {commit} of the resource, updated on {updatedOn}.
   </p>
   <ul class="mt-4 flex flex-col gap-2 text-[15px] text-cd-text-2">
     <li class="flex items-baseline gap-2.5">

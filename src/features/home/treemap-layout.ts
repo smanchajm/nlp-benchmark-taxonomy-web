@@ -8,9 +8,9 @@ import { hierarchy, treemap, treemapSquarify } from 'd3-hierarchy';
 
 import type { FamilyBlock, FamilyVM } from './home.types';
 
-/** Virtual canvas matching the mosaic's rendered aspect ratio (100 : 44). */
-export const TREEMAP_WIDTH = 1000;
-export const TREEMAP_HEIGHT = 440;
+/** Mosaic size from the design reference: 876 × 560 px at full width. */
+export const TREEMAP_WIDTH = 876;
+export const TREEMAP_HEIGHT = 560;
 
 interface LayoutDatum {
   vm: FamilyVM | null;

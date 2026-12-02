@@ -6,13 +6,13 @@
  */
 import Affiliation from '@/components/Affiliation.astro';
 import { getStats } from '@/lib/data-access';
+import { formatIsoDate, formatYearRange } from '@/lib/format';
 import { GITHUB_URL, ISSUES_URL } from '@/lib/site';
 
 const stats = getStats();
-const firstYear = stats.byYear.at(0)?.year;
-const lastYear = stats.byYear.at(-1)?.year;
-const yearRange =
-  firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
+const yearRange = formatYearRange(stats.byYear);
+// The data release is named by the resource repository commit it was built from.
+const version = `${stats.source.commit} · updated ${formatIsoDate(stats.source.updatedOn)}`;
 ---
 
 <footer class="border-t border-cd-rule bg-cd-surface-2">
@@ -29,7 +29,7 @@ const yearRange =
       <dt class="text-cd-muted">Data</dt>
       <dd class="m-0">ACL Anthology, {yearRange}</dd>
       <dt class="text-cd-muted">Version</dt>
-      <dd class="m-0">[vX.Y] · updated [DATE]</dd>
+      <dd class="m-0">{version}</dd>
       <dt class="text-cd-muted">Code</dt>
       <dd class="m-0">
         <a href={GITHUB_URL}>GitHub</a> · <a href={ISSUES_URL}>Report an error</a>

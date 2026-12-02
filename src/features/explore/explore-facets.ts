@@ -5,12 +5,12 @@
  * not how many remain under the current filters (that figure is the
  * results count above the table).
  */
+import { UNASSIGNED_FAMILY_ID } from '@/lib/taxonomy';
 import type { FacetStats, Stats, TaxonomyNode } from '@/lib/types';
 
 import type { DatasetStatus, Facet, FamilyFacet } from './explore.types';
 
-/** Id of the synthetic family that holds unassigned benchmarks. */
-export const UNASSIGNED_FAMILY_ID = 'other';
+export { UNASSIGNED_FAMILY_ID };
 
 /**
  * Families by count descending (Unassigned last, it is not a task family),

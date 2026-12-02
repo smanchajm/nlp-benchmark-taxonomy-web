@@ -5,6 +5,9 @@
  */
 import type { TaxonomyNode } from '@/lib/types';
 
+/** Id of the synthetic family holding benchmarks no task family fits (scripts/build-data.py). */
+export const UNASSIGNED_FAMILY_ID = 'other';
+
 /** Depth-first flatten of a taxonomy (sub)tree, the given node included. */
 export function flattenTaxonomy(node: TaxonomyNode): TaxonomyNode[] {
   return [node, ...node.children.flatMap(flattenTaxonomy)];

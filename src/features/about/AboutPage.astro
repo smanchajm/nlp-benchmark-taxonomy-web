@@ -5,22 +5,20 @@
  * drift from the data.
  */
 import { getStats } from '@/lib/data-access';
+import { formatIsoDate, formatShare, formatYearRange } from '@/lib/format';
 import { RALI, SITE_NAME, UDEM } from '@/lib/site';
 
 import AboutStatus from './AboutStatus.astro';
 
 const stats = getStats();
+const n = (value: number): string => value.toLocaleString('en-US');
 
-const total = stats.totalBenchmarks.toLocaleString('en-US');
-const firstYear = stats.byYear.at(0)?.year;
-const lastYear = stats.byYear.at(-1)?.year;
-const yearRange =
-  firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
-
-// Named families only: the synthetic "Unassigned" bucket is not a task family.
-const namedFamilies = stats.familyCount - 1;
-const notFindable = stats.totalBenchmarks - stats.totalDiscoverable;
-const notFindablePct = Math.round((notFindable / stats.totalBenchmarks) * 100);
+const total = n(stats.totalBenchmarks);
+const yearRange = formatYearRange(stats.byYear);
+const linkedShare = formatShare(stats.totalWithDatasetLink / stats.totalBenchmarks);
+const notFindableShare = formatShare(stats.totalNotDiscoverable / stats.totalBenchmarks);
+const linksChecked = formatIsoDate(stats.source.linksCheckedOn);
+const hubsChecked = formatIsoDate(stats.source.hubsCheckedOn);
 ---
 
 
@@ -29,46 +27,62 @@ const notFindablePct = Math.round((notFindable / stats.totalBenchmarks) * 100);
 
   <p class="mt-5 text-lg leading-relaxed text-cd-text-3">
     {SITE_NAME} inventories {total} text classification benchmarks published in the ACL
-    Anthology between {yearRange}, and organises them under a hand-built task taxonomy
-    of {namedFamilies} families and {stats.leafCount} leaves.
+    Anthology ({yearRange}). It organises them by the judgment their labels encode, in a
+    taxonomy of {stats.namedFamilyCount} task families and {stats.leafCount} sub-tasks, and tags
+    each one with its language and application domain.
   </p>
 
-  <AboutStatus />
+  <AboutStatus commit={stats.source.commit} updatedOn={formatIsoDate(stats.source.updatedOn)} />
 
-  <h2 class="mt-10 mb-0">The taxonomy</h2>
+  <h2 class="mt-10 mb-0">What counts as a benchmark</h2>
   <p class="mt-3 text-base leading-relaxed text-cd-text-2">
-    Each family is defined by a discriminant description: what separates it from its neighbours
-    (&laquo;&nbsp;vs Sentiment&nbsp;&raquo;, &laquo;&nbsp;vs Deception&nbsp;&raquo;) rather than a
-    definition in isolation. Leaves name sub-tasks wherever the literature draws a clear line. The
-    taxonomy was built by manually annotating papers, then consolidated through disambiguation
-    passes over neighbouring families.
+    A task counts as classification when its input is a text or a pair of texts and its output is
+    one or more labels from a fixed set. That leaves out span extraction, sequence labelling and
+    multiple-choice question answering. The paper must also introduce a new labelled benchmark of
+    its own. Only papers that introduce a single benchmark are kept, so multi-task suites such as
+    GLUE are not listed.
+  </p>
+
+  <h2 class="mt-8 mb-0">The taxonomy</h2>
+  <p class="mt-3 text-base leading-relaxed text-cd-text-2">
+    A task is defined by the judgment it requires: the property or relation the label encodes,
+    whatever the domain, language, label names or input format. News classification and topic
+    labelling therefore share a family, while sentiment, aspect-based sentiment and stance are
+    told apart. Each paper's abstract was paraphrased to describe only that judgment; the
+    paraphrases were clustered, and the clusters were organised by hand into families and
+    sub-tasks. Each definition says what its family covers and what separates it from its
+    neighbours. Benchmarks that fit no task are kept under <em>Unassigned</em> rather than
+    dropped ({n(stats.unassignedCount)} of them), so the totals always add up.
+  </p>
+
+  <h2 class="mt-8 mb-0">Language and domain</h2>
+  <p class="mt-3 text-base leading-relaxed text-cd-text-2">
+    The dataset language and one of twelve application domains are inferred from the title and
+    abstract. When the abstract does not state the language, it is recorded as{' '}
+    <em>Not stated</em> rather than assumed to be English.
   </p>
 
   <h2 class="mt-8 mb-0">Dataset availability</h2>
   <p class="mt-3 text-base leading-relaxed text-cd-text-2">
-    A benchmark counts as findable when the paper points to a dataset that can actually be
-    retrieved. On this inventory, {notFindablePct}% of benchmarks ({notFindable.toLocaleString(
-      'en-US',
-    )} of {total}) carry no reachable dataset link: they exist in the papers, but not where people
-    look for them. The mosaic on the home page shades every family by that share.
+    Dataset and code links are read from the full text of each paper. {n(
+      stats.totalWithDatasetLink,
+    )} benchmarks ({linkedShare}) give a dataset link and {n(stats.totalWithCodeLink)} a code link.
+    A dataset counts as findable when its link still answered when every link was checked, on{' '}
+    {linksChecked}: that holds for {n(stats.totalDiscoverable)} benchmarks. The other {n(
+      stats.totalNotDiscoverable,
+    )} ({notFindableShare} of the inventory) give no link, or a link that no longer answers. The
+    mosaic on the home page shades every family by its findable share.
   </p>
-
-  <h2 class="mt-8 mb-0">Scope</h2>
   <p class="mt-3 text-base leading-relaxed text-cd-text-2">
-    The inventory covers single-task classification benchmarks only. Papers whose task could not be
-    assigned to a family are kept under <em>Unassigned</em> rather than dropped, so the totals
-    always add up.
+    Presence on Papers with Code and Hugging Face Datasets was checked on {hubsChecked}:{' '}
+    {n(stats.totalOnHub)} benchmarks are listed on at least one of them. A link in the paper does
+    not mean the dataset is listed where people search for it.
   </p>
 
   <h2 class="mt-8 mb-0">Affiliation</h2>
   <p class="mt-3 text-base leading-relaxed text-cd-text-2">
-    {SITE_NAME} is developed at 
-    <a href={RALI.href} target="_blank" rel="noopener"
-      >{RALI.name}</a
-    >, at 
-    <a href={UDEM.href} target="_blank" rel="noopener"
-      >{UDEM.name}</a
-    >.
+    {SITE_NAME} is developed at{' '}
+    <a href={RALI.href} target="_blank" rel="noopener">{RALI.name}</a>, at{' '}
+    <a href={UDEM.href} target="_blank" rel="noopener">{UDEM.name}</a>.
   </p>
 </article>
-

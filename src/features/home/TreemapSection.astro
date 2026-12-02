@@ -1,18 +1,23 @@
 ---
 /**
- * "Task families" zone: heading + encoding key, the family mosaic
- * (interactive island) and the discoverability legend.
+ * "Task families" zone: heading + encoding key, the family mosaic with
+ * its selected-family panel (interactive island), the discoverability
+ * legend and the link to unassigned benchmarks.
  */
 import { discoverabilityLegend } from '@/lib/discoverability';
+import { UNASSIGNED_FAMILY_ID } from '@/lib/taxonomy';
 
+import { familyExploreHref } from './family-vm';
 import FamilyTreemap from './FamilyTreemap';
 import type { FamilyVM } from './home.types';
 
 interface Props {
   families: FamilyVM[];
+  /** Benchmarks no task family fits; listed apart from the mosaic. */
+  unassignedCount: number;
 }
 
-const { families } = Astro.props;
+const { families, unassignedCount } = Astro.props;
 ---
 
 <section class="cd-container pb-14" aria-labelledby="families-title">
@@ -36,6 +41,13 @@ const { families } = Astro.props;
         ></span>
         <span>Few findable</span>
       </span>
+      {
+        unassignedCount > 0 && (
+          <a href={familyExploreHref(UNASSIGNED_FAMILY_ID)} class="font-semibold">
+            {unassignedCount} benchmarks not yet assigned to a family →
+          </a>
+        )
+      }
     </div>
   </div>
 </section>
