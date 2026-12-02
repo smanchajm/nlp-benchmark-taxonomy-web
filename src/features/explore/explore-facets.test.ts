@@ -1,129 +1,84 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import type { Stats, TaxonomyNode } from '@/lib/types';
+import { makeNode as node, makeStats } from '@/lib/test-fixtures';
 
 import {
-  buildDiscFacets,
-  buildDomainFacets,
+  buildDatasetFacets,
   buildFamilyFacets,
-  buildLanguageFacets,
-  buildLeafFacets,
+  buildParentIndex,
+  buildYearFacets,
+  viewFamilyList,
+  VISIBLE_FAMILIES,
 } from './explore-facets';
 
-const node = (id: string, count: number, children: TaxonomyNode[] = []): TaxonomyNode => ({
-  id,
-  label: `L-${id}`,
-  description: '',
-  count,
-  children,
-});
-
-const taxonomy = node('root', 30, [
+const taxonomy = node('root', 40, [
+  node('other', 25),
   node('fam-a', 10, [node('leaf-a1', 3), node('leaf-a2', 7), node('leaf-a3', 0)]),
-  node('fam-b', 20),
+  node('fam-b', 5),
   node('fam-empty', 0),
 ]);
 
-const stats: Stats = {
-  totalBenchmarks: 30,
-  totalDiscoverable: 21,
-  familyCount: 3,
-  leafCount: 3,
-  byYear: [{ year: 2020, count: 30, cumulative: 30 }],
-  byFamily: [
-    {
-      familyId: 'fam-a',
-      label: 'L-fam-a',
-      count: 10,
-      discoverableCount: 4,
-      discoverabilityRate: 0.4,
-      byThematicDomain: { news: 6, legal: 4 },
-      byLanguage: { eng: 8, fra: 3 },
-    },
-    {
-      familyId: 'fam-b',
-      label: 'L-fam-b',
-      count: 20,
-      discoverableCount: 17,
-      discoverabilityRate: 0.85,
-      byThematicDomain: { general: 20 },
-      byLanguage: { eng: 20 },
-    },
-  ],
-  byThematicDomain: [
-    { id: 'general', label: 'gÃ©nÃ©raliste', count: 20 },
-    { id: 'news', label: 'news', count: 6 },
-    { id: 'legal', label: 'legal', count: 4 },
-  ],
-  byLanguage: [
-    { id: 'eng', label: 'English', count: 28 },
-    { id: 'fra', label: 'franÃ§ais', count: 3 },
-  ],
-};
-
 describe('buildFamilyFacets', () => {
-  it('sorts by count descending and drops empty families', () => {
-    expect(buildFamilyFacets(taxonomy).map((f) => f.id)).toEqual(['fam-b', 'fam-a']);
+  it('sorts by count, drops empty families, and puts Unassigned last', () => {
+    expect(buildFamilyFacets(taxonomy).map((f) => f.id)).toEqual(['fam-a', 'fam-b', 'other']);
+  });
+
+  it('lists non-empty sub-tasks by count', () => {
+    const [famA] = buildFamilyFacets(taxonomy);
+    expect(famA?.leaves.map((l) => l.id)).toEqual(['leaf-a2', 'leaf-a1']);
   });
 });
 
-describe('buildLeafFacets', () => {
-  it('returns the selected family leaves, sorted, non-empty only', () => {
-    expect(buildLeafFacets(taxonomy, 'fam-a').map((f) => f.id)).toEqual(['leaf-a2', 'leaf-a1']);
-  });
-
-  it('returns [] for leafless families, unknown ids, and no selection', () => {
-    expect(buildLeafFacets(taxonomy, 'fam-b')).toEqual([]);
-    expect(buildLeafFacets(taxonomy, 'nope')).toEqual([]);
-    expect(buildLeafFacets(taxonomy, null)).toEqual([]);
+describe('buildParentIndex', () => {
+  it('maps each sub-task to its family', () => {
+    expect(buildParentIndex(taxonomy).get('leaf-a2')).toBe('fam-a');
+    expect(buildParentIndex(taxonomy).has('fam-b')).toBe(false);
   });
 });
 
-describe('buildDomainFacets', () => {
-  it('uses global counts without a family', () => {
-    expect(buildDomainFacets(stats, null, null)).toEqual(stats.byThematicDomain);
-  });
-
-  it('scopes to the family and drops absent domains', () => {
-    expect(buildDomainFacets(stats, 'fam-a', null)).toEqual([
-      { id: 'news', label: 'news', count: 6 },
-      { id: 'legal', label: 'legal', count: 4 },
-    ]);
-  });
-
-  it('keeps the selected value visible even at zero', () => {
-    const facets = buildDomainFacets(stats, 'fam-b', 'news');
-    expect(facets.map((f) => [f.id, f.count])).toEqual([
-      ['general', 20],
-      ['news', 0],
-    ]);
+describe('buildYearFacets', () => {
+  it('keeps years with benchmarks, newest first', () => {
+    const stats = makeStats({
+      byYear: [
+        { year: 2013, count: 2, cumulative: 2 },
+        { year: 2014, count: 0, cumulative: 2 },
+        { year: 2015, count: 5, cumulative: 7 },
+      ],
+    });
+    expect(buildYearFacets(stats).map((f) => f.id)).toEqual(['2015', '2013']);
   });
 });
 
-describe('buildLanguageFacets', () => {
-  it('scopes counts to the selected family', () => {
-    expect(buildLanguageFacets(stats, 'fam-a', null)).toEqual([
-      { id: 'eng', label: 'English', count: 8 },
-      { id: 'fra', label: 'franÃ§ais', count: 3 },
-    ]);
-  });
-
-  it('falls back to global counts for an unknown family', () => {
-    expect(buildLanguageFacets(stats, 'nope', null)).toEqual(stats.byLanguage);
+describe('buildDatasetFacets', () => {
+  it('splits the total into findable and not found', () => {
+    expect(buildDatasetFacets(makeStats()).map((f) => f.count)).toEqual([21, 9]);
   });
 });
 
-describe('buildDiscFacets', () => {
-  it('uses global totals without a family', () => {
-    expect(buildDiscFacets(stats, null).map((f) => f.count)).toEqual([30, 21, 9]);
+describe('viewFamilyList', () => {
+  const many = buildFamilyFacets(
+    node('root', 0, [
+      ...Array.from({ length: 14 }, (_, i) => node(`f${i}`, 100 - i)),
+      node('other', 1),
+    ]),
+  );
+
+  it('shows the top families and counts the rest', () => {
+    const view = viewFamilyList(many, [], false);
+    expect(view.shown).toHaveLength(VISIBLE_FAMILIES);
+    expect(view.hiddenNamed).toBe(4);
+    expect(view.hasHiddenUnassigned).toBe(true);
+    expect(view.namedCount).toBe(14);
+    expect(view.canCollapse).toBe(true);
   });
 
-  it('scopes to the selected family', () => {
-    expect(buildDiscFacets(stats, 'fam-a').map((f) => f.count)).toEqual([10, 4, 6]);
+  it('expands on request', () => {
+    expect(viewFamilyList(many, [], true).shown).toHaveLength(15);
   });
 
-  it('falls back to global totals for an unknown family', () => {
-    expect(buildDiscFacets(stats, 'nope').map((f) => f.count)).toEqual([30, 21, 9]);
+  it('stays expanded while a hidden family is checked', () => {
+    const view = viewFamilyList(many, ['other'], false);
+    expect(view.expanded).toBe(true);
+    expect(view.canCollapse).toBe(false);
   });
 });
-

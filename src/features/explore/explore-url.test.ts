@@ -1,67 +1,77 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ExploreFilters } from './explore.types';
-import { DEFAULT_FILTERS, parseExploreParams, serializeExploreParams } from './explore-url';
+import {
+  DEFAULT_STATE,
+  INITIAL_SHOWN,
+  parseExploreParams,
+  serializeExploreParams,
+  toggleValue,
+} from './explore-url';
 
 describe('parseExploreParams', () => {
-  it('returns defaults for an empty search string', () => {
-    expect(parseExploreParams('')).toEqual(DEFAULT_FILTERS);
+  it('returns the default state for an empty query string', () => {
+    expect(parseExploreParams('')).toEqual(DEFAULT_STATE);
   });
 
-  it('reads every parameter', () => {
-    expect(
-      parseExploreParams(
-        '?family=node_0001&leaf=node_0026&domain=news&lang=fra&disc=no&q=tweet&page=3',
-      ),
-    ).toEqual({
-      familyId: 'node_0001',
-      leafId: 'node_0026',
-      domainId: 'news',
-      langId: 'fra',
-      disc: 'no',
-      query: 'tweet',
-      sort: 'year-desc',
-      page: 2,
-    });
+  it('reads comma lists, dropping blanks and duplicates', () => {
+    const state = parseExploreParams('?family=a,b,,a&lang=eng&year=2024,x,2023');
+    expect(state.families).toEqual(['a', 'b']);
+    expect(state.languages).toEqual(['eng']);
+    expect(state.years).toEqual([2024, 2023]);
   });
 
-  it('reads a non-default sort and rejects an unknown one', () => {
-    expect(parseExploreParams('?sort=year-asc').sort).toBe('year-asc');
-    expect(parseExploreParams('?sort=banana').sort).toBe('year-desc');
+  it('keeps a single legacy family link working', () => {
+    expect(parseExploreParams('?family=node_0006').families).toEqual(['node_0006']);
   });
 
-  it('falls back on invalid disc and page values', () => {
-    const parsed = parseExploreParams('?disc=maybe&page=zero');
-    expect(parsed.disc).toBe('all');
-    expect(parsed.page).toBe(0);
+  it('reads the dataset facet, and the legacy disc parameter', () => {
+    expect(parseExploreParams('?dataset=missing,bogus').dataset).toEqual(['missing']);
+    expect(parseExploreParams('?disc=yes').dataset).toEqual(['findable']);
+    expect(parseExploreParams('?disc=no').dataset).toEqual(['missing']);
+  });
+
+  it('falls back on unknown sorts and too-small row counts', () => {
+    expect(parseExploreParams('?sort=nope').sort).toBe('year-desc');
+    expect(parseExploreParams('?sort=family').sort).toBe('family');
+    expect(parseExploreParams('?n=10').shown).toBe(INITIAL_SHOWN);
+    expect(parseExploreParams('?n=75').shown).toBe(75);
+    expect(parseExploreParams('?n=abc').shown).toBe(INITIAL_SHOWN);
+  });
+
+  it('reads the open row', () => {
+    expect(parseExploreParams('?open=smith-2020-x').open).toBe('smith-2020-x');
+    expect(parseExploreParams('?open=').open).toBeNull();
   });
 });
 
 describe('serializeExploreParams', () => {
-  it('serializes defaults to an empty string', () => {
-    expect(serializeExploreParams(DEFAULT_FILTERS)).toBe('');
+  it('omits defaults', () => {
+    expect(serializeExploreParams(DEFAULT_STATE)).toBe('');
   });
 
-  it('round-trips a full state', () => {
-    const filters: ExploreFilters = {
-      familyId: 'other',
-      leafId: null,
-      domainId: 'biomedical',
-      langId: 'eng',
-      disc: 'yes',
+  it('round-trips a full state with readable commas', () => {
+    const state = {
+      ...DEFAULT_STATE,
       query: 'hate speech',
-      sort: 'year-asc',
-      page: 4,
+      families: ['a', 'b'],
+      leaves: ['x'],
+      languages: ['eng', 'fra'],
+      domains: ['news'],
+      years: [2024, 2025],
+      dataset: ['findable' as const],
+      sort: 'title-asc' as const,
+      shown: 75,
+      open: 'id-1',
     };
-    expect(parseExploreParams(`?${serializeExploreParams(filters)}`)).toEqual(filters);
+    const qs = serializeExploreParams(state);
+    expect(qs).toContain('family=a,b');
+    expect(parseExploreParams(`?${qs}`)).toEqual(state);
   });
+});
 
-  it('keeps the default sort out of the URL', () => {
-    expect(serializeExploreParams({ ...DEFAULT_FILTERS, sort: 'year-desc' })).toBe('');
-    expect(serializeExploreParams({ ...DEFAULT_FILTERS, sort: 'year-asc' })).toBe('sort=year-asc');
-  });
-
-  it('uses 1-based page numbers in the URL', () => {
-    expect(serializeExploreParams({ ...DEFAULT_FILTERS, page: 1 })).toBe('page=2');
+describe('toggleValue', () => {
+  it('adds a missing value and removes a present one', () => {
+    expect(toggleValue(['a'], 'b')).toEqual(['a', 'b']);
+    expect(toggleValue(['a', 'b'], 'a')).toEqual(['b']);
   });
 });

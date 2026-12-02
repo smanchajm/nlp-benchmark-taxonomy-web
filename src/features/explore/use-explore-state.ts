@@ -1,13 +1,13 @@
 /**
  * Explore state hook. The URL query string is the single source of truth:
  * the hook subscribes to it (popstate + programmatic writes) and derives
- * the typed filters on every change. `update` writes the URL and notifies —
+ * the typed state on every change. `update` writes the URL and notifies —
  * there is no parallel React copy of the state that could drift.
  */
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
-import type { ExploreFilters } from './explore.types';
-import { parseExploreParams, serializeExploreParams } from './explore-url';
+import type { ExploreState } from './explore.types';
+import { INITIAL_SHOWN, parseExploreParams, serializeExploreParams } from './explore-url';
 
 const listeners = new Set<() => void>();
 
@@ -24,34 +24,36 @@ const getSearch = (): string => window.location.search;
 // The island is client:only, but keep SSR snapshots safe anyway.
 const getServerSearch = (): string => '';
 
-/** Filter keys whose change sends the user back to the first page. */
-const PAGE_RESETTING_KEYS = [
-  'familyId',
-  'leafId',
-  'domainId',
-  'langId',
-  'disc',
+/** Keys whose change starts the list over from the first rows. */
+const RESETTING_KEYS = [
   'query',
+  'families',
+  'leaves',
+  'languages',
+  'domains',
+  'years',
+  'dataset',
   'sort',
 ] as const;
 
-export function useExploreState(): [ExploreFilters, (patch: Partial<ExploreFilters>) => void] {
-  const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
-  const filters = useMemo(() => parseExploreParams(search), [search]);
+export type ExploreUpdate = (patch: Partial<ExploreState>) => void;
 
-  const update = useCallback((patch: Partial<ExploreFilters>) => {
+export function useExploreState(): [ExploreState, ExploreUpdate] {
+  const search = useSyncExternalStore(subscribe, getSearch, getServerSearch);
+  const state = useMemo(() => parseExploreParams(search), [search]);
+
+  const update = useCallback<ExploreUpdate>((patch) => {
     const current = parseExploreParams(window.location.search);
-    const resetsPage =
-      patch.page === undefined && PAGE_RESETTING_KEYS.some((key) => key in patch);
-    const next: ExploreFilters = {
+    const resets = patch.shown === undefined && RESETTING_KEYS.some((key) => key in patch);
+    const next: ExploreState = {
       ...current,
       ...patch,
-      page: patch.page ?? (resetsPage ? 0 : current.page),
+      shown: patch.shown ?? (resets ? INITIAL_SHOWN : current.shown),
     };
     const qs = serializeExploreParams(next);
     history.replaceState(null, '', qs === '' ? window.location.pathname : `?${qs}`);
     for (const notify of listeners) notify();
   }, []);
 
-  return [filters, update];
+  return [state, update];
 }
