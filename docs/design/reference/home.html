@@ -1,0 +1,178 @@
+<html><head><meta charset=utf-8><style>@font-face{font-family:'Archivo';src:url(arch.woff2);font-weight:100 900;font-stretch:62% 125%}body{margin:0}a{color:#2B37F0}</style></head><body>
+<div style="background: #FFFFFF; color: #111111; font-family: 'Archivo', sans-serif; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums">
+<header style="border-bottom: 1px solid #E5E5E5">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 32px">
+<a aria-label="ClassDex home" href="#top" style="display: block; padding: 8px 0"><img alt="ClassDex" src="logo.svg" style="width: 144px; height: 40px; display: block"/></a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 32px; font-size: 16px; font-weight: 500">
+<a href="Site-Actuel-Explore.dc.html" style="color: #111111; text-decoration: none; padding: 12px 0">Explore</a>
+<a href="#about" style="color: #111111; text-decoration: none; padding: 12px 0">About</a>
+<a href="https://github.com/smanchajm/nlp-benchmark-taxonomy" style="color: #111111; text-decoration: none; padding: 12px 0">GitHub</a>
+</nav>
+</div>
+</header>
+<main id="top">
+<section style="max-width: 1320px; margin: 0 auto; padding: 40px 40px 44px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center">
+<img alt="ClassDex" src="logo.svg" style="width: 216px; height: 60px; display: block"/>
+<h1 style="margin: 24px 0 0; max-width: 22em; font-weight: 500; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em">The Text Classification Benchmark Registry</h1>
+<p style="margin: 10px 0 0; max-width: 36em; font-size: 18px; line-height: 1.5; color: #4A4A4A">A searchable inventory of text classification benchmarks from the ACL Anthology, organised by a fine-grained task taxonomy.</p>
+<form action="Site-Actuel-Explore.dc.html" role="search" style="margin-top: 28px; width: 100%; max-width: 680px; display: flex">
+<label for="home-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search benchmarks</label>
+<input id="home-q" placeholder="Search a benchmark, task or domain" style="flex: 1; min-width: 0; height: 56px; box-sizing: border-box; padding: 0 18px; border: 1px solid #111111; border-right: none; background: #FFFFFF; font: inherit; font-size: 17px; color: #111111" type="search"/>
+<button style="height: 56px; padding: 0 24px; border: 1px solid #111111; background: #111111; color: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer" type="submit">Search</button>
+</form>
+<p style="margin: 14px 0 0; font-size: 15px; color: #4A4A4A"><a href="Site-Actuel-Explore.dc.html" style="font-weight: 600">Browse all benchmarks →</a> <span style="color: #5F5F5F">· [1,312] benchmarks · 25 task families · 43 sub-tasks · ACL Anthology 2013–2025</span></p>
+</section>
+<section aria-labelledby="families-title" id="families" style="max-width: 1320px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box">
+<div style="border-top: 1px solid #111111">
+<div style="padding: 20px 0 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px">
+<h2 id="families-title" style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2">Task families</h2>
+<p style="margin: 0; font-size: 15px; color: #4A4A4A"><strong style="font-weight: 600; color: #111111">Size</strong> = number of benchmarks · <strong style="font-weight: 600; color: #111111">Colour</strong> = share of datasets that can be found</p>
+</div>
+<div style="display: grid; grid-template-columns: 876px minmax(0, 1fr); gap: 24px; align-items: start">
+<div style="position: relative; width: 876px; height: 560px">
+
+<button aria-label="NLI, 115 benchmarks" aria-pressed="true" style="position: absolute; left: 0px; top: 0px; width: 224px; height: 204px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: inset 0 0 0 3px #111111; padding: 12px 14px; background: #9BADE3; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">NLI</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">115</span>
+</button>
+<button aria-label="Stance, 102 benchmarks" aria-pressed="false" style="position: absolute; left: 0px; top: 204px; width: 224px; height: 181px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #9DAFE4; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Stance</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">102</span>
+</button>
+<button aria-label="Abusive Language, 99 benchmarks" aria-pressed="false" style="position: absolute; left: 0px; top: 385px; width: 224px; height: 175px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #B5C4EF; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Abusive Language</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">99</span>
+</button>
+<button aria-label="Fact &amp; Claim, 83 benchmarks" aria-pressed="false" style="position: absolute; left: 224px; top: 0px; width: 189px; height: 174px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #E6EEFF; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Fact &amp; Claim</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">83</span>
+</button>
+<button aria-label="Topic / Subject, 64 benchmarks" aria-pressed="false" style="position: absolute; left: 224px; top: 174px; width: 189px; height: 134px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #96A9E1; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Topic / Subject</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">64</span>
+</button>
+<button aria-label="Sentiment &amp; Opinion, 60 benchmarks" aria-pressed="false" style="position: absolute; left: 224px; top: 308px; width: 189px; height: 126px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #6980CB; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Sentiment &amp; Opinion</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">60</span>
+</button>
+<button aria-label="Rule Compliance, 60 benchmarks" aria-pressed="false" style="position: absolute; left: 224px; top: 434px; width: 189px; height: 126px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #9BADE3; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Rule Compliance</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">60</span>
+</button>
+<button aria-label="Non-literal, 58 benchmarks" aria-pressed="false" style="position: absolute; left: 413px; top: 0px; width: 163px; height: 140px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #90A3DE; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Non-literal</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">58</span>
+</button>
+<button aria-label="Author Profiling, 54 benchmarks" aria-pressed="false" style="position: absolute; left: 576px; top: 0px; width: 153px; height: 140px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #485FB8; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Author Profiling</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">54</span>
+</button>
+<button aria-label="Mental Health / Wellbeing, 52 benchmarks" aria-pressed="false" style="position: absolute; left: 729px; top: 0px; width: 147px; height: 140px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #374CAD; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Mental Health / Wellbeing</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">52</span>
+</button>
+<button aria-label="Logical Reasoning, 48 benchmarks" aria-pressed="false" style="position: absolute; left: 413px; top: 140px; width: 133px; height: 143px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #A3B4E7; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Logical Reasoning</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">48</span>
+</button>
+<button aria-label="Text Quality, 47 benchmarks" aria-pressed="false" style="position: absolute; left: 413px; top: 283px; width: 133px; height: 140px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #8196D7; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Text Quality</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">47</span>
+</button>
+<button aria-label="Dialogue Act, 46 benchmarks" aria-pressed="false" style="position: absolute; left: 413px; top: 423px; width: 133px; height: 137px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #566DC0; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 15px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Dialogue Act</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">46</span>
+</button>
+<button aria-label="Social Norm, 43 benchmarks" aria-pressed="false" style="position: absolute; left: 546px; top: 140px; width: 115px; height: 148px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #8A9EDB; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Social Norm</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">43</span>
+</button>
+<button aria-label="Emotion, 40 benchmarks" aria-pressed="false" style="position: absolute; left: 661px; top: 140px; width: 108px; height: 148px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #7F94D6; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Emotion</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">40</span>
+</button>
+<button aria-label="Deception, 40 benchmarks" aria-pressed="false" style="position: absolute; left: 769px; top: 140px; width: 107px; height: 148px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #7F94D6; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Deception</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">40</span>
+</button>
+<button aria-label="Stereotype &amp; Social Bias, 39 benchmarks" aria-pressed="false" style="position: absolute; left: 546px; top: 288px; width: 113px; height: 136px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #7B91D4; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Stereotype &amp; Social Bias</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">39</span>
+</button>
+<button aria-label="Commonsense Plausibility, 39 benchmarks" aria-pressed="false" style="position: absolute; left: 546px; top: 424px; width: 113px; height: 136px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #C0CDF4; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Commonsense Plausibility</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">39</span>
+</button>
+<button aria-label="Intent, 36 benchmarks" aria-pressed="false" style="position: absolute; left: 659px; top: 288px; width: 115px; height: 124px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #394EAE; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Intent</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">36</span>
+</button>
+<button aria-label="Word Sense Disambiguation, 32 benchmarks" aria-pressed="false" style="position: absolute; left: 774px; top: 288px; width: 102px; height: 124px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 12px 14px; background: #A3B4E7; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-weight: 700; font-size: 14px; line-height: 1.2; hyphens: auto; -webkit-hyphens: auto; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">Word Sense Disambiguation</span>
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">32</span>
+</button>
+<button aria-label="Machine-Generated Text, 24 benchmarks" aria-pressed="false" style="position: absolute; left: 659px; top: 412px; width: 126px; height: 76px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 8px 8px; background: #90A3DE; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">24</span>
+</button>
+<button aria-label="Event Factuality, 23 benchmarks" aria-pressed="false" style="position: absolute; left: 659px; top: 488px; width: 126px; height: 72px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 8px 8px; background: #B7C6F0; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">23</span>
+</button>
+<button aria-label="Paraphrase, 17 benchmarks" aria-pressed="false" style="position: absolute; left: 785px; top: 412px; width: 91px; height: 74px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 8px 8px; background: #90A3DE; color: #111111; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">17</span>
+</button>
+<button aria-label="Language Identification, 10 benchmarks" aria-pressed="false" style="position: absolute; left: 785px; top: 486px; width: 54px; height: 74px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 8px 8px; background: #212B9C; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">10</span>
+</button>
+<button aria-label="Crisis &amp; Urgency, 7 benchmarks" aria-pressed="false" style="position: absolute; left: 839px; top: 486px; width: 37px; height: 74px; box-sizing: border-box; margin: 0; border: 2px solid #FFFFFF; box-shadow: none; padding: 8px 8px; background: #3448AB; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px" type="button">
+<span style="font-size: 14px; line-height: 1.3; opacity: 0.85">7</span>
+</button>
+
+</div>
+<aside aria-label="Selected family" aria-live="polite" style="background: #F5F5F5; padding: 20px; box-sizing: border-box; min-height: 560px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; color: #5F5F5F">Selected family · click a block to change</div>
+<div>
+<div style="font-weight: 700; font-size: 22px; line-height: 1.2">NLI</div>
+<div style="margin-top: 4px; font-size: 15px; color: #4A4A4A">115 benchmarks · [x %] with a findable dataset</div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #333333">[Definition of the family, from the taxonomy.]</p>
+<div>
+<div style="font-size: 13px; color: #5F5F5F; margin-bottom: 6px">Sub-tasks</div>
+
+<div style="border-top: 1px solid #DADADA">
+
+<a href="Site-Actuel-Explore.dc.html" style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #DADADA; font-size: 15px; text-decoration: none"><span>Classical NLI</span><span style="color: #4A4A4A">94</span></a>
+<a href="Site-Actuel-Explore.dc.html" style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #DADADA; font-size: 15px; text-decoration: none"><span>Pragmatic Inference</span><span style="color: #4A4A4A">16</span></a>
+<a href="Site-Actuel-Explore.dc.html" style="display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #DADADA; font-size: 15px; text-decoration: none"><span>Domain-Specific NLI</span><span style="color: #4A4A4A">5</span></a>
+
+</div>
+
+
+</div>
+<a href="Site-Actuel-Explore.dc.html" style="margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: #111111; color: #FFFFFF; font-weight: 700; text-decoration: none">Explore NLI benchmarks →</a>
+</aside>
+</div>
+<div style="margin-top: 16px; padding: 14px 0; border-top: 1px solid #E5E5E5; display: flex; justify-content: space-between; align-items: center; gap: 24px; font-size: 14px; color: #4A4A4A">
+<span style="display: flex; align-items: center; gap: 12px"><span>Most datasets findable</span><span aria-hidden="true" style="width: 180px; height: 10px; background: linear-gradient(90deg, #E6EEFF, #6980CB, #212B9C)"></span><span>Few findable</span></span>
+<a href="Site-Actuel-Explore.dc.html" style="font-weight: 600">74 benchmarks not yet assigned to a family →</a>
+</div>
+</div>
+</section>
+</main>
+<footer style="border-top: 1px solid #E5E5E5; background: #F7F7F7">
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px 40px 40px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: start; font-size: 14px; color: #4A4A4A">
+<div>
+<div style="font-size: 13px; color: #5F5F5F">Developed at</div>
+<div style="margin-top: 10px; display: flex; align-items: center; gap: 32px">
+<a href="https://rali.iro.umontreal.ca" style="color: #111111; font-weight: 600; text-decoration: none; padding: 6px 0">[logo RALI]</a>
+<a href="https://www.umontreal.ca" style="color: #111111; font-weight: 600; text-decoration: none; padding: 6px 0">[logo Université de Montréal]</a>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto auto; column-gap: 20px; row-gap: 6px">
+<dt style="color: #5F5F5F">Data</dt><dd style="margin: 0">ACL Anthology, 2013–2025</dd>
+<dt style="color: #5F5F5F">Version</dt><dd style="margin: 0">[vX.Y] · updated [DATE]</dd>
+<dt style="color: #5F5F5F">Code</dt><dd style="margin: 0"><a href="https://github.com/smanchajm/nlp-benchmark-taxonomy">GitHub</a> · <a href="https://github.com/smanchajm/nlp-benchmark-taxonomy/issues">Report an error</a></dd>
+</dl>
+</div>
+</footer>
+</div>
+</body></html>

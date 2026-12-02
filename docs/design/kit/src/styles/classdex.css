@@ -1,0 +1,82 @@
+/* ClassDex — identity tokens and base styles (final, desktop).
+   Font: npm i @fontsource-variable/archivo
+         then in the base layout: import "@fontsource-variable/archivo/wdth.css";  (wght 100–900, wdth 62–125) */
+
+:root {
+  /* Colour */
+  --cd-ink: #111111;          /* text, logo, primary button, top rules of content zones */
+  --cd-paper: #FFFFFF;        /* page background (white everywhere, no cards) */
+  --cd-text-2: #333333;       /* secondary cell text */
+  --cd-text-3: #4A4A4A;       /* intro paragraphs, captions */
+  --cd-muted: #5F5F5F;        /* metadata labels — 6.4:1 on white */
+  --cd-rule: #E5E5E5;         /* header bottom rule, sidebar/table separator */
+  --cd-rule-row: #EDEDED;     /* rows of the table */
+  --cd-surface: #F5F5F5;      /* table header row, selected-family panel */
+  --cd-surface-2: #F7F7F7;    /* expanded table row, footer */
+  --cd-accent: #2B37F0;       /* links, sub-tasks (lower level), interactive text — 7.2:1 on white */
+  --cd-badge-bg: #ECEEFE;     /* “Dataset ↗” badge */
+  --cd-badge-fg: #1A22B8;
+
+  /* Type */
+  --cd-font: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --cd-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --cd-container: 1320px;
+  --cd-gutter: 40px;
+}
+
+html {
+  font-family: var(--cd-font);
+  color: var(--cd-ink);
+  background: var(--cd-paper);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0; font-size: 16px; line-height: 1.5; }
+
+/* Type scale — ExtraBold/wide is reserved to the logo. */
+h1 { font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -0.015em; }     /* page title (Explore) */
+.cd-tagline { font-weight: 500; font-size: 30px; line-height: 1.25; letter-spacing: -0.01em; } /* home h1 */
+h2 { font-weight: 700; font-size: 22px; line-height: 1.2; }                               /* section title */
+.cd-label { font-size: 14px; font-weight: 600; }                                          /* filter group labels */
+.cd-meta { font-size: 14px; color: var(--cd-muted); }
+
+a { color: var(--cd-accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--cd-ink); }
+nav a { color: var(--cd-ink); text-decoration: none; font-weight: 500; }
+
+:focus-visible { outline: 2px solid var(--cd-accent); outline-offset: 2px; }
+::selection { background: var(--cd-accent); color: #FFFFFF; }
+
+.cd-container { max-width: var(--cd-container); margin: 0 auto; padding: 0 var(--cd-gutter); box-sizing: border-box; }
+
+/* Content zones: an ink rule on top instead of a card */
+.cd-zone { border-top: 1px solid var(--cd-ink); }
+
+/* Form controls: one rule for all fields */
+input[type="search"], select { border: 1px solid var(--cd-ink); border-radius: 0; background: #FFFFFF; font: inherit; color: var(--cd-ink); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--cd-ink); }
+
+/* Buttons */
+.cd-button { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 44px; padding: 0 1.25em; background: var(--cd-ink); color: #FFFFFF; font-weight: 700; border: 0; border-radius: 0; text-decoration: none; cursor: pointer; }
+.cd-button--outline { background: #FFFFFF; color: var(--cd-ink); border: 1px solid var(--cd-ink); }
+.cd-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 10px; border: 1px solid var(--cd-ink); background: #FFFFFF; font-size: 14px; cursor: pointer; }
+.cd-link-button { padding: 4px 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--cd-accent); cursor: pointer; }
+
+/* Table */
+.cd-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.cd-table thead tr { background: var(--cd-surface); }
+.cd-table th { padding: 12px 16px; font-size: 14px; font-weight: 600; color: var(--cd-muted); text-align: left; border-bottom: 1px solid #E2E2E2; }
+.cd-table th[aria-sort] { color: var(--cd-ink); font-weight: 700; }
+.cd-table td { padding: 16px; vertical-align: top; border-bottom: 1px solid var(--cd-rule-row); color: var(--cd-text-2); }
+.cd-table .cd-num { text-align: right; }
+.cd-table .cd-title { font-weight: 500; color: var(--cd-ink); }
+.cd-table tr[data-open="true"], .cd-table tr.cd-details { background: var(--cd-surface-2); }
+
+/* Dataset status: text + sign, never colour alone */
+.cd-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; background: var(--cd-badge-bg); color: var(--cd-badge-fg); font-size: 14px; font-weight: 600; text-decoration: none; }
+.cd-status-missing { font-size: 14px; color: var(--cd-muted); }
+.cd-status-missing::before { content: "– "; }
+
+/* Hierarchy: a lower level (sub-task under a family) = accent colour */
+.cd-subtask { color: var(--cd-accent); }

@@ -1,0 +1,203 @@
+<html><head><meta charset=utf-8><style>@font-face{font-family:'Archivo';src:url(arch.woff2);font-weight:100 900;font-stretch:62% 125%}body{margin:0}a{color:#2B37F0}</style></head><body>
+<div style="background: #FFFFFF; color: #111111; font-family: 'Archivo', sans-serif; font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums">
+<header style="border-bottom: 1px solid #E5E5E5">
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 32px">
+<a aria-label="ClassDex home" href="Site-Actuel-Identite.dc.html" style="display: block; padding: 8px 0"><img alt="ClassDex" src="logo.svg" style="width: 144px; height: 40px; display: block"/></a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 32px; font-size: 16px; font-weight: 500">
+<a aria-current="page" href="Site-Actuel-Explore.dc.html" style="color: #111111; text-decoration: none; padding: 12px 0; border-bottom: 2px solid #111111">Explore</a>
+<a href="#about" style="color: #111111; text-decoration: none; padding: 12px 0">About</a>
+<a href="https://github.com/smanchajm/nlp-benchmark-taxonomy" style="color: #111111; text-decoration: none; padding: 12px 0">GitHub</a>
+</nav>
+</div>
+</header>
+<main id="explore" style="max-width: 1320px; margin: 0 auto; padding: 36px 40px 64px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<h1 style="margin: 0; font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -0.015em">All benchmarks</h1>
+<label style="flex: 0 1 520px; display: flex; align-items: center; gap: 12px; height: 52px; box-sizing: border-box; padding: 0 16px; background: #FFFFFF; border: 1px solid #111111">
+<svg aria-hidden="true" fill="none" height="18" stroke="#111111" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24" width="18"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search</span>
+<input placeholder="Search title, task, domain…" style="flex: 1; min-width: 0; height: 100%; border: none; outline: none; background: transparent; font: inherit; font-size: 16px; color: #111111" type="search"/>
+<span style="font-size: 13px; color: #6B6B6B; border: 1px solid #CFCFCF; padding: 0 6px; line-height: 20px">/</span>
+</label>
+</div>
+<div style="margin-top: 28px; display: grid; grid-template-columns: 249px minmax(0, 1fr); gap: 32px; align-items: start">
+<aside aria-label="Filters" style="display: flex; flex-direction: column; gap: 20px; font-size: 15px; padding-right: 24px; border-right: 1px solid #E5E5E5; align-self: stretch">
+<fieldset style="margin: 0; padding: 0; border: none">
+<legend style="padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600">Dataset</legend>
+
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/>Findable</label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/>Not found</label>
+
+</fieldset>
+<fieldset style="margin: 0; padding: 16px 0 0; border: none; border-top: 1px solid #DADADA">
+<legend style="float: left; width: 100%; padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between"><span>Family</span><span style="font-weight: 400; color: #6B6B6B">25</span></legend>
+<div style="clear: both; display: flex; flex-direction: column">
+
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">NLI</span><span style="color: #6B6B6B; font-size: 14px">115</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Stance</span><span style="color: #6B6B6B; font-size: 14px">102</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Abusive Language</span><span style="color: #6B6B6B; font-size: 14px">99</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Fact &amp; Claim</span><span style="color: #6B6B6B; font-size: 14px">83</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Topic / Subject</span><span style="color: #6B6B6B; font-size: 14px">64</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Sentiment &amp; Opinion</span><span style="color: #6B6B6B; font-size: 14px">60</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Rule Compliance</span><span style="color: #6B6B6B; font-size: 14px">60</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Non-literal</span><span style="color: #6B6B6B; font-size: 14px">58</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Author Profiling</span><span style="color: #6B6B6B; font-size: 14px">54</span></label>
+<label style="display: flex; align-items: center; gap: 10px; min-height: 32px; color: #111111; cursor: pointer"><input style="width: 15px; height: 15px; margin: 0; accent-color: #111111" type="checkbox"/><span style="flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400">Mental Health / Wellbeing</span><span style="color: #6B6B6B; font-size: 14px">52</span></label>
+
+<button aria-expanded="false" style="align-self: flex-start; margin-top: 4px; padding: 6px 0; border: none; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #2B37F0; cursor: pointer" type="button">+ 15 more families and Unassigned</button>
+</div>
+</fieldset>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #DADADA">
+<button aria-expanded="false" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0; border: none; border-bottom: 1px solid #DADADA; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #111111; cursor: pointer; text-align: left" type="button">Language <span aria-hidden="true">+</span></button>
+<button aria-expanded="false" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0; border: none; border-bottom: 1px solid #DADADA; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #111111; cursor: pointer; text-align: left" type="button">Application domain <span aria-hidden="true">+</span></button>
+<button aria-expanded="false" style="display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0; border: none; border-bottom: 1px solid #DADADA; background: none; font: inherit; font-size: 14px; font-weight: 600; color: #111111; cursor: pointer; text-align: left" type="button">Year <span aria-hidden="true">+</span></button>
+</div>
+</aside>
+<div style="min-width: 0; border-top: 1px solid #111111">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 12px 16px; border-bottom: 1px solid #E5E5E5">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+<p style="margin: 0; font-size: 15px; color: #4A4A4A"><strong style="color: #111111">1,312</strong> benchmarks</p>
+
+
+</div>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: #4A4A4A; white-space: nowrap">Sort by
+            <select style="height: 38px; border: 1px solid #111111; background: #FFFFFF; padding: 0 10px; font: inherit; font-size: 14px; color: #111111"><option>Year, newest first</option><option>Year, oldest first</option><option>Title, A–Z</option><option>Family</option></select>
+</label>
+</div>
+<table style="width: 100%; border-collapse: collapse; table-layout: fixed">
+<thead>
+<tr style="background: #F5F5F5; text-align: left; font-size: 14px; color: #5F5F5F">
+<th scope="col" style="padding: 12px 16px; font-weight: 600; border-bottom: 1px solid #E2E2E2">Benchmark</th>
+<th scope="col" style="padding: 12px 16px; font-weight: 600; border-bottom: 1px solid #E2E2E2; width: 130px">Family</th>
+<th scope="col" style="padding: 12px 16px; font-weight: 700; border-bottom: 1px solid #E2E2E2; color: #111111; text-align: right; width: 48px">Year ↓</th>
+<th scope="col" style="padding: 12px 16px; font-weight: 600; border-bottom: 1px solid #E2E2E2; width: 76px">Venue</th>
+<th scope="col" style="padding: 12px 16px; font-weight: 600; border-bottom: 1px solid #E2E2E2; width: 104px">Dataset</th>
+</tr>
+</thead>
+<tbody>
+
+<tr style="border-bottom: 1px solid #EDEDED; vertical-align: top; background: #FFFFFF">
+<td style="padding: 16px">
+<button aria-expanded="false" style="display: flex; gap: 10px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; color: #111111; text-align: left; cursor: pointer" type="button"><span aria-hidden="true" style="flex: none; width: 12px; color: #6B6B6B">›</span><span>“Feels Feminine to Me”: Understanding Perceived Gendered Style through Human Annotations</span></button>
+</td>
+<td style="padding: 16px; color: #333333">Social Norm</td>
+<td style="padding: 16px; text-align: right; color: #333333">2025</td>
+<td style="padding: 16px; color: #333333">EMNLP</td>
+<td style="padding: 16px; white-space: nowrap">
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 14px; color: #5F5F5F"><span aria-hidden="true">–</span>Not found</span>
+</td>
+</tr>
+<tr style="border-bottom: 1px solid #EDEDED; vertical-align: top; background: #FFFFFF">
+<td style="padding: 16px">
+<button aria-expanded="false" style="display: flex; gap: 10px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; color: #111111; text-align: left; cursor: pointer" type="button"><span aria-hidden="true" style="flex: none; width: 12px; color: #6B6B6B">›</span><span>“My life is miserable, have to sign 500 autographs everyday”: Exposing Humblebragging, the Brags in Disguise</span></button>
+</td>
+<td style="padding: 16px; color: #333333">Non-literal</td>
+<td style="padding: 16px; text-align: right; color: #333333">2025</td>
+<td style="padding: 16px; color: #333333">Findings</td>
+<td style="padding: 16px; white-space: nowrap">
+<a href="#dataset" style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; background: #ECEEFE; color: #1A22B8; font-size: 14px; font-weight: 600; text-decoration: none">Dataset <span aria-hidden="true">↗</span></a>
+</td>
+</tr>
+<tr style="border-bottom: 1px solid #EDEDED; vertical-align: top; background: #FFFFFF">
+<td style="padding: 16px">
+<button aria-expanded="false" style="display: flex; gap: 10px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; color: #111111; text-align: left; cursor: pointer" type="button"><span aria-hidden="true" style="flex: none; width: 12px; color: #6B6B6B">›</span><span>A Culturally-Rich Romanian NLP Dataset from “Who Wants to Be a Millionaire?” Videos</span></button>
+</td>
+<td style="padding: 16px; color: #333333">Fact &amp; Claim</td>
+<td style="padding: 16px; text-align: right; color: #333333">2025</td>
+<td style="padding: 16px; color: #333333">RANLP</td>
+<td style="padding: 16px; white-space: nowrap">
+<a href="#dataset" style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; background: #ECEEFE; color: #1A22B8; font-size: 14px; font-weight: 600; text-decoration: none">Dataset <span aria-hidden="true">↗</span></a>
+</td>
+</tr>
+<tr style="border-bottom: 1px solid #EDEDED; vertical-align: top; background: #FFFFFF">
+<td style="padding: 16px">
+<button aria-expanded="false" style="display: flex; gap: 10px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; color: #111111; text-align: left; cursor: pointer" type="button"><span aria-hidden="true" style="flex: none; width: 12px; color: #6B6B6B">›</span><span>A Generalizable Rhetorical Strategy Annotation Model Using LLM-based Debate Simulation and Labelling</span></button>
+</td>
+<td style="padding: 16px; color: #333333">Unassigned</td>
+<td style="padding: 16px; text-align: right; color: #333333">2025</td>
+<td style="padding: 16px; color: #333333">Findings</td>
+<td style="padding: 16px; white-space: nowrap">
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 14px; color: #5F5F5F"><span aria-hidden="true">–</span>Not found</span>
+</td>
+</tr>
+<tr style="border-bottom: 1px solid #F7F7F7; vertical-align: top; background: #F7F7F7">
+<td style="padding: 16px">
+<button aria-expanded="true" style="display: flex; gap: 10px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; color: #111111; text-align: left; cursor: pointer" type="button"><span aria-hidden="true" style="flex: none; width: 12px; color: #6B6B6B">⌄</span><span>A MISMATCHED Benchmark for Scientific Natural Language Inference</span></button>
+</td>
+<td style="padding: 16px; color: #333333">NLI</td>
+<td style="padding: 16px; text-align: right; color: #333333">2025</td>
+<td style="padding: 16px; color: #333333">Findings</td>
+<td style="padding: 16px; white-space: nowrap">
+<a href="#dataset" style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; background: #ECEEFE; color: #1A22B8; font-size: 14px; font-weight: 600; text-decoration: none">Dataset <span aria-hidden="true">↗</span></a>
+</td>
+</tr>
+<tr style="background: #F7F7F7; border-bottom: 1px solid #E2E2E2">
+<td colspan="5" style="padding: 0 16px 20px 38px">
+<div style="display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 40px; font-size: 14px; line-height: 1.5">
+<div>
+<div style="font-size: 15px"><span style="font-weight: 600">NLI</span> <span style="color: #6B6B6B">›</span> <span style="color: #2B37F0">[sub-task]</span></div>
+<div style="margin-top: 8px; color: #5F5F5F">Judgment</div>
+<p style="margin: 2px 0 0; color: #333333; max-width: 46em">[What the benchmark asks a model to decide, as recorded in the inventory.]</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<dl style="margin: 0; display: grid; grid-template-columns: 130px minmax(0, 1fr); row-gap: 4px">
+<dt style="color: #5F5F5F">Language</dt><dd style="margin: 0">[language]</dd>
+<dt style="color: #5F5F5F">Application domain</dt><dd style="margin: 0">[domain]</dd>
+<dt style="color: #5F5F5F">Venue</dt><dd style="margin: 0">[full venue name] 2025</dd>
+</dl>
+<div style="display: flex; gap: 20px; font-weight: 600"><a href="#paper">Paper ↗</a><a href="#dataset">Dataset ↗</a><a href="#cite">Copy citation</a></div>
+</div>
+</div>
+</td>
+</tr>
+<tr style="border-bottom: 1px solid #EDEDED; vertical-align: top; background: #FFFFFF">
+<td style="padding: 16px">
+<button aria-expanded="false" style="display: flex; gap: 10px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; color: #111111; text-align: left; cursor: pointer" type="button"><span aria-hidden="true" style="flex: none; width: 12px; color: #6B6B6B">›</span><span>A Reality Check on Context Utilisation for Retrieval-Augmented Generation</span></button>
+</td>
+<td style="padding: 16px; color: #333333">NLI</td>
+<td style="padding: 16px; text-align: right; color: #333333">2025</td>
+<td style="padding: 16px; color: #333333">ACL</td>
+<td style="padding: 16px; white-space: nowrap">
+<span style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; font-size: 14px; color: #5F5F5F"><span aria-hidden="true">–</span>Not found</span>
+</td>
+</tr>
+<tr style="border-bottom: 1px solid #EDEDED; vertical-align: top; background: #FFFFFF">
+<td style="padding: 16px">
+<button aria-expanded="false" style="display: flex; gap: 10px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; font-weight: 500; font-size: 16px; line-height: 1.45; color: #111111; text-align: left; cursor: pointer" type="button"><span aria-hidden="true" style="flex: none; width: 12px; color: #6B6B6B">›</span><span>AcrosticSleuth: Probabilistic Identification and Ranking of Acrostics in Multilingual Corpora</span></button>
+</td>
+<td style="padding: 16px; color: #333333">Unassigned</td>
+<td style="padding: 16px; text-align: right; color: #333333">2025</td>
+<td style="padding: 16px; color: #333333">Findings</td>
+<td style="padding: 16px; white-space: nowrap">
+<a href="#dataset" style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; background: #ECEEFE; color: #1A22B8; font-size: 14px; font-weight: 600; text-decoration: none">Dataset <span aria-hidden="true">↗</span></a>
+</td>
+</tr>
+
+</tbody>
+</table>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 16px 32px">
+<p style="margin: 0; font-size: 14px; color: #4A4A4A">Showing 25 of 1,312</p>
+<button style="min-height: 48px; padding: 0 24px; border: 1px solid #111111; background: #FFFFFF; font: inherit; font-weight: 700; color: #111111; cursor: pointer" type="button">Load 50 more</button>
+</div>
+</div>
+</div>
+</main>
+<footer style="border-top: 1px solid #E5E5E5; background: #F7F7F7">
+<div style="max-width: 1320px; margin: 0 auto; padding: 32px 40px 40px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; align-items: start; font-size: 14px; color: #4A4A4A">
+<div>
+<div style="font-size: 13px; color: #5F5F5F">Developed at</div>
+<div style="margin-top: 10px; display: flex; align-items: center; gap: 32px">
+<a href="https://rali.iro.umontreal.ca" style="color: #111111; font-weight: 600; text-decoration: none; padding: 6px 0">[logo RALI]</a>
+<a href="https://www.umontreal.ca" style="color: #111111; font-weight: 600; text-decoration: none; padding: 6px 0">[logo Université de Montréal]</a>
+</div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto auto; column-gap: 20px; row-gap: 6px">
+<dt style="color: #5F5F5F">Data</dt><dd style="margin: 0">ACL Anthology, 2013–2025</dd>
+<dt style="color: #5F5F5F">Version</dt><dd style="margin: 0">[vX.Y] · updated [DATE]</dd>
+<dt style="color: #5F5F5F">Code</dt><dd style="margin: 0"><a href="https://github.com/smanchajm/nlp-benchmark-taxonomy">GitHub</a> · <a href="https://github.com/smanchajm/nlp-benchmark-taxonomy/issues">Report an error</a></dd>
+</dl>
+</div>
+</footer>
+</div>
+</body></html>
