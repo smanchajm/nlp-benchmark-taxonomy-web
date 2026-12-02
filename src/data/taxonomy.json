@@ -1,27 +1,27 @@
 {
   "id": "root",
   "label": "taxonomy_root",
-  "description": "Racine de la taxonomie.",
-  "count": 1312,
+  "description": "Root of the taxonomy.",
+  "count": 1185,
   "children": [
     {
       "id": "node_0001",
       "label": "Sentiment & Opinion",
-      "description": "Classifie l’orientation d’un texte (positive, négative, neutre), y compris l’opinion envers une cible.",
-      "count": 60,
+      "description": "Classifies the orientation of a text (positive, negative, neutral), including opinion toward a target.",
+      "count": 58,
       "children": [
         {
           "id": "node_0026",
           "label": "Aspect-Based Sentiment",
-          "description": "Identifie la polarité exprimée envers des aspects spécifiques d’une entité (produit, service, expérience), plutôt qu’envers l’entité globale.",
-          "count": 23,
+          "description": "Identifies the polarity expressed toward specific aspects of an entity (product, service, experience), rather than toward the entity as a whole.",
+          "count": 25,
           "children": []
         },
         {
           "id": "node_0039",
           "label": "Generic Sentiment",
-          "description": "Classifie la polarité globale d'un texte sans cible explicite. \nSi une cible explicite est présente alors c'est du Stance.",
-          "count": 37,
+          "description": "Classifies the overall polarity of a text with no explicit target. If an explicit target is present, it is Stance.",
+          "count": 33,
           "children": []
         }
       ]
@@ -29,14 +29,14 @@
     {
       "id": "node_0002",
       "label": "Emotion",
-      "description": "Catégorise l'état affectif exprimé dans un texte selon un inventaire discret d'émotions, indépendamment de la polarité (vs Sentiment) et sans dimension clinique ou de sévérité (vs Generic Psychological State).",
-      "count": 40,
+      "description": "Categorizes the affective state expressed in a text against a discrete inventory of emotions, independently of polarity (vs Sentiment) and without a clinical or severity dimension (vs Generic Psychological State).",
+      "count": 37,
       "children": [
         {
           "id": "node_0027",
           "label": "Emotion Recognition",
-          "description": "Catégorise l'état affectif exprimé dans un texte selon un inventaire discret d'émotions, indépendamment de la polarité (vs Sentiment) et sans dimension clinique ou de sévérité (vs Generic Psychological State).",
-          "count": 40,
+          "description": "Categorizes the affective state expressed in a text against a discrete inventory of emotions, independently of polarity (vs Sentiment) and without a clinical or severity dimension (vs Generic Psychological State).",
+          "count": 37,
           "children": []
         }
       ]
@@ -44,20 +44,20 @@
     {
       "id": "node_0003",
       "label": "Topic / Subject",
-      "description": "Attribue un texte à un sujet thématique ou domaine de contenu parmi un inventaire prédéfini. Le jugement porte sur le sujet du texte, non sur un événement mentionné (vs Event Type) ni sur une orientation évaluative (vs Sentiment/Stance).",
-      "count": 64,
+      "description": "Assigns a text to a thematic subject or content domain from a predefined inventory. The judgment bears on what the text is about, not on an event it mentions (vs Event Type) nor on an evaluative orientation (vs Sentiment/Stance).",
+      "count": 63,
       "children": [
         {
           "id": "node_0052",
           "label": "Generic Topic",
-          "description": "Assigne un texte à une catégorie thématique parmi un inventaire prédéfini de sujets ou domaines.",
-          "count": 55,
+          "description": "Assigns a text to a thematic category from a predefined inventory of subjects or domains.",
+          "count": 54,
           "children": []
         },
         {
           "id": "node_0053",
           "label": "Event Type",
-          "description": "Classifie des mentions d'événements",
+          "description": "Classifies mentions of events.",
           "count": 9,
           "children": []
         }
@@ -66,42 +66,42 @@
     {
       "id": "node_0004",
       "label": "Intent",
-      "description": "Détermine l’objectif de l’utilisateur (demande, réservation, information, etc.)",
-      "count": 36,
+      "description": "Determines the user's goal (request, booking, information, etc.).",
+      "count": 32,
       "children": []
     },
     {
       "id": "node_0005",
       "label": "Dialogue Act",
-      "description": "Catégorise la fonction d’un dialogue (question, réponse, accord, etc.)",
-      "count": 46,
+      "description": "Categorizes the function of an utterance in a dialogue (question, answer, agreement, etc.).",
+      "count": 49,
       "children": []
     },
     {
       "id": "node_0006",
       "label": "NLI",
-      "description": "Évalue la relation logique explicite entre deux textes donnés (entailment, contradiction, neutral). Requiert une paire premisse/hypothèse, ce qui le distingue de Commonsense Plausibility (plausibilité d'un seul énoncé selon le sens commun) et de Logical Reasoning (validité formelle d'une chaîne inférentielle).",
-      "count": 115,
+      "description": "Assesses the explicit logical relation between two given texts (entailment, contradiction, neutral). It requires a premise/hypothesis pair, which sets it apart from Commonsense Plausibility (plausibility of a single statement under common sense) and from Logical Reasoning (formal validity of an inferential chain).",
+      "count": 116,
       "children": [
         {
           "id": "node_0015",
           "label": "Domain-Specific NLI",
-          "description": "Benchmarks de NLI conçut spécifiquement pour un domaine d'aplication spécifique",
-          "count": 5,
+          "description": "NLI benchmarks designed specifically for a given application domain.",
+          "count": 7,
           "children": []
         },
         {
           "id": "node_0033",
           "label": "Classical NLI",
-          "description": "Relation logique explicite entre deux textes ou propositions.",
-          "count": 94,
+          "description": "Explicit logical relation between two texts or propositions.",
+          "count": 91,
           "children": []
         },
         {
           "id": "node_0035",
           "label": "Pragmatic Inference",
-          "description": "Évalue une implication implicite dérivée du contexte pragmatique (sous-entendu, présupposition), non une relation logique explicite entre deux propositions (vs Classical NLI).",
-          "count": 16,
+          "description": "Assesses an implicit implication derived from the pragmatic context (implicature, presupposition), not an explicit logical relation between two propositions (vs Classical NLI).",
+          "count": 18,
           "children": []
         }
       ]
@@ -109,27 +109,27 @@
     {
       "id": "node_0007",
       "label": "Paraphrase",
-      "description": "Détermine si deux expressions partagent un sens équivalent malgré des formulations différentes.",
-      "count": 17,
+      "description": "Determines whether two expressions share an equivalent meaning despite different wording.",
+      "count": 18,
       "children": []
     },
     {
       "id": "node_0009",
       "label": "Fact & Claim",
-      "description": "Vérifie si une affirmation est supportée, réfutée ou indéterminée en la confrontant à une preuve externe (texte source, évidence, connaissance de référence). La présence d'une preuve à confronter distingue ce nœud de Deception (signaux internes seuls) et de Machine-Generated Text (origine, pas véracité).",
-      "count": 83,
+      "description": "Checks whether a claim is supported, refuted or undetermined by confronting it with external evidence (source text, evidence, reference knowledge). The presence of evidence to check against sets this node apart from Deception (internal signals only) and from Machine-Generated Text (origin, not truthfulness).",
+      "count": 69,
       "children": [
         {
           "id": "node_0029",
           "label": "Evidence-based Verification",
-          "description": "Évalue si une preuve textuelle soutient, contredit ou ne permet pas de vérifier une affirmation.",
-          "count": 81,
+          "description": "Assesses whether textual evidence supports, contradicts or cannot verify a claim.",
+          "count": 67,
           "children": []
         },
         {
           "id": "node_0040",
           "label": "Health Misinformation",
-          "description": "Évalue la validité d'affirmations sur santé, symptômes ou relations causales physiologiques",
+          "description": "Assesses the validity of claims about health, symptoms or physiological causal relations.",
           "count": 2,
           "children": []
         }
@@ -138,28 +138,28 @@
     {
       "id": "node_0010",
       "label": "Stance",
-      "description": "Détecte la position d’un texte pour/contre/neutre vis-à-vis d’une cible",
-      "count": 102,
+      "description": "Detects the position of a text (for, against, neutral) toward a target.",
+      "count": 101,
       "children": [
         {
           "id": "node_0032",
           "label": "Domain-Specific Stance",
-          "description": "Analyse la position exprimée dans un domaine nécessitant des connaissances contextuelles spécifiques.",
-          "count": 7,
+          "description": "Analyzes the position expressed in a domain that requires specific contextual knowledge.",
+          "count": 6,
           "children": []
         },
         {
           "id": "node_0036",
           "label": "Generic Stance",
-          "description": "Identifie la position favorable, défavorable ou neutre envers une cible donnée.",
-          "count": 75,
+          "description": "Identifies a favorable, unfavorable or neutral position toward a given target.",
+          "count": 74,
           "children": []
         },
         {
           "id": "node_0037",
           "label": "Ideological Stance",
-          "description": "Analyse des positions liées à des croyances politiques, sociales ou idéologiques.",
-          "count": 20,
+          "description": "Analyzes positions tied to political, social or ideological beliefs.",
+          "count": 21,
           "children": []
         }
       ]
@@ -167,21 +167,21 @@
     {
       "id": "node_0011",
       "label": "Abusive Language",
-      "description": "Identifie le caractère nuisible d'un texte (hostilité, agression, attaque, offense), explicite ou implicite, ciblé ou non. Le jugement porte sur une hostilité ou une intention de nuire, ce qui le distingue de Stereotype & Social Bias (association généralisée attribuée à un groupe, pas nécessairement hostile) et de Social Norm (inadéquation sociale sans préjudice ciblé).",
-      "count": 99,
+      "description": "Identifies the harmful character of a text (hostility, aggression, attack, offense), explicit or implicit, targeted or not. The judgment bears on hostility or an intent to harm, which sets it apart from Stereotype & Social Bias (a generalized association attributed to a group, not necessarily hostile) and from Social Norm (social inappropriateness without targeted harm).",
+      "count": 96,
       "children": [
         {
           "id": "node_0047",
           "label": "Contextual Conversational Harm",
-          "description": "Évalue le caractère nocif d'un énoncé conversationnel selon le contexte du dialogue",
-          "count": 19,
+          "description": "Assesses the harmfulness of a conversational utterance in light of the dialogue context.",
+          "count": 22,
           "children": []
         },
         {
           "id": "merge_0001",
           "label": "Harm Intent",
-          "description": "Détermine si un texte contient du langage nuisible, hostile ou irrespectueux envers une cible (individu ou groupe) — insulte, agression, offense, dénigrement — qu'il soit explicite ou implicite, universel ou ancré dans des normes sociales/culturelles spécifiques. Couvre hate speech, offensive language, toxicity et violations de normes de respect. Se distingue de Stereotype & Social Bias (association généralisée non nécessairement hostile) et de Contextual Conversational Harm (nocivité décidable seulement via le contexte du dialogue).",
-          "count": 80,
+          "description": "Determines whether a text contains harmful, hostile or disrespectful language toward a target (individual or group) — insult, aggression, offense, denigration — whether explicit or implicit, universal or grounded in specific social/cultural norms. Covers hate speech, offensive language, toxicity and violations of norms of respect. Distinct from Stereotype & Social Bias (a generalized association, not necessarily hostile) and from Contextual Conversational Harm (harmfulness that can only be decided from the dialogue context).",
+          "count": 74,
           "children": []
         }
       ]
@@ -189,35 +189,35 @@
     {
       "id": "node_0012",
       "label": "Mental Health / Wellbeing",
-      "description": "Identifie des états psychologiques/cliniques (type, présence, sévérité) et des indices conversationnels liés à l’accompagnement thérapeutique en contexte de santé mentale.",
-      "count": 52,
+      "description": "Identifies psychological/clinical states (type, presence, severity) and conversational cues related to therapeutic support in a mental health context.",
+      "count": 49,
       "children": [
         {
           "id": "node_0041",
           "label": "Counseling",
-          "description": "Identifie des comportements, techniques et actes thérapeutiques dans les échanges conseiller–patient (empathie, reformulation, guidance, alliance).",
+          "description": "Identifies behaviors, techniques and therapeutic acts in counselor–patient exchanges (empathy, reflection, guidance, alliance).",
           "count": 10,
           "children": []
         },
         {
           "id": "node_0042",
           "label": "Suicide",
-          "description": "Évalue la présence et la sévérité d'intentions suicidaires ou d'auto-agression dans un texte",
+          "description": "Assesses the presence and severity of suicidal intent or self-harm in a text.",
           "count": 5,
           "children": []
         },
         {
           "id": "node_0043",
           "label": "Substance Use",
-          "description": "Identifie états ou comportements liés à la consommation de substances à partir d'indices linguistiques",
-          "count": 5,
+          "description": "Identifies states or behaviors related to substance use from linguistic cues.",
+          "count": 4,
           "children": []
         },
         {
           "id": "node_0028",
           "label": "Generic Psychological State",
-          "description": "Identifie la présence, le type ou l'intensité d'un état psychologique ou clinique (dépression, anxiété, détresse), avec une dimension de condition ou de sévérité qui le distingue d'une émotion transitoire (vs Emotion).",
-          "count": 32,
+          "description": "Identifies the presence, type or intensity of a psychological or clinical state (depression, anxiety, distress), with a condition or severity dimension that sets it apart from a transient emotion (vs Emotion).",
+          "count": 30,
           "children": []
         }
       ]
@@ -225,42 +225,42 @@
     {
       "id": "node_0013",
       "label": "Machine-Generated Text",
-      "description": "Détermine si un texte a été produit par un humain ou par un système automatique, à partir de patrons linguistiques et stylistiques intrinsèques. Le jugement porte sur l'origine du texte, pas sur la véracité de son contenu (vs Fact & Claim) ni sur une intention trompeuse (vs Deception).",
-      "count": 24,
+      "description": "Determines whether a text was produced by a human or by an automatic system, from intrinsic linguistic and stylistic patterns. The judgment bears on the origin of the text, not on the truthfulness of its content (vs Fact & Claim) nor on a deceptive intent (vs Deception).",
+      "count": 25,
       "children": []
     },
     {
       "id": "node_0016",
       "label": "Event Factuality",
-      "description": "Ce nœud regroupe les tâches visant à qualifier le statut épistémique d'une assertion (degré de certitude, modalité, factualité perçue) plutôt que son contenu sémantique ou l'alignement idéologique de l'auteur.",
-      "count": 23,
+      "description": "Groups tasks that qualify the epistemic status of an assertion (degree of certainty, modality, perceived factuality) rather than its semantic content or the author's ideological alignment.",
+      "count": 22,
       "children": []
     },
     {
       "id": "node_0017",
       "label": "Non-literal",
-      "description": "Distingue l'usage littéral vs figuratif d'une expression dans son contexte (métaphore, idiome, ironie, sarcasme, hyperbole, simile), à partir de cues sémantiques, contextuels et conventionnels.",
-      "count": 58,
+      "description": "Distinguishes literal from figurative use of an expression in context (metaphor, idiom, irony, sarcasm, hyperbole, simile), from semantic, contextual and conventional cues.",
+      "count": 54,
       "children": [
         {
           "id": "node_0014",
           "label": "Humor",
-          "description": "Détermine si un texte est conçu pour susciter l'amusement, à partir d'indices linguistiques et structurels d'intention comique.",
+          "description": "Determines whether a text is designed to amuse, from linguistic and structural cues of comic intent.",
           "count": 10,
           "children": []
         },
         {
           "id": "node_0023",
           "label": "Satire & Parody",
-          "description": "Détecte si un texte utilise des procédés satiriques ou parodiques (ironie, exagération, mimétisme critique) pour produire un effet comique-critique.",
+          "description": "Detects whether a text uses satirical or parodic devices (irony, exaggeration, critical mimicry) to produce a comic-critical effect.",
           "count": 5,
           "children": []
         },
         {
           "id": "node_0049",
           "label": "Figurative Language",
-          "description": "usage non-littéral incluant métaphore, idiome, hyperbole, ironie et sarcasme.",
-          "count": 43,
+          "description": "Non-literal usage, including metaphor, idiom, hyperbole, irony and sarcasm.",
+          "count": 39,
           "children": []
         }
       ]
@@ -268,28 +268,28 @@
     {
       "id": "node_0018",
       "label": "Text Quality",
-      "description": "Évalue la qualité linguistique ou rédactionnelle d'un texte selon des critères normatifs (grammaire, cohérence, vocabulaire, niveau de compétence).",
-      "count": 47,
+      "description": "Assesses the linguistic or editorial quality of a text against normative criteria (grammar, coherence, vocabulary, proficiency level).",
+      "count": 41,
       "children": [
         {
           "id": "node_0019",
           "label": "Linguistic Acceptability",
-          "description": "Détermine si une phrase est grammaticalement bien-formée selon les normes syntaxiques d'une langue",
-          "count": 20,
+          "description": "Determines whether a sentence is grammatically well-formed under the syntactic norms of a language.",
+          "count": 16,
           "children": []
         },
         {
           "id": "node_0020",
           "label": "Writing Quality & Proficiency",
-          "description": "Attribue une note à une production écrite selon des critères de qualité globale (vocabulaire, cohérence, argumentation, niveau CEFR)",
-          "count": 21,
+          "description": "Scores a piece of writing against overall quality criteria (vocabulary, coherence, argumentation, CEFR level).",
+          "count": 20,
           "children": []
         },
         {
           "id": "node_0045",
           "label": "Register & Formality",
-          "description": "Évalue le degré de conformité d'un texte à un registre ou niveau de formalité",
-          "count": 6,
+          "description": "Assesses how far a text conforms to a register or level of formality.",
+          "count": 5,
           "children": []
         }
       ]
@@ -297,41 +297,41 @@
     {
       "id": "node_0021",
       "label": "Word Sense Disambiguation (WSD)",
-      "description": "Identifie le sens lexical d'un mot ou la nature sémantique d'une expression dans son contexte, ancré sur un inventaire lexical-sémantique prédéfini",
-      "count": 32,
+      "description": "Identifies the lexical sense of a word, or the semantic nature of an expression, in its context, anchored in a predefined lexical-semantic inventory.",
+      "count": 19,
       "children": []
     },
     {
       "id": "node_0024",
       "label": "Author Profiling",
-      "description": "Infère des attributs de l’auteur à partir de son texte (origine linguistique, variété, langue maternelle, démographie, traits psychologiques/personnalité).",
-      "count": 54,
+      "description": "Infers attributes of the author from their text (linguistic origin, variety, native language, demographics, psychological/personality traits).",
+      "count": 44,
       "children": [
         {
           "id": "node_0044",
           "label": "Native Language Identification",
-          "description": "Identifie la langue maternelle d'un auteur",
-          "count": 4,
+          "description": "Identifies an author's native language.",
+          "count": 2,
           "children": []
         },
         {
           "id": "node_0050",
           "label": "Regional Variant",
-          "description": "Identifie la variété régionale, géographique ou communautaire d'une langue à partir de marqueurs",
-          "count": 30,
+          "description": "Identifies the regional, geographic or community variety of a language from its markers.",
+          "count": 24,
           "children": []
         },
         {
           "id": "node_0051",
           "label": "Demographic Inference",
-          "description": "Infère des attributs démographiques ou sociaux d'un auteur",
-          "count": 12,
+          "description": "Infers demographic or social attributes of an author.",
+          "count": 10,
           "children": []
         },
         {
           "id": "node_0055",
           "label": "Personality",
-          "description": "Infère des traits psychologiques stables ou dispositions de personnalité",
+          "description": "Infers stable psychological traits or personality dispositions.",
           "count": 8,
           "children": []
         }
@@ -340,64 +340,64 @@
     {
       "id": "node_0025",
       "label": "Rule Compliance",
-      "description": "Évalue si un texte satisfait des règles ou critères prédéfinis (légaux, réglementaires, éligibilité) pour produire un jugement de conformité.",
-      "count": 60,
+      "description": "Assesses whether a text satisfies predefined rules or criteria (legal, regulatory, eligibility) to produce a compliance judgment.",
+      "count": 58,
       "children": []
     },
     {
       "id": "node_0030",
       "label": "Deception",
-      "description": "Juge la véracité ou l'intention trompeuse d'un texte à partir de signaux stylistiques et structurels internes, sans confrontation à une preuve externe (vs Fact & Claim, qui requiert une évidence).",
-      "count": 40,
+      "description": "Judges the truthfulness or deceptive intent of a text from internal stylistic and structural signals, without confronting it with external evidence (vs Fact & Claim, which requires evidence).",
+      "count": 37,
       "children": []
     },
     {
       "id": "node_0031",
       "label": "Stereotype & Social Bias",
-      "description": "Identifie l'expression d'un stéréotype, biais ou association généralisée attribuée à un groupe social, explicite ou subtile. Le jugement porte sur la généralisation attribuée à un groupe, non sur une hostilité (vs Abusive Language, qui requiert une intention de nuire).",
-      "count": 39,
+      "description": "Identifies the expression of a stereotype, bias or generalized association attributed to a social group, explicit or subtle. The judgment bears on the generalization attributed to a group, not on hostility (vs Abusive Language, which requires an intent to harm).",
+      "count": 27,
       "children": []
     },
     {
       "id": "node_0038",
       "label": "Commonsense Plausibility",
-      "description": "Juge la plausibilité d'un événement, d'une continuation narrative ou d'une explication selon le sens commun et la connaissance du monde, sans paire logique explicite (vs NLI) ni chaîne formelle (vs Logical Reasoning).",
-      "count": 39,
+      "description": "Judges the plausibility of an event, a narrative continuation or an explanation under common sense and world knowledge, without an explicit logical pair (vs NLI) or a formal chain (vs Logical Reasoning).",
+      "count": 16,
       "children": []
     },
     {
       "id": "node_0054",
       "label": "Crisis & Urgency",
-      "description": "Détermine si un texte court signale une situation critique ou requiert une action immédiate dans un contexte d'urgence",
-      "count": 7,
+      "description": "Determines whether a short text signals a critical situation or calls for immediate action in an emergency context.",
+      "count": 6,
       "children": []
     },
     {
       "id": "node_0034",
       "label": "Logical Reasoning",
-      "description": "Évalue la validité formelle d'un raisonnement ou d'une chaîne inférentielle, indépendamment du contenu de sens commun (vs Commonsense Plausibility) et sans se réduire à une relation premisse/hypothèse (vs NLI).",
-      "count": 48,
+      "description": "Assesses the formal validity of a reasoning or an inferential chain, independently of common-sense content (vs Commonsense Plausibility) and without reducing to a premise/hypothesis relation (vs NLI).",
+      "count": 38,
       "children": []
     },
     {
       "id": "node_0008",
       "label": "Social Norm",
-      "description": "Évalue l’adéquation d’un énoncé aux conventions sociales (politesse, étiquette, convenance culturelle) sans intention de nuire ni contenu abusif ciblé.",
-      "count": 43,
+      "description": "Assesses whether a statement fits social conventions (politeness, etiquette, cultural appropriateness), without intent to harm or targeted abusive content.",
+      "count": 41,
       "children": []
     },
     {
       "id": "node_0022",
       "label": "Language Identification",
-      "description": "Identifie la langue d'un texte parmi un inventaire de langues, à partir de patrons orthographiques et lexicaux.",
-      "count": 10,
+      "description": "Identifies the language of a text from an inventory of languages, from orthographic and lexical patterns.",
+      "count": 9,
       "children": []
     },
     {
       "id": "other",
       "label": "Unassigned",
-      "description": "Benchmarks that could not be assigned to a taxonomy family (mother task marked 'other' or missing in the source data).",
-      "count": 74,
+      "description": "Benchmarks that matched no task of the taxonomy: the task assignment placed them in its explicit other category.",
+      "count": 60,
       "children": []
     }
   ]

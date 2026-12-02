@@ -1,5 +1,6 @@
-﻿import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
+import { makeStats } from '@/lib/test-fixtures';
 import type { Stats, TaxonomyNode } from '@/lib/types';
 
 import { buildFamilyVMs } from './family-vm';
@@ -16,12 +17,7 @@ const taxonomy: TaxonomyNode = node('root', 30, [
   node('fam-empty', 0),
 ]);
 
-const stats: Stats = {
-  totalBenchmarks: 30,
-  totalDiscoverable: 19,
-  familyCount: 3,
-  leafCount: 3,
-  byYear: [{ year: 2020, count: 30, cumulative: 30 }],
+const stats: Stats = makeStats({
   byFamily: [
     {
       familyId: 'fam-big',
@@ -29,8 +25,6 @@ const stats: Stats = {
       count: 20,
       discoverableCount: 16,
       discoverabilityRate: 0.8,
-      byThematicDomain: { general: 20 },
-      byLanguage: { eng: 20 },
     },
     {
       familyId: 'fam-small',
@@ -38,13 +32,9 @@ const stats: Stats = {
       count: 10,
       discoverableCount: 3,
       discoverabilityRate: 0.25,
-      byThematicDomain: { general: 10 },
-      byLanguage: { eng: 10 },
     },
   ],
-  byThematicDomain: [{ id: 'general', label: 'gÃ©nÃ©raliste', count: 30 }],
-  byLanguage: [{ id: 'eng', label: 'English', count: 30 }],
-};
+});
 
 describe('buildFamilyVMs', () => {
   it('joins counts and rates, sorted by count descending', () => {

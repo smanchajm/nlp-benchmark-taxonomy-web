@@ -1,4 +1,5 @@
 /** Pure mapping from domain benchmarks to display rows. */
+import { findableDatasetUrl } from '@/lib/discoverability';
 import type { Benchmark, TaxonomyNode } from '@/lib/types';
 
 import { flattenTaxonomy } from '@/lib/taxonomy';
@@ -19,7 +20,7 @@ export function buildRows(
     title: b.title,
     family: labels.get(b.familyId) ?? '—',
     year: b.year,
-    venue: (b.venues[0] ?? '—').toUpperCase(),
-    datasetUrl: b.datasetUrl,
+    venue: b.venue,
+    datasetUrl: findableDatasetUrl(b),
   }));
 }

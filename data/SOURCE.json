@@ -1,0 +1,14 @@
+{
+  "_comment": "Provenance of the files in data/. Copied from the resource repository; build-data.py reads this to print the data version on the site.",
+  "repository": "https://github.com/smanchajm/nlp-benchmark-taxonomy",
+  "branch": "main",
+  "commit": "be1aef72e4931692d2f6a2450f93bc66ccb1f15b",
+  "commitDate": "2026-11-29",
+  "files": {
+    "single_task_benchmark_paper.parquet": "data/corpus/single_task_benchmark_paper.parquet",
+    "benchmark_status.parquet": "data/corpus/benchmark_status.parquet",
+    "manual_taxonomy_tree.json": "data/taxonomy/manual_taxonomy_tree.json"
+  },
+  "linksCheckedOn": "2026-11-10",
+  "hubsCheckedOn": "2026-11-14"
+}

@@ -16,12 +16,17 @@ describe('buildLabelIndex', () => {
 
 describe('buildRows', () => {
   it('shows the family label, year, venue and dataset link', () => {
-    const [row] = buildRows([bench('b1', { venues: ['lrec'], datasetUrl: 'https://x' })], labels);
+    const [row] = buildRows([bench('b1', { venue: 'LREC', datasetUrl: 'https://x', datasetAlive: true })], labels);
     expect(row).toMatchObject({ family: 'L-fam-a', venue: 'LREC', datasetUrl: 'https://x' });
   });
 
-  it('falls back on a dash for unknown families and missing venues', () => {
-    const [row] = buildRows([bench('b2', { familyId: 'zzz', venues: [] })], labels);
-    expect(row).toMatchObject({ family: '—', venue: '—' });
+  it('falls back on a dash for unknown families', () => {
+    const [row] = buildRows([bench('b2', { familyId: 'zzz' })], labels);
+    expect(row?.family).toBe('—');
+  });
+
+  it('hides a dataset link that did not answer', () => {
+    const [row] = buildRows([bench('b3', { datasetUrl: 'https://x', datasetAlive: false })], labels);
+    expect(row?.datasetUrl).toBeNull();
   });
 });

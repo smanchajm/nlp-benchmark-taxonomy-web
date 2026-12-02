@@ -1,5 +1,7 @@
 ﻿import { describe, expect, it } from 'vitest';
 
+import { makeBenchmark } from '@/lib/test-fixtures';
+
 import type { Benchmark, FacetStats, TaxonomyNode } from '@/lib/types';
 
 import { buildSearchDocs } from './search-docs';
@@ -23,27 +25,15 @@ const node = (id: string, children: TaxonomyNode[] = []): TaxonomyNode => ({
 
 const taxonomy = node('root', [node('fam-a', [node('leaf-a1')]), node('fam-b')]);
 
-const bench = (over: Partial<Benchmark> = {}): Benchmark => ({
-  id: 'b1',
-  title: 'A Corpus of Tweets',
-  year: 2020,
-  authors: [],
-  venues: ['acl'],
-  venueType: 'acl_venue',
-  languages: ['eng'],
-  familyId: 'fam-a',
-  leafId: 'leaf-a1',
-  taskDescription: 'Determine the polarity of a short text.',
-  domainDescription: 'Short informal social media posts.',
-  thematicDomain: 'general',
-  domain: 'social_media',
-  citedBy: null,
-  url: null,
-  pdfUrl: null,
-  datasetUrl: null,
-  codeUrl: null,
-  ...over,
-});
+const bench = (over: Partial<Benchmark> = {}): Benchmark =>
+  makeBenchmark('b1', {
+    title: 'A Corpus of Tweets',
+    leafId: 'leaf-a1',
+    taskDescription: 'Determine the polarity of a short text.',
+    domainDescription: 'Short informal social media posts.',
+    domain: 'social_media',
+    ...over,
+  });
 
 describe('buildSearchDocs', () => {
   it('carries the title and English paraphrases', () => {

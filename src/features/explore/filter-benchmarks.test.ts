@@ -18,9 +18,9 @@ const parentOf = new Map([
 ]);
 
 const data = [
-  bench('b1', { datasetUrl: 'https://x', thematicDomain: 'news', languages: ['eng', 'fra'] }),
-  bench('b2', { year: 2022 }),
-  bench('b3', { familyId: 'fam-b', leafId: 'fam-b', datasetUrl: 'https://y', languages: ['fra'] }),
+  bench('b1', { datasetUrl: 'https://x', datasetAlive: true, thematicDomain: 'news', languages: ['eng', 'fra'] }),
+  bench('b2', { year: 2022, datasetUrl: 'https://dead', datasetAlive: false }),
+  bench('b3', { familyId: 'fam-b', leafId: 'fam-b', datasetUrl: 'https://y', datasetAlive: true, languages: ['fra'] }),
   bench('b4', { leafId: 'leaf-b', thematicDomain: 'news', year: 2022 }),
   bench('b5', { familyId: 'fam-c', leafId: 'leaf-c' }),
 ];

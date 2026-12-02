@@ -65,7 +65,7 @@ export interface DatasetFacet extends Facet {
 export function buildDatasetFacets(stats: Stats): DatasetFacet[] {
   return [
     { id: 'findable', label: 'Findable', count: stats.totalDiscoverable },
-    { id: 'missing', label: 'Not found', count: stats.totalBenchmarks - stats.totalDiscoverable },
+    { id: 'missing', label: 'Not found', count: stats.totalNotDiscoverable },
   ];
 }
 

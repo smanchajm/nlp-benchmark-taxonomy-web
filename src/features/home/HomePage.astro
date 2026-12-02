@@ -17,9 +17,7 @@ const firstYear = stats.byYear.at(0)?.year;
 const lastYear = stats.byYear.at(-1)?.year;
 const yearRange =
   firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
-// Named families only: the synthetic "Unassigned" bucket is not a task family.
-const namedFamilies = stats.familyCount - 1;
 ---
 
-<HomeHero total={total} families={namedFamilies} leaves={stats.leafCount} yearRange={yearRange} />
+<HomeHero total={total} families={stats.namedFamilyCount} leaves={stats.leafCount} yearRange={yearRange} />
 <TreemapSection families={families} />

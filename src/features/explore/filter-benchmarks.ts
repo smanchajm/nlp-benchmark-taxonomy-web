@@ -3,6 +3,7 @@
  * only — every aggregate shown in the UI (facet counts, rates) comes
  * precomputed from stats.json / taxonomy.json.
  */
+import { findableDatasetUrl } from '@/lib/discoverability';
 import type { Benchmark } from '@/lib/types';
 
 import type { DatasetStatus, ExploreState, SortOrder } from './explore.types';
@@ -31,7 +32,7 @@ export function taxonomyPredicate(
 }
 
 function datasetStatus(benchmark: Benchmark): DatasetStatus {
-  return benchmark.datasetUrl === null ? 'missing' : 'findable';
+  return findableDatasetUrl(benchmark) === null ? 'missing' : 'findable';
 }
 
 /**

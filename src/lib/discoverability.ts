@@ -25,3 +25,16 @@ export function discoverabilityColor(findableShare: number): DiscoverabilityColo
 /** Legend gradient matching the ramp. */
 export const discoverabilityLegend =
   'linear-gradient(90deg, oklch(0.95 0.03 270), oklch(0.66 0.105 270), oklch(0.37 0.18 270))';
+
+/**
+ * The one definition of a findable dataset, shared by the treemap rates
+ * (computed the same way in scripts/build-data.py), the Dataset filter and
+ * the table: the paper gives a dataset link and that link answered when it
+ * was checked.
+ */
+export function findableDatasetUrl(benchmark: {
+  datasetUrl: string | null;
+  datasetAlive: boolean | null;
+}): string | null {
+  return benchmark.datasetAlive === true ? benchmark.datasetUrl : null;
+}

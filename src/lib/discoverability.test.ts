@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { discoverabilityColor } from '@/lib/discoverability';
+import { discoverabilityColor, findableDatasetUrl } from '@/lib/discoverability';
 
 const lightness = (share: number): number =>
   Number(/^oklch\(([\d.]+)/.exec(discoverabilityColor(share).bg)?.[1]);
@@ -24,5 +24,13 @@ describe('discoverabilityColor', () => {
     expect(discoverabilityColor(0.9).fg).toBe('#111111');
     expect(discoverabilityColor(0.3).fg).toBe('#FFFFFF');
     expect(discoverabilityColor(0.38).fg).toBe('#111111');
+  });
+});
+
+describe('findableDatasetUrl', () => {
+  it('returns the link only when it answered', () => {
+    expect(findableDatasetUrl({ datasetUrl: 'https://x', datasetAlive: true })).toBe('https://x');
+    expect(findableDatasetUrl({ datasetUrl: 'https://x', datasetAlive: false })).toBeNull();
+    expect(findableDatasetUrl({ datasetUrl: null, datasetAlive: null })).toBeNull();
   });
 });

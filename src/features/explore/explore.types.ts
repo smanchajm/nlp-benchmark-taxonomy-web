@@ -52,6 +52,6 @@ export interface BenchmarkRow {
   family: string;
   year: number;
   venue: string;
-  /** Reachable dataset link, or null when none was found. */
+  /** Findable (reachable) dataset link, or null. */
   datasetUrl: string | null;
 }
