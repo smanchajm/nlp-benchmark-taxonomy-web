@@ -1,44 +1,30 @@
 ---
 /**
- * Institutional affiliation row.
- *
- * Each entry renders the official logo when `logo` points at a file under
- * `public/`, and a typographic wordmark otherwise — so the credit is
- * correct today and upgrades to the real marks by filling in one field
- * per institution in @/lib/site. Nothing here approximates a logo.
+ * Institutional marks (footer). Each entry renders the official logo when
+ * `logo` points at a file under `public/`, and a typographic wordmark
+ * otherwise — nothing here approximates a logo. See AFFILIATIONS in
+ * @/lib/site.
  */
 import { AFFILIATIONS } from '@/lib/site';
-
-interface Props {
-  /** Prefix shown before the marks. */
-  label?: string;
-}
-
-const { label = 'Developed at' } = Astro.props;
 ---
 
-<div class="flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
-  <span>{label}</span>
+<div class="flex flex-wrap items-center gap-x-8 gap-y-3">
   {
     AFFILIATIONS.map((affiliation) => (
       <a
         href={affiliation.href}
-        target="_blank"
-        rel="noopener"
         title={affiliation.name}
-        class="inline-flex items-center transition-colors hover:text-foreground"
+        class="inline-flex items-center py-1.5 font-semibold text-cd-ink no-underline"
       >
         {affiliation.logo === null ? (
-          <span class="font-serif font-medium tracking-tight">{affiliation.wordmark}</span>
+          <span>{affiliation.wordmark}</span>
         ) : (
-          /* Slightly held back so the marks credit without shouting; full
-             strength on hover and for anyone who prefers more contrast. */
           <img
             src={affiliation.logo}
             alt={affiliation.name}
             height={affiliation.logoHeight}
             style={`height:${affiliation.logoHeight}px`}
-            class="logo-mark w-auto"
+            class="w-auto"
             loading="lazy"
             decoding="async"
           />
@@ -47,19 +33,3 @@ const { label = 'Developed at' } = Astro.props;
     ))
   }
 </div>
-
-<style>
-  .logo-mark {
-    opacity: 0.85;
-    transition: opacity 0.2s ease;
-  }
-  a:hover .logo-mark,
-  a:focus-visible .logo-mark {
-    opacity: 1;
-  }
-  @media (prefers-contrast: more) {
-    .logo-mark {
-      opacity: 1;
-    }
-  }
-</style>

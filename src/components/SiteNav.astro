@@ -1,19 +1,16 @@
 ---
 /**
- * Fixed site nav. The frosted veil fades in on scroll via a CSS
- * scroll-driven animation — no JS island needed; browsers without support
- * get the veil always on.
- *
- * Unreleased destinations (paper, dataset) are rendered as plain text with
- * a "soon" tag rather than links: a link that leads nowhere is a false
- * affordance, and a disabled <a> still traps keyboard and screen-reader
- * users. See also SITE_LINKS in @/lib/site.
+ * Site header: logo + three destinations (HANDOFF §Accueil 1). Static, not
+ * fixed: an 80px band closed by a light rule.
  */
-import { SITE_NAME, SITE_LINKS } from '@/lib/site';
+import Logo from '@/components/Logo.astro';
+import { GITHUB_URL, SITE_NAME } from '@/lib/site';
+
+export type NavPage = 'explore' | 'about';
 
 interface Props {
-  /** Which internal link is the current page, if any. */
-  active?: 'explore' | 'about';
+  /** Which internal page is current, if any. */
+  active?: NavPage;
 }
 
 const { active } = Astro.props;
@@ -24,89 +21,24 @@ const pages = [
 ] as const;
 ---
 
-<nav class="fixed inset-x-0 top-0 z-20" aria-label="Main">
-  <div class="nav-veil" aria-hidden="true"></div>
-  <div class="relative mx-auto w-full max-w-6xl px-8">
-    <div class="flex h-16 items-center justify-between">
-      <a
-        href="/"
-        class="flex items-center gap-2.5 font-sans text-[1.375rem] leading-none font-bold tracking-tight text-foreground"
-      >
-        {/* Decorative: the wordmark beside it already names the site. */}
-        <img src="/favicon_dark.svg" alt="" aria-hidden="true" width="25" height="25" />
-        {SITE_NAME}
-      </a>
-      <div class="flex items-center gap-6 text-sm font-medium text-muted-foreground">
-        {
-          pages.map((page) => (
-            <a
-              href={page.href}
-              aria-current={page.id === active ? 'page' : undefined}
-              class:list={[
-                'transition-colors hover:text-foreground',
-                page.id === active && 'text-foreground',
-              ]}
-            >
-              {page.label}
-            </a>
-          ))
-        }
-        {
-          SITE_LINKS.map((link) =>
-            link.href === null ? (
-              <span class="flex items-center gap-1.5 text-muted-foreground/70">
-                {link.label}
-                <span class="rounded-full bg-secondary px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase">
-                  soon
-                </span>
-              </span>
-            ) : (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener"
-                class="transition-colors hover:text-foreground"
-              >
-                {link.label} ↗
-              </a>
-            ),
-          )
-        }
-      </div>
-    </div>
-  </div>
-</nav>
-
-<style>
-  .nav-veil {
-    position: absolute;
-    inset: 0 0 -36px 0;
-    pointer-events: none;
-    background: rgba(255, 255, 255, 0.35);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    mask-image: linear-gradient(180deg, black 30%, rgba(0, 0, 0, 0.5) 65%, transparent 100%);
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      black 30%,
-      rgba(0, 0, 0, 0.5) 65%,
-      transparent 100%
-    );
-    /* Fallback: veil always on when scroll-driven animations are unsupported. */
-    opacity: 1;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .nav-veil {
-      opacity: 0;
-      animation: veil-in linear both;
-      animation-timeline: scroll();
-      animation-range: 0 80px;
-    }
-    @keyframes veil-in {
-      to {
-        opacity: 1;
+<header class="border-b border-cd-rule">
+  <div class="cd-container flex min-h-20 items-center justify-between gap-8">
+    <a href="/" aria-label={`${SITE_NAME} home`} class="block py-2 text-cd-ink hover:text-cd-ink">
+      <Logo height={40} title={SITE_NAME} />
+    </a>
+    <nav aria-label="Main" class="flex items-center gap-8">
+      {
+        pages.map((page) => (
+          <a
+            href={page.href}
+            aria-current={page.id === active ? 'page' : undefined}
+            class:list={['border-b-2 py-3', page.id === active ? 'border-cd-ink' : 'border-transparent']}
+          >
+            {page.label}
+          </a>
+        ))
       }
-    }
-  }
-</style>
+      <a href={GITHUB_URL} class="border-b-2 border-transparent py-3">GitHub</a>
+    </nav>
+  </div>
+</header>

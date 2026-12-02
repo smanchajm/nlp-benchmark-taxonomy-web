@@ -15,35 +15,28 @@ function FacetButton({ label, count, active, onClick }: FacetButtonProps) {
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`flex w-full items-center justify-between gap-2.5 border-b border-border/60 px-3.5 py-2 text-left text-[13.5px] transition-colors last:border-b-0 ${
-        active
-          ? 'bg-brand-wash font-semibold text-brand-strong'
-          : 'text-foreground hover:bg-accent'
+      className={`flex min-h-8 w-full items-center justify-between gap-2.5 text-left text-[15px] ${
+        active ? 'font-semibold text-cd-ink' : 'text-cd-ink'
       }`}
     >
       <span className="truncate">{label}</span>
-      <span className="numeric shrink-0 opacity-60">{count}</span>
+      <span className="shrink-0 text-sm font-normal text-cd-muted">{count}</span>
     </button>
   );
 }
 
 interface FacetGroupProps {
   title: string;
+  first?: boolean;
   scroll?: boolean;
   children: React.ReactNode;
 }
 
-function FacetGroup({ title, scroll = false, children }: FacetGroupProps) {
+function FacetGroup({ title, first = false, scroll = false, children }: FacetGroupProps) {
   return (
-    <div>
-      <div className="mb-2 text-[12.5px] font-semibold text-muted-foreground">{title}</div>
-      <div
-        className={`overflow-hidden rounded-xl border border-border bg-card shadow-soft ${
-          scroll ? 'max-h-[420px] overflow-y-auto' : ''
-        }`}
-      >
-        {children}
-      </div>
+    <div className={first ? '' : 'border-t border-cd-rule-strong pt-4'}>
+      <div className="cd-label mb-1.5">{title}</div>
+      <div className={scroll ? 'max-h-[420px] overflow-y-auto' : ''}>{children}</div>
     </div>
   );
 }
@@ -86,10 +79,25 @@ export default function FacetSidebar({
   onSelectDisc,
 }: FacetSidebarProps) {
   return (
-    <aside className="flex flex-col gap-5 lg:sticky lg:top-[88px]">
-      <FacetGroup title="family" scroll>
+    <aside
+      aria-label="Filters"
+      className="flex flex-col gap-5 self-stretch lg:border-r lg:border-cd-rule lg:pr-6"
+    >
+      <FacetGroup title="Dataset" first>
+        {discFacets.map((facet) => (
+          <FacetButton
+            key={facet.id}
+            label={facet.label}
+            count={facet.count}
+            active={facet.id === disc}
+            onClick={() => onSelectDisc(facet.id)}
+          />
+        ))}
+      </FacetGroup>
+
+      <FacetGroup title="Family" scroll>
         <FacetButton
-          label="all families"
+          label="All families"
           count={totalCount}
           active={familyId === null}
           onClick={() => onSelectFamily(null)}
@@ -106,7 +114,7 @@ export default function FacetSidebar({
       </FacetGroup>
 
       {leafFacets.length > 0 && (
-        <FacetGroup title="leaf">
+        <FacetGroup title="Sub-task">
           {leafFacets.map((facet) => (
             <FacetButton
               key={facet.id}
@@ -119,19 +127,7 @@ export default function FacetSidebar({
         </FacetGroup>
       )}
 
-      <FacetGroup title="application domain" scroll>
-        {domainFacets.map((facet) => (
-          <FacetButton
-            key={facet.id}
-            label={facet.label}
-            count={facet.count}
-            active={facet.id === domainId}
-            onClick={() => onSelectDomain(facet.id === domainId ? null : facet.id)}
-          />
-        ))}
-      </FacetGroup>
-
-      <FacetGroup title="language" scroll>
+      <FacetGroup title="Language" scroll>
         {languageFacets.map((facet) => (
           <FacetButton
             key={facet.id}
@@ -143,14 +139,14 @@ export default function FacetSidebar({
         ))}
       </FacetGroup>
 
-      <FacetGroup title="dataset availability">
-        {discFacets.map((facet) => (
+      <FacetGroup title="Application domain" scroll>
+        {domainFacets.map((facet) => (
           <FacetButton
             key={facet.id}
             label={facet.label}
             count={facet.count}
-            active={facet.id === disc}
-            onClick={() => onSelectDisc(facet.id)}
+            active={facet.id === domainId}
+            onClick={() => onSelectDomain(facet.id === domainId ? null : facet.id)}
           />
         ))}
       </FacetGroup>

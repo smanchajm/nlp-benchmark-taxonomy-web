@@ -5,7 +5,7 @@
  */
 import { useMemo, useState } from 'react';
 
-import { INK_ON_DARK, INK_ON_LIGHT, isDarkSurface, rateToColor } from '@/lib/discoverability';
+import { discoverabilityColor } from '@/lib/discoverability';
 
 import type { FamilyVM } from './home.types';
 import { computeTreemapLayout } from './treemap-layout';
@@ -31,27 +31,27 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
 
   return (
     <>
-      <div className="flex h-28 flex-col justify-center border-b border-border px-6 py-3.5">
+      <div className="flex h-28 flex-col justify-center bg-cd-surface px-5 py-3.5">
         {hovered === null ? (
-          <p className="text-sm text-muted-foreground">
+          <p className="m-0 text-[15px] text-cd-muted">
             Hover a block to read what sets this family apart from its neighbours.
           </p>
         ) : (
           <>
             <div className="flex flex-wrap items-baseline gap-x-2.5">
-              <span className="font-serif text-[17px] font-semibold">{hovered.label}</span>
-              <span className="numeric text-[13px] text-muted-foreground">
+              <span className="text-[17px] font-bold">{hovered.label}</span>
+              <span className="text-sm text-cd-text-3">
                 {hovered.count} benchmarks
               </span>
             </div>
-            <p className="mt-1 line-clamp-2 max-w-[820px] text-sm leading-[1.45] text-muted-foreground">
+            <p className="mt-1 mb-0 line-clamp-2 max-w-[820px] text-[15px] leading-[1.45] text-cd-text-2">
               {hovered.description}
             </p>
           </>
         )}
       </div>
 
-      <div ref={areaRef} className="relative w-full pb-[44%]">
+      <div ref={areaRef} className="relative mt-0 w-full pb-[44%]">
         {blocks.map((block) => {
           const typography = blockTypography(
             approxBlockAreaPx(block.rect.width, block.rect.height),
@@ -61,7 +61,7 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
             block.rect.width,
             block.rect.height * areaHeight,
           );
-          const dark = isDarkSurface(block.discoverabilityRate);
+          const color = discoverabilityColor(block.discoverabilityRate);
           return (
             <a
               key={block.id}
@@ -71,7 +71,7 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
               onMouseLeave={() => setHoverId((prev) => (prev === block.id ? null : prev))}
               onFocus={() => setHoverId(block.id)}
               onBlur={() => setHoverId((prev) => (prev === block.id ? null : prev))}
-              className="absolute block p-[3px]"
+              className="absolute block border-2 border-cd-paper text-inherit no-underline"
               style={{
                 left: pct(block.rect.x),
                 top: pct(block.rect.y),
@@ -80,22 +80,22 @@ export default function FamilyTreemap({ families }: FamilyTreemapProps) {
               }}
             >
               <div
-                className="h-full w-full overflow-hidden rounded-lg border border-border transition-[border-color,box-shadow] duration-200 hover:border-brand-focus/55 hover:shadow-brand-hover"
+                className="h-full w-full overflow-hidden hover:shadow-[inset_0_0_0_3px_var(--cd-ink)]"
                 style={{
-                  background: rateToColor(block.discoverabilityRate),
-                  color: dark ? INK_ON_DARK : INK_ON_LIGHT,
+                  background: color.bg,
+                  color: color.fg,
                   padding: typography.padding,
                   fontSize: typography.fontSize,
                 }}
               >
-                <span className="block truncate font-serif font-medium tracking-tight">
+                <span className="block truncate leading-tight font-bold">
                   {block.label}
                 </span>
-                <span className="numeric mt-px block text-[0.85em] opacity-65">{block.count}</span>
+                <span className="mt-0.5 block text-[0.9em] opacity-85">{block.count}</span>
                 {leaves.length > 0 && (
                   <div className="mt-2.5 flex flex-col gap-[3px]">
                     {leaves.map((leaf) => (
-                      <div key={leaf.id} className="numeric truncate text-[11.5px] opacity-55">
+                      <div key={leaf.id} className="truncate text-[12px] opacity-80">
                         {leaf.label} · {leaf.count}
                       </div>
                     ))}

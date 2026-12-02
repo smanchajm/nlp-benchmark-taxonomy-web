@@ -1,39 +1,25 @@
 /** Display-only results table with pagination controls. */
-import { INK_ON_DARK, INK_ON_LIGHT, rateToColor } from '@/lib/discoverability';
-
 import type { BenchmarkRow, SortOrder } from './explore.types';
 import type { PageSlice } from './filter-benchmarks';
 
-const GRID = 'grid grid-cols-[2.2fr_1.8fr_0.8fr_1fr_1.2fr] gap-4 px-5';
-
-const PILL = 'numeric justify-self-start rounded-full px-3 py-0.5 text-[12px] font-medium';
-
 /**
  * A findable benchmark links straight to its dataset; an unfindable one is
- * inert text, never a link that goes nowhere. Colours come from the shared
- * discoverability ramp, so the pill matches the home mosaic and legend.
+ * inert text, never a link that goes nowhere. Status is carried by text
+ * and sign, never by colour alone.
  */
 function DatasetCell({ datasetUrl, title }: { datasetUrl: string | null; title: string }) {
   if (datasetUrl === null) {
-    return (
-      <span
-        className={`${PILL} inline-block`}
-        style={{ background: rateToColor(0), color: INK_ON_DARK }}
-      >
-        not findable
-      </span>
-    );
+    return <span className="cd-status-missing">Not found</span>;
   }
   return (
     <a
       href={datasetUrl}
       target="_blank"
       rel="noopener"
-      aria-label={`Open the dataset for ${title}`}
-      className={`${PILL} inline-flex items-center gap-1 transition-opacity hover:opacity-80`}
-      style={{ background: rateToColor(1), color: INK_ON_LIGHT }}
+      aria-label={`Dataset for ${title} (opens in a new tab)`}
+      className="cd-badge"
     >
-      dataset <span aria-hidden="true">↗</span>
+      Dataset <span aria-hidden="true">↗</span>
     </a>
   );
 }
@@ -52,9 +38,7 @@ function PagerButton({
       type="button"
       disabled={!enabled}
       onClick={onClick}
-      className={`rounded-lg border border-border bg-card px-3.5 py-1.5 text-[13px] font-medium shadow-xs transition-colors ${
-        enabled ? 'text-foreground hover:bg-accent' : 'cursor-default text-muted-foreground/50'
-      }`}
+      className="cd-button cd-button--outline min-h-10 text-sm disabled:cursor-default disabled:opacity-40"
     >
       {label}
     </button>
@@ -63,6 +47,7 @@ function PagerButton({
 
 export interface ResultsTableProps {
   rows: BenchmarkRow[];
+  summary: string;
   colTwoLabel: string;
   page: PageSlice<unknown>;
   totalResults: number;
@@ -74,6 +59,7 @@ export interface ResultsTableProps {
 
 export default function ResultsTable({
   rows,
+  summary,
   colTwoLabel,
   page,
   totalResults,
@@ -84,58 +70,74 @@ export default function ResultsTable({
 }: ResultsTableProps) {
   const newestFirst = sort === 'year-desc';
   return (
-    <main className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
-      <div
-        className={`${GRID} border-b border-border bg-muted py-3 text-[12.5px] font-semibold text-muted-foreground`}
-      >
-        <span>benchmark</span>
-        <span>{colTwoLabel}</span>
-        <button
-          type="button"
-          onClick={onToggleSort}
-          aria-label={`Sort by year, ${newestFirst ? 'oldest' : 'newest'} first`}
-          className="flex items-center gap-1 justify-self-start font-semibold text-foreground transition-colors hover:text-brand"
-        >
-          year <span aria-hidden="true">{newestFirst ? '↓' : '↑'}</span>
-        </button>
-        <span>venue</span>
-        <span>dataset</span>
-      </div>
+    <section aria-label="Results" className="cd-zone min-w-0">
+      <div className="border-b border-cd-rule px-4 py-3 text-[15px] text-cd-text-3">{summary}</div>
 
-      {rows.map((row) => (
-        <div
-          key={row.id}
-          className={`${GRID} items-center border-b border-border/50 py-3 text-sm`}
-        >
-          <span className="font-semibold">{row.title}</span>
-          <span className="truncate text-muted-foreground">{row.colTwo}</span>
-          <span className="numeric text-muted-foreground">{row.year}</span>
-          <span className="text-muted-foreground">{row.venue}</span>
-          <DatasetCell datasetUrl={row.datasetUrl} title={row.title} />
-        </div>
-      ))}
+      <table className="cd-table">
+        <thead>
+          <tr>
+            <th scope="col">Benchmark</th>
+            <th scope="col" className="w-[162px]">
+              {colTwoLabel}
+            </th>
+            <th
+              scope="col"
+              className="cd-num w-20"
+              aria-sort={newestFirst ? 'descending' : 'ascending'}
+            >
+              <button
+                type="button"
+                onClick={onToggleSort}
+                aria-label={`Year, sorted ${newestFirst ? 'newest' : 'oldest'} first. Reverse the order`}
+                className="font-bold whitespace-nowrap text-cd-ink"
+              >
+                Year <span aria-hidden="true">{newestFirst ? '↓' : '↑'}</span>
+              </button>
+            </th>
+            <th scope="col" className="w-[108px]">
+              Venue
+            </th>
+            <th scope="col" className="w-[136px]">
+              Dataset
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.id}>
+              <td className="cd-title">{row.title}</td>
+              <td>{row.colTwo}</td>
+              <td className="cd-num">{row.year}</td>
+              <td>{row.venue}</td>
+              <td className="whitespace-nowrap">
+                <DatasetCell datasetUrl={row.datasetUrl} title={row.title} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       {rows.length === 0 && (
-        <div className="px-5 py-12 text-center text-sm text-muted-foreground">
+        <p className="m-0 px-4 py-12 text-center text-[15px] text-cd-muted">
           No benchmark matches these filters.
-        </div>
+        </p>
       )}
 
-      <div className="flex items-center justify-between border-t border-border bg-muted px-5 py-3">
-        <span className="numeric text-[13px] text-muted-foreground">
+      <div className="flex items-center justify-between px-4 py-6">
+        <span className="text-sm text-cd-text-3">
           {totalResults === 0
-            ? 'no results'
+            ? 'No results'
             : `${page.from}–${page.to} of ${totalResults.toLocaleString('en-US')}`}
         </span>
         <div className="flex gap-2">
-          <PagerButton label="← previous" enabled={page.pageIndex > 0} onClick={onPrevPage} />
+          <PagerButton label="← Previous" enabled={page.pageIndex > 0} onClick={onPrevPage} />
           <PagerButton
-            label="next →"
+            label="Next →"
             enabled={page.pageIndex < page.pageCount - 1}
             onClick={onNextPage}
           />
         </div>
       </div>
-    </main>
+    </section>
   );
 }

@@ -1,18 +1,12 @@
 ---
 /**
- * Footer band: italic tagline + outbound links. Unreleased destinations
- * render as inert "soon" items (see SITE_LINKS in @/lib/site).
+ * Footer band (HANDOFF §Accueil 4): affiliations on the left, data
+ * provenance and code links on the right. Every figure is read from the
+ * pre-computed stats.
  */
 import Affiliation from '@/components/Affiliation.astro';
 import { getStats } from '@/lib/data-access';
-import { SITE_LINKS } from '@/lib/site';
-
-interface Props {
-  /** Narrow measure to match prose pages. */
-  narrow?: boolean;
-}
-
-const { narrow = false } = Astro.props;
+import { GITHUB_URL, ISSUES_URL } from '@/lib/site';
 
 const stats = getStats();
 const firstYear = stats.byYear.at(0)?.year;
@@ -21,37 +15,25 @@ const yearRange =
   firstYear !== undefined && lastYear !== undefined ? `${firstYear}–${lastYear}` : '—';
 ---
 
-<footer class:list={['mx-auto w-full px-8 pt-16 pb-18', narrow ? 'max-w-[760px]' : 'max-w-6xl']}>
-  <div class="flex flex-wrap items-center justify-between gap-8">
-    <p class="font-serif text-[15px] text-muted-foreground italic">
-      An inventory of text classification benchmarks, ACL Anthology {yearRange}.
-    </p>
-    <div class="flex flex-wrap items-center gap-7 text-sm font-medium text-muted-foreground">
-      {
-        SITE_LINKS.map((link) =>
-          link.href === null ? (
-            <span class="flex items-center gap-1.5 text-muted-foreground/70">
-              {link.label}
-              <span class="rounded-full bg-secondary px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase">
-                soon
-              </span>
-            </span>
-          ) : (
-            <a
-              href={link.href}
-              target="_blank"
-              rel="noopener"
-              class="transition-colors hover:text-foreground"
-            >
-              {link.label} ↗
-            </a>
-          ),
-        )
-      }
+<footer class="border-t border-cd-rule bg-cd-surface-2">
+  <div
+    class="cd-container grid grid-cols-1 items-start gap-x-16 gap-y-6 pt-8 pb-10 text-sm text-cd-text-3 md:grid-cols-[minmax(0,1fr)_auto]"
+  >
+    <div>
+      <div class="text-[13px] text-cd-muted">Developed at</div>
+      <div class="mt-2.5">
+        <Affiliation />
+      </div>
     </div>
-  </div>
-
-  <div class="mt-8 border-t border-border pt-6">
-    <Affiliation />
+    <dl class="m-0 grid grid-cols-[auto_auto] gap-x-5 gap-y-1.5">
+      <dt class="text-cd-muted">Data</dt>
+      <dd class="m-0">ACL Anthology, {yearRange}</dd>
+      <dt class="text-cd-muted">Version</dt>
+      <dd class="m-0">[vX.Y] · updated [DATE]</dd>
+      <dt class="text-cd-muted">Code</dt>
+      <dd class="m-0">
+        <a href={GITHUB_URL}>GitHub</a> · <a href={ISSUES_URL}>Report an error</a>
+      </dd>
+    </dl>
   </div>
 </footer>

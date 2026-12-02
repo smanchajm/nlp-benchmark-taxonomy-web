@@ -1,25 +1,27 @@
 /**
- * Shared visual encoding of discoverability (home treemap blocks, explore
- * status pills, legends). Sequential single-hue ramp on the brand blue:
- * light = discoverable, dark = not. Colors are absolute oklch values —
- * they encode data and must not flip with the UI theme, which is why they
- * do not reference token variables. Values come from the Claude Design mocks.
+ * Treemap colour for a task family, from the share of its benchmarks whose
+ * dataset is findable (design kit: docs/design/kit/src/lib/discoverability.ts).
+ * Sequential ramp in the brand ultramarine (OKLCH hue 270): pale = most
+ * findable, deep = few findable. Colours encode data, so they are absolute
+ * values and never follow a UI theme.
  */
 
-const BRAND_HUE = 255;
-
-/** Ink colors for text sitting ON data-colored surfaces (theme-independent). */
-export const INK_ON_DARK = 'oklch(0.97 0.012 255)';
-export const INK_ON_LIGHT = 'oklch(0.16 0.015 260)';
-
-/** Discoverability rate → surface color (lightness-monotone, CVD-safe). */
-export function rateToColor(discoverabilityRate: number): string {
-  const undiscoverable = 1 - discoverabilityRate;
-  const lightness = 0.94 - undiscoverable * 0.61;
-  return `oklch(${lightness.toFixed(3)} 0.06 ${BRAND_HUE})`;
+export interface DiscoverabilityColor {
+  bg: string;
+  fg: string;
 }
 
-/** Below ~38% discoverability the surface is dark enough to need light ink. */
-export function isDarkSurface(discoverabilityRate: number): boolean {
-  return 1 - discoverabilityRate > 0.62;
+export function discoverabilityColor(findableShare: number): DiscoverabilityColor {
+  const t = Math.min(1, Math.max(0, 1 - findableShare)); // 0 = all findable, 1 = none
+  const L = 0.95 - 0.58 * t;
+  const C = 0.03 + 0.15 * t;
+  return {
+    bg: `oklch(${L.toFixed(3)} ${C.toFixed(3)} 270)`,
+    // Text colour switch chosen so every tile stays ≥ 4.5:1.
+    fg: t >= 0.63 ? '#FFFFFF' : '#111111',
+  };
 }
+
+/** Legend gradient matching the ramp. */
+export const discoverabilityLegend =
+  'linear-gradient(90deg, oklch(0.95 0.03 270), oklch(0.66 0.105 270), oklch(0.37 0.18 270))';

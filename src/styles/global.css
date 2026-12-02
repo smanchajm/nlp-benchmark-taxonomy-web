@@ -1,40 +1,41 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource/spectral/400.css";
-@import "@fontsource/spectral/400-italic.css";
-@import "@fontsource/spectral/500.css";
-@import "@fontsource/spectral/600.css";
-@import "@fontsource-variable/hanken-grotesk";
-@import "./tokens.css";
+@import "@fontsource-variable/archivo/wdth.css";
+/*
+ * ClassDex identity kit (docs/design/kit): --cd-* tokens and base element
+ * styles. Loaded after Tailwind into the base layer, so utilities on a
+ * given element still win over the kit's element defaults.
+ */
+@import "./classdex.css" layer(base);
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Theme: every colour resolves to a --cd-* token from classdex.css. The
+ * `cd-*` colour names are the ones components use (text-cd-muted,
+ * bg-cd-surface…); the shadcn names below are kept mapped so the vendored
+ * ui/ primitives stay on-palette.
+ */
 @theme inline {
-    --font-sans: var(--font-stack-body);
-    --font-serif: var(--font-stack-serif);
-    --font-heading: var(--font-stack-serif);
-    --color-brand: var(--brand-600);
-    --color-brand-strong: var(--brand-700);
-    --color-brand-focus: var(--brand-500);
-    --color-brand-wash: var(--brand-100);
-    --shadow-xs: var(--elev-xs);
-    --shadow-soft: var(--elev-soft);
-    --shadow-card: var(--elev-card);
-    --shadow-brand-hover: var(--elev-brand-hover);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
+    --font-sans: var(--cd-font);
+    --font-serif: var(--cd-font);
+    --font-heading: var(--cd-font);
+
+    --color-cd-ink: var(--cd-ink);
+    --color-cd-paper: var(--cd-paper);
+    --color-cd-text-2: var(--cd-text-2);
+    --color-cd-text-3: var(--cd-text-3);
+    --color-cd-muted: var(--cd-muted);
+    --color-cd-rule: var(--cd-rule);
+    --color-cd-rule-row: var(--cd-rule-row);
+    --color-cd-rule-strong: var(--cd-rule-strong);
+    --color-cd-surface: var(--cd-surface);
+    --color-cd-surface-2: var(--cd-surface-2);
+    --color-cd-accent: var(--cd-accent);
+    --color-cd-badge-bg: var(--cd-badge-bg);
+    --color-cd-badge-fg: var(--cd-badge-fg);
+
     --color-ring: var(--ring);
     --color-input: var(--input);
     --color-border: var(--border);
@@ -53,78 +54,50 @@
     --color-card: var(--card);
     --color-foreground: var(--foreground);
     --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+
+    /* No rounded corners anywhere (HANDOFF: no cards, no radii). */
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --radius-3xl: 0;
+    --radius-4xl: 0;
 }
 
-/*
- * Semantic mapping (shadcn contract → tokens.css primitives).
- * Dark mode needs no block here: the primitives themselves flip in
- * tokens.css under `.dark`.
- */
 :root {
-    --background: var(--paper-0);
-    --foreground: var(--ink-900);
-    --card: var(--surface);
-    --card-foreground: var(--ink-900);
-    --popover: var(--surface);
-    --popover-foreground: var(--ink-900);
-    --primary: var(--ink-950);
-    --primary-foreground: var(--surface);
-    --secondary: var(--paper-1);
-    --secondary-foreground: var(--ink-900);
-    --muted: var(--paper-1);
-    --muted-foreground: var(--ink-450);
-    --accent: var(--paper-2);
-    --accent-foreground: var(--ink-950);
-    --destructive: var(--signal-error);
-    --border: var(--ink-250);
-    --input: var(--ink-250);
-    --ring: var(--brand-500);
-    --chart-1: var(--brand-100);
-    --chart-2: var(--ink-450);
-    --chart-3: var(--ink-600);
-    --chart-4: var(--ink-900);
-    --chart-5: var(--brand-600);
-    --radius: var(--radius-base);
-    --sidebar: var(--paper-1);
-    --sidebar-foreground: var(--ink-900);
-    --sidebar-primary: var(--ink-950);
-    --sidebar-primary-foreground: var(--surface);
-    --sidebar-accent: var(--paper-2);
-    --sidebar-accent-foreground: var(--ink-950);
-    --sidebar-border: var(--ink-250);
-    --sidebar-ring: var(--brand-500);
-}
+    /* Separator inside the filter column and the family panel. */
+    --cd-rule-strong: #dadada;
 
-/*
- * Numeric metadata — counts, years, rates. Tabular figures so columns of
- * numbers align (the mocks keep the running font, no monospace).
- */
-@utility numeric {
-    font-variant-numeric: tabular-nums;
+    --background: var(--cd-paper);
+    --foreground: var(--cd-ink);
+    --card: var(--cd-paper);
+    --card-foreground: var(--cd-ink);
+    --popover: var(--cd-paper);
+    --popover-foreground: var(--cd-ink);
+    --primary: var(--cd-ink);
+    --primary-foreground: var(--cd-paper);
+    --secondary: var(--cd-surface);
+    --secondary-foreground: var(--cd-ink);
+    --muted: var(--cd-surface);
+    --muted-foreground: var(--cd-muted);
+    --accent: var(--cd-surface);
+    --accent-foreground: var(--cd-ink);
+    --destructive: #b42318;
+    --border: var(--cd-rule);
+    --input: var(--cd-ink);
+    --ring: var(--cd-accent);
+    --radius: 0;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border;
     }
-  body {
-    @apply bg-background text-foreground;
+    body {
+        @apply bg-cd-paper text-cd-ink;
     }
-  html {
-    @apply font-sans;
-    }
-  h1, h2, h3, h4 {
-    font-family: var(--font-stack-serif);
-    }
-  ::selection {
-    background: var(--brand-100);
+    html {
+        @apply font-sans;
     }
 }
-

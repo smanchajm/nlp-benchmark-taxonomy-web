@@ -5,26 +5,14 @@ export const SITE_NAME = 'ClassDex';
 export const SITE_TAGLINE = 'The Text Classification Benchmark Registry';
 
 export const SITE_DESCRIPTION =
-  'A searchable inventory of text classification benchmarks, organised by a ' +
-  'fine-grained task taxonomy and filterable by language, domain, and dataset ' +
-  'availability.';
+  'A searchable inventory of text classification benchmarks from the ACL Anthology, ' +
+  'organised by a fine-grained task taxonomy.';
 
-export interface SiteLink {
-  id: string;
-  label: string;
-  /** null while the destination does not exist yet: rendered as "soon". */
-  href: string | null;
-}
+/** Public repository of the resource (data pipeline, taxonomy, paper). */
+export const GITHUB_URL = 'https://github.com/smanchajm/nlp-benchmark-taxonomy';
 
-/**
- * Outbound resources. The paper and the dataset are not published yet, so
- * they carry no href — the nav and footer render them as inert "soon"
- * items instead of dead links.
- */
-export const SITE_LINKS: SiteLink[] = [
-  { id: 'paper', label: 'Paper', href: null },
-  { id: 'download', label: 'Download', href: null },
-];
+/** Where readers report a wrong record or a broken link. */
+export const ISSUES_URL = `${GITHUB_URL}/issues`;
 
 export interface Affiliation {
   id: string;

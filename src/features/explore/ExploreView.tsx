@@ -93,29 +93,35 @@ export default function ExploreView() {
   }
 
   return (
-    <>
-      <div className="mx-auto w-full max-w-6xl px-8 pt-[120px] pb-6">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h1 className="font-serif text-[2.375rem] leading-tight font-medium tracking-tight">
-              {family?.label ?? 'All benchmarks'}
-            </h1>
-            <div className="numeric mt-2 text-sm text-muted-foreground">
-              {summaryParts.join(' · ')}
-            </div>
-          </div>
+    <div className="cd-container pt-9 pb-16">
+      <div className="flex flex-wrap items-end justify-between gap-10">
+        <h1 className="m-0">{family?.label ?? 'All benchmarks'}</h1>
+        <label className="flex h-[52px] max-w-full flex-[0_1_520px] items-center gap-3 border border-cd-ink bg-cd-paper px-4">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-4-4" />
+          </svg>
+          <span className="sr-only">Search benchmarks by title, task or domain</span>
           <input
             type="search"
             value={filters.query}
             onChange={(event) => update({ query: event.target.value })}
             placeholder="Search title, task, domain…"
-            aria-label="Search benchmarks by title, task or domain"
-            className="w-[300px] max-w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm shadow-xs transition-colors outline-none placeholder:text-muted-foreground focus:border-brand-focus focus:ring-[3px] focus:ring-brand-focus/15"
+            className="h-full min-w-0 flex-1 border-0 bg-transparent text-base outline-none placeholder:text-cd-muted"
           />
-        </div>
+        </label>
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-7 px-8 pb-20 lg:grid-cols-[250px_1fr]">
+      <div className="mt-7 grid grid-cols-1 items-start gap-8 lg:grid-cols-[249px_minmax(0,1fr)]">
         <FacetSidebar
           familyFacets={familyFacets}
           leafFacets={leafFacets}
@@ -136,7 +142,8 @@ export default function ExploreView() {
         />
         <ResultsTable
           rows={rows}
-          colTwoLabel={familyId === null ? 'family' : 'leaf'}
+          summary={summaryParts.join(' · ')}
+          colTwoLabel={familyId === null ? 'Family' : 'Sub-task'}
           page={page}
           totalResults={filtered.length}
           sort={filters.sort}
@@ -147,6 +154,6 @@ export default function ExploreView() {
           onNextPage={() => update({ page: page.pageIndex + 1 })}
         />
       </div>
-    </>
+    </div>
   );
 }

@@ -1,8 +1,10 @@
 ---
 /**
- * Document shell: head, fonts, global styles. Every page brings its own
- * nav and footer (SiteNav / SiteFooter), so this layout stays chrome-free.
+ * Document shell: head, icons, global styles, and the site chrome (header,
+ * main landmark, footer) shared by every page.
  */
+import SiteFooter from '@/components/SiteFooter.astro';
+import SiteNav, { type NavPage } from '@/components/SiteNav.astro';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from '@/lib/site';
 import '@/styles/global.css';
 
@@ -10,9 +12,11 @@ interface Props {
   /** Page title; omitted on the home page, which uses the tagline. */
   title?: string;
   description?: string;
+  /** Current page in the main navigation. */
+  active?: NavPage;
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const { title, description = SITE_DESCRIPTION, active } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,15 +24,24 @@ const { title, description = SITE_DESCRIPTION } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* Single adaptive icon: dark stroke on light tabs, white on dark ones. */}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} — ${SITE_TAGLINE}`}</title>
   </head>
   <body class="flex min-h-dvh flex-col">
-    <main class="flex-1">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-cd-paper focus:px-3 focus:py-2"
+    >
+      Skip to content
+    </a>
+    <SiteNav active={active} />
+    <main id="main" class="flex-1">
       <slot />
     </main>
+    <SiteFooter />
   </body>
 </html>

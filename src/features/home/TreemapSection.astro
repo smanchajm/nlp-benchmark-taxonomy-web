@@ -1,9 +1,10 @@
 ---
 /**
- * Treemap card: info strip + family mosaic (interactive island) +
- * discoverability legend. The card frame and legend are static; hover
- * state and layout live in the FamilyTreemap island.
+ * "Task families" zone: heading + encoding key, the family mosaic
+ * (interactive island) and the discoverability legend.
  */
+import { discoverabilityLegend } from '@/lib/discoverability';
+
 import FamilyTreemap from './FamilyTreemap';
 import type { FamilyVM } from './home.types';
 
@@ -14,23 +15,27 @@ interface Props {
 const { families } = Astro.props;
 ---
 
-<section class="mx-auto w-full max-w-6xl px-8 pt-6" aria-label="Task family mosaic">
-  <div class="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+<section class="cd-container pb-14" aria-labelledby="families-title">
+  <div class="cd-zone">
+    <div class="flex flex-wrap items-baseline justify-between gap-6 pt-5 pb-4">
+      <h2 id="families-title" class="m-0">Task families</h2>
+      <p class="m-0 text-[15px] text-cd-text-3">
+        <strong class="font-semibold text-cd-ink">Size</strong> = number of benchmarks ·
+        <strong class="font-semibold text-cd-ink">Colour</strong> = share of datasets that can be found
+      </p>
+    </div>
+
     <FamilyTreemap client:visible families={families} />
 
     <div
-      class="flex flex-wrap items-center gap-3 border-t border-border px-6 py-3 text-[13px] text-muted-foreground"
+      class="mt-4 flex flex-wrap items-center justify-between gap-6 border-t border-cd-rule py-3.5 text-sm text-cd-text-3"
     >
-      <span class="font-semibold">discoverability</span>
-      <!-- Ramp endpoints mirror rateToColor() in @/lib/discoverability (brand hue). -->
-      <div class="legend-ramp h-[9px] w-[150px] rounded-full" aria-hidden="true"></div>
-      <span>light = dataset findable · dark = not findable</span>
+      <span class="flex items-center gap-3">
+        <span>Most datasets findable</span>
+        <span aria-hidden="true" class="h-2.5 w-[180px]" style={`background:${discoverabilityLegend}`}
+        ></span>
+        <span>Few findable</span>
+      </span>
     </div>
   </div>
 </section>
-
-<style>
-  .legend-ramp {
-    background: linear-gradient(90deg, oklch(0.93 0.035 255), oklch(0.33 0.075 255));
-  }
-</style>

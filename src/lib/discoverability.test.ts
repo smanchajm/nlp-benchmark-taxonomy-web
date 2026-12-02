@@ -1,23 +1,28 @@
 import { describe, expect, it } from 'vitest';
 
-import { isDarkSurface, rateToColor } from '@/lib/discoverability';
+import { discoverabilityColor } from '@/lib/discoverability';
 
-describe('rateToColor', () => {
-  it('is light when fully discoverable, dark when not', () => {
-    expect(rateToColor(1)).toBe('oklch(0.940 0.06 255)');
-    expect(rateToColor(0)).toBe('oklch(0.330 0.06 255)');
+const lightness = (share: number): number =>
+  Number(/^oklch\(([\d.]+)/.exec(discoverabilityColor(share).bg)?.[1]);
+
+describe('discoverabilityColor', () => {
+  it('is pale when every dataset is findable, deep when none is', () => {
+    expect(discoverabilityColor(1).bg).toBe('oklch(0.950 0.030 270)');
+    expect(discoverabilityColor(0).bg).toBe('oklch(0.370 0.180 270)');
   });
 
-  it('is monotone in the rate', () => {
-    const lightness = (rate: number): number => Number(rateToColor(rate).slice(6, 11));
+  it('gets darker as the findable share drops', () => {
     expect(lightness(0.2)).toBeLessThan(lightness(0.8));
   });
-});
 
-describe('isDarkSurface', () => {
-  it('needs light ink only below ~38% discoverability', () => {
-    expect(isDarkSurface(0.3)).toBe(true);
-    expect(isDarkSurface(0.38)).toBe(false);
-    expect(isDarkSurface(0.9)).toBe(false);
+  it('clamps shares outside [0, 1]', () => {
+    expect(discoverabilityColor(1.4)).toEqual(discoverabilityColor(1));
+    expect(discoverabilityColor(-0.3)).toEqual(discoverabilityColor(0));
+  });
+
+  it('switches to white text on the deep end of the ramp', () => {
+    expect(discoverabilityColor(0.9).fg).toBe('#111111');
+    expect(discoverabilityColor(0.3).fg).toBe('#FFFFFF');
+    expect(discoverabilityColor(0.38).fg).toBe('#111111');
   });
 });
