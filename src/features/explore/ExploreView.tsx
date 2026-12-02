@@ -88,7 +88,15 @@ export default function ExploreView() {
             onClearAll={() => update(CLEAR_ALL_PATCH)}
             onSortChange={(sort) => update({ sort })}
           />
-          {results.total > 0 && <ResultsTable rows={results.rows} sort={state.sort} />}
+          {results.total > 0 && (
+            <ResultsTable
+              rows={results.rows}
+              sort={state.sort}
+              openId={state.open}
+              openDetails={results.openDetails}
+              onToggle={(id) => update({ open: state.open === id ? null : id })}
+            />
+          )}
           <ResultsFooter
             shown={results.shown}
             total={results.total}

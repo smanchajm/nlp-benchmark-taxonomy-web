@@ -1,5 +1,8 @@
-/** Display-only results table. */
-import type { BenchmarkRow, SortOrder } from './explore.types';
+/** Display-only results table; a title opens its row's details. */
+import { Fragment } from 'react';
+
+import BenchmarkDetailsRow from './BenchmarkDetailsRow';
+import type { BenchmarkDetails, BenchmarkRow, SortOrder } from './explore.types';
 
 /**
  * A findable benchmark links straight to its dataset; an unfindable one is
@@ -28,9 +31,21 @@ const ARIA_SORT = { 'year-desc': 'descending', 'year-asc': 'ascending' } as cons
 export interface ResultsTableProps {
   rows: BenchmarkRow[];
   sort: SortOrder;
+  /** Id of the expanded row, and its details (null when none is open). */
+  openId: string | null;
+  openDetails: BenchmarkDetails | null;
+  onToggle: (id: string) => void;
 }
 
-export default function ResultsTable({ rows, sort }: ResultsTableProps) {
+const detailsId = (id: string): string => `details-${id}`;
+
+export default function ResultsTable({
+  rows,
+  sort,
+  openId,
+  openDetails,
+  onToggle,
+}: ResultsTableProps) {
   const yearSort = sort === 'year-desc' || sort === 'year-asc' ? ARIA_SORT[sort] : undefined;
   const titleSort = sort === 'title-asc' ? 'ascending' : undefined;
   const familySort = sort === 'family' ? 'ascending' : undefined;
@@ -59,17 +74,36 @@ export default function ResultsTable({ rows, sort }: ResultsTableProps) {
         </tr>
       </thead>
       <tbody>
-        {rows.map((row) => (
-          <tr key={row.id}>
-            <td className="cd-title">{row.title}</td>
-            <td>{row.family}</td>
-            <td className="cd-num">{row.year}</td>
-            <td>{row.venue}</td>
-            <td className="whitespace-nowrap">
-              <DatasetCell datasetUrl={row.datasetUrl} title={row.title} />
-            </td>
-          </tr>
-        ))}
+        {rows.map((row) => {
+          const open = row.id === openId && openDetails !== null;
+          return (
+            <Fragment key={row.id}>
+              <tr data-open={open}>
+                <td className="cd-title">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={open ? detailsId(row.id) : undefined}
+                    onClick={() => onToggle(row.id)}
+                    className="flex cursor-pointer items-start gap-2.5 border-0 bg-transparent p-0 text-left text-base leading-[1.45] font-medium text-cd-ink"
+                  >
+                    <span aria-hidden="true" className="w-3 flex-none text-cd-muted">
+                      {open ? '⌄' : '›'}
+                    </span>
+                    <span>{row.title}</span>
+                  </button>
+                </td>
+                <td>{row.family}</td>
+                <td className="cd-num">{row.year}</td>
+                <td>{row.venue}</td>
+                <td className="whitespace-nowrap">
+                  <DatasetCell datasetUrl={row.datasetUrl} title={row.title} />
+                </td>
+              </tr>
+              {open && <BenchmarkDetailsRow id={detailsId(row.id)} details={openDetails} />}
+            </Fragment>
+          );
+        })}
       </tbody>
     </table>
   );

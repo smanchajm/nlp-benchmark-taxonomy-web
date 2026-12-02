@@ -8,6 +8,7 @@ import { useMemo } from 'react';
 import { getBenchmarks, getStats, getTaxonomy } from '@/lib/data-access';
 
 import { buildFilterChips } from './explore-chips';
+import { buildBenchmarkDetails } from './explore-details';
 import {
   buildDatasetFacets,
   buildFamilyFacets,
@@ -74,11 +75,20 @@ export function useExploreResults(state: ExploreState) {
   const visible = useMemo(() => takeShown(sorted, state.shown), [sorted, state.shown]);
   const rows = useMemo(() => buildRows(visible, labels.taxonomy), [visible, labels.taxonomy]);
   const chips = useMemo(() => buildFilterChips(state, labels), [state, labels]);
+  const openBenchmark = visible.find((b) => b.id === state.open);
+  const openDetails = useMemo(
+    () =>
+      openBenchmark === undefined
+        ? null
+        : buildBenchmarkDetails(openBenchmark, labels, stats.source.linksCheckedOn),
+    [openBenchmark, labels, stats.source.linksCheckedOn],
+  );
 
   return {
     facets,
     chips,
     rows,
+    openDetails,
     total: filtered.length,
     shown: visible.length,
     nextCount: nextLoadCount(filtered.length, visible.length, SHOWN_STEP),
